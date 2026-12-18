@@ -154,7 +154,6 @@ p {
 .line,
 .entry,
 .tabs,
-.page-title,
 .dhead,
 .deadline {
   display: flex;
@@ -165,7 +164,6 @@ p {
 .filters,
 .foot,
 .line,
-.page-title,
 .dhead {
   justify-content: space-between;
 }
@@ -665,9 +663,6 @@ aside.panel {
 }
 .section-title {
   margin: 34px 0 18px;
-}
-.page-title {
-  margin: 40px 0 26px;
 }
 .tabs {
   gap: 28px;
@@ -2441,17 +2436,6 @@ body {
 .finder {
   display: flex;
   align-items: center;
-  gap: 22px;
-  margin: 28px 0 14px;
-}
-.finder h1,
-.page-title h1 {
-  font-size: 30px;
-  letter-spacing: -0.6px;
-  font-weight: 750;
-}
-.finder h1 {
-  margin-right: auto;
 }
 #cityChoice .picker {
   display: flex;
@@ -2761,17 +2745,12 @@ body {
 .list .directory-row .openings {
   grid-column: 3;
 }
-.page-title {
-  margin: 28px 0 20px;
-  padding: 0;
-  min-height: auto;
-}
-.page-title p {
-  color: var(--muted);
+.work-counts {
+  margin-left: auto;
   font-size: 14px;
-  margin-top: 6px;
 }
 .work-tabs {
+  margin-top: 16px;
   gap: 32px;
 }
 .tabs button {
@@ -2883,13 +2862,6 @@ body {
   .finder {
     gap: 12px;
     margin: 5px 0 2px;
-  }
-  .finder h1 {
-    position: absolute;
-    height: 1px;
-    width: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
   }
   #search {
     width: auto;
@@ -3091,16 +3063,11 @@ body {
   #dock [aria-current] {
     font-weight: 650;
   }
-  .page-title {
-    margin: 15px 0 6px;
-  }
-  .page-title h1 {
-    font-size: 24px;
-  }
-  .page-title p {
+  .work-counts {
     display: none;
   }
   .work-tabs {
+    margin-top: 4px;
     justify-content: initial;
     gap: 26px;
     margin-bottom: 0;
@@ -3220,8 +3187,8 @@ body {
   }
 }
 
-/* The home page pairs the event count with a single illustrated masthead. */
-.events .discovery-head {
+/* Discovery pages share one layout for the three illustrated banners. */
+.discovery .discovery-head {
   position: relative;
   margin: 16px 0 10px;
 }
@@ -3260,7 +3227,7 @@ body {
   line-height: 1.5;
 }
 @media (min-width: 761px) {
-  .events .finder {
+  .discovery .finder {
     position: absolute;
     bottom: 26px;
     left: 4%;
@@ -3271,19 +3238,19 @@ body {
     padding: 2px 2px 2px 18px;
     background: white;
   }
-  .events #cityChoice {
+  .discovery #cityChoice {
     border-right: 1px solid #dde5e9;
     padding-right: 12px;
   }
-  .events #cityChoice .picker {
+  .discovery #cityChoice .picker {
     height: 24px;
     font-size: 15px;
   }
-  .events #search {
+  .discovery #search {
     flex: 1;
     background: transparent;
   }
-  .events #search button {
+  .discovery #search button {
     width: 32px;
   }
 }
@@ -3294,7 +3261,7 @@ body {
   }
 }
 @media (max-width: 760px) {
-  .events .discovery-head {
+  .discovery .discovery-head {
     margin: 6px 0 0;
   }
   .rally-banner {
@@ -3317,10 +3284,10 @@ body {
     font-size: clamp(12px, 3.33vw, 15px);
     margin-top: 5px;
   }
-  .events .finder {
+  .discovery .finder {
     margin: 12px 0 0;
   }
-  .events #search {
+  .discovery #search {
     background: #f4f6f7;
   }
 }
@@ -3329,6 +3296,11 @@ body {
     right: -2%;
     height: 94%;
     top: 4%;
+  }
+}
+@media (min-width: 761px) {
+  .plans .rally-banner svg {
+    height: 100%;
   }
 }
 </style>
@@ -3414,7 +3386,7 @@ const paths={
 
 paths.bottle = '<path d="M9 2h6v4H9zM9 6l-2 4v10a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V10l-2-4M7 12h10M7 18h10"/>';
 
-// Home banner, brand mark and spot illustrations.
+// Discovery banners, brand mark and spot illustrations.
 const courtArt = (() => {
   const ink = "#020202",
     sky = "#7EDEFF";
@@ -3472,6 +3444,66 @@ const courtArt = (() => {
   `,
     "0 0 270 140",
   );
+  const teamBall = (x, y, angle, wink) => `
+    <g transform="translate(${x} ${y}) rotate(${angle})">
+      <circle cx="1" cy="3" r="37" fill="${ink}"/>
+      <circle r="37" fill="${wink ? "#fff" : "#EAFF58"}"/>
+      <path d="M-29 -22Q-12 0 -29 22M29 -22Q12 0 29 22" stroke="${wink ? sky : "#fff"}" stroke-width="5.5"/>
+      <circle r="37" stroke="${ink}" stroke-width="3.5"/>
+      <g stroke="${ink}" stroke-width="4">
+        <path d="M-7 -8V-3M-10 6Q0 19 10 6"/>
+        ${wink ? '<path d="M10 -9L5 -5L11 -3"/>' : '<path d="M7 -8V-3"/>'}
+      </g>
+    </g>`;
+  const doubles = svg(
+    `
+    <defs>
+      <pattern id="net" width="10" height="10" patternUnits="userSpaceOnUse">
+        <path d="M0 10V0H10" stroke="#16435B" stroke-width="2.3"/>
+      </pattern>
+    </defs>
+    <path d="M-60 170Q49 104 116 105T320 70V175Z" fill="#55CCFA"/>
+    <path d="M-40 171L164 93L319 115M65 160L227 102" stroke="white" stroke-width="3"/>
+    <path d="M-38 166Q115 106 65 86C24 69 28 114 64 99Q76 94 87 75" stroke="white" stroke-width="5"/>
+    ${teamBall(111, 72, -18, false)}
+    ${teamBall(198, 55, 16, true)}
+    <path d="M130 11L138 20M152 7L151 17M242 57L254 51M243 70L256 72" stroke="${ink}" stroke-width="3.5"/>
+    <path d="M85 8Q86 20 97 21Q86 22 85 34Q84 22 73 21Q84 20 85 8M155 77Q156 86 165 87Q156 88 155 97Q154 88 145 87Q154 86 155 77" fill="white"/>
+    <g transform="translate(63 113) rotate(-7)">
+      <path d="M0 7H250V79H0Z" fill="url(#net)"/>
+      <path d="M0 0H250V9H0Z" fill="white" stroke="${ink}" stroke-width="3"/>
+      <rect x="-5" y="-5" width="12" height="64" rx="4" fill="${ink}"/>
+      <path d="M-1 1V7" stroke="white" stroke-width="2"/>
+    </g>`,
+    "0 0 270 140",
+  );
+  const gift = svg(
+    `
+    <path d="M0 166L310 67V170Z" fill="#55CCFA"/>
+    <path d="M-10 174L319 68M84 161L261 100L296 103" stroke="white" stroke-width="3"/>
+    <path d="M-24 166C99 118 143 102 103 79C70 60 39 117 100 116Q156 114 173 64" stroke="white" stroke-width="5"/>
+    <g transform="translate(181 73) rotate(12)" stroke="${ink}" stroke-width="3.5">
+      <path d="M-3 -24C-61 -18 -50 -78 -21 -51Q-8 -38 -3 -24ZM3 -24C62 -22 47 -78 21 -51Q7 -36 3 -24Z" fill="#EAFF58"/>
+      <path d="M-31 -41L-12 -29M31 -41L14 -31" stroke-width="3"/>
+      <rect x="-9" y="-35" width="18" height="15" rx="6" fill="#EAFF58"/>
+      <rect x="-46" y="-14" width="97" height="65" rx="4" fill="${ink}"/>
+      <rect x="-49" y="-14" width="96" height="61" rx="4" fill="white"/>
+      <path d="M-46 -3H45V7H-46Z" fill="#B6EDFF" stroke="none"/>
+      <rect x="-55" y="-25" width="108" height="23" rx="4" fill="white"/>
+      <path d="M-13 -25H10V47H-13ZM-13 -2H10" fill="#EAFF58"/>
+      <path d="M27 14V27M20.5 20.5H33.5" stroke-width="3"/>
+    </g>
+    <g transform="translate(89 46) rotate(-35)">
+      <circle cx="1" cy="3" r="21" fill="${ink}"/>
+      <circle r="21" fill="#EAFF58"/>
+      <path d="M-15 -14Q-4 0 -15 14M15 -14Q4 0 15 14" stroke="white" stroke-width="4"/>
+      <circle r="21" stroke="${ink}" stroke-width="3"/>
+    </g>
+    <path d="M54 43L43 40M63 27L55 18M243 35L253 24M248 47L260 45" stroke="${ink}" stroke-width="3.5"/>
+    <path d="M125 7Q126 19 137 20Q126 21 125 33Q124 21 113 20Q124 19 125 7M243 79Q244 90 255 91Q244 92 243 103Q242 92 231 91Q242 90 243 79" fill="white"/>
+  `,
+    "0 0 270 140",
+  );
   const marks = {
     mark: svg(ball(20, 20, 20), "0 0 40 40"),
     search: svg(
@@ -3491,7 +3523,11 @@ const courtArt = (() => {
         `<path d="M57 31L68 42L92 13" stroke="${ink}" stroke-width="5"/>`,
     ),
   };
-  return { rally, mark: marks.mark, spot: (name) => marks[name] };
+  return {
+    banners: { events: rally, clubs: doubles, plans: gift },
+    mark: marks.mark,
+    spot: (name) => marks[name],
+  };
 })();
 
 // One local record represents both participants in the offline demo.
@@ -3651,9 +3687,9 @@ function work() {
   const waiting = groups.brand.filter(
     (r) => r.status === "已确认" && !nextStep(r).todo,
   );
-  return `<div class="page-title"><div><h1>我的合作</h1>
- <p>${scope.filter((r) => nextStep(r).todo).length} 项待处理 · ${scope.filter((r) => r.status === "已完成").length} 场已完成</p></div></div>
- <div class="tabs work-tabs">${tabs}</div>
+  return `<div class="tabs work-tabs" role="group" aria-label="合作筛选">${tabs}
+ <p class="work-counts">${scope.filter((r) => nextStep(r).todo).length} 项待处理 · ${scope.filter((r) => r.status === "已完成").length} 场已完成</p>
+ </div>
  ${tab === "brand" ? `<div class="summary-bar">${byline(orgs[6])}<span>待交付 ${waiting.length}　待验收 ${groups.brand.filter((r) => r.status === "已确认" && nextStep(r).todo).length}　已完成 ${accepted.length}</span><button class="secondary" data-do="export-brand">${icon("clipboard-list", 16)}导出合作汇总</button></div>` : ""}
  <div class="records">${
    rows
@@ -4861,24 +4897,40 @@ function listing() {
         16,
     );
 }
+function discoveryInfo() {
+  if (mode === "clubs") {
+    const clubs = orgs.filter((o) => o.kind === "club");
+    return [
+      "探索网球社群",
+      `${clubs.length} 个社群 · ${new Set(clubs.map((o) => o.city)).size} 座城市`,
+      "搜索社群或城市",
+    ];
+  }
+  if (mode === "plans") {
+    const open = plans.filter((p) => status(p) === "招募中");
+    const spots = open.reduce((n, p) => n + p.max - used(p), 0);
+    return [
+      "发现赞助机会",
+      `${open.length} 个计划 · 可赞助 ${spots} 场`,
+      "搜索品牌、产品或城市",
+    ];
+  }
+  return [
+    "发现网球活动",
+    `${events.filter((e) => status(e) === "招募中").length} 场活动正在寻找赞助`,
+    "搜索活动、社群或城市",
+  ];
+}
 function explore() {
-  const placeholder = {
-    events: "搜索活动、社群或城市",
-    clubs: "搜索社群或城市",
-    plans: "搜索品牌、产品或城市",
-  }[mode];
-  const home = mode === "events";
-  const banner = home
-    ? `<div class="rally-banner">
-      ${courtArt.rally}
-      <h1>发现网球活动</h1>
-      <p>${events.filter((e) => status(e) === "招募中").length} 场活动正在寻找赞助</p>
-    </div>`
-    : "";
+  const [title, summary, placeholder] = discoveryInfo();
   return `<section class="discovery ${mode}">
   <div class="discovery-head">
-  ${banner}
-  <div class="finder">${home ? "" : `<h1>${titles[mode]}</h1>`}
+    <div class="rally-banner">
+      ${courtArt.banners[mode]}
+      <h1>${title}</h1>
+      <p>${summary}</p>
+    </div>
+  <div class="finder">
    <div id="cityChoice"></div>
    <form id="search" role="search"><button aria-label="搜索">${icon("search", 19)}</button><input name="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="${placeholder}" aria-label="${placeholder}" value="${esc(filter.q)}"></form>
   </div></div>
@@ -4988,7 +5040,8 @@ function render() {
     "<footer>RallyLink · 网球赞助平台 <span>原型演示，数据均为示例</span></footer></div>";
   if (discover) listing();
   document.title =
-    ($(".wrap h1")?.textContent || "网球赞助平台") + " · RallyLink";
+    ($(".wrap h1")?.textContent || titles[mode] || "网球赞助平台") +
+    " · RallyLink";
   window.scrollTo(
     0,
     discover && ["event", "club", "plan", "brand"].includes(prev)
