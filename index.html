@@ -10,16 +10,15 @@
 <meta name="referrer" content="no-referrer">
 <meta property="og:title" content="RallyLink · 网球赞助平台原型">
 <meta property="og:description" content="发现网球活动，体验从申请赞助到交付验收的完整流程。">
-<link rel="preload" href="assets/events.webp" as="image">
+<link rel="preload" href="assets/1.webp" as="image">
 <style>:root {
-  --blue: #2453ed;
-  --deep: #1847ce;
-  --ice: #eef4ff;
-  --ink: #101c32;
-  --text: #344259;
-  --muted: #5c6a82;
-  --line: #e5eaf1;
-  --lime: #dcff51;
+  --blue: #7edeff;
+  --ice: #ddf6ff;
+  --ink: #020202;
+  --text: #232323;
+  --muted: #606064;
+  --line: #e7e7e5;
+  --pressed: #50d1fc;
   --round: 20px;
   --g: 24px;
   --shadow: 0 2px 5px #20376604, 0 6px 24px #20376606;
@@ -81,7 +80,7 @@ button:disabled {
 }
 :focus-visible,
 .thumbs label:focus-within {
-  outline: 3px solid #759aff;
+  outline: 3px solid #167790;
   outline-offset: 3px;
 }
 .icon {
@@ -132,7 +131,7 @@ p {
   margin: 0 auto;
 }
 #header {
-  border-bottom: 1px solid #edf0f5;
+  border-bottom: 1px solid #eeeeec;
   background: white;
 }
 .top,
@@ -177,7 +176,7 @@ p {
   display: flex;
   align-items: center;
   gap: 4px;
-  color: var(--blue);
+  color: var(--ink);
   letter-spacing: -1.25px;
   font-size: 26px;
   line-height: 1;
@@ -209,19 +208,8 @@ p {
 .top nav a[aria-current],
 .top nav a:hover,
 #dock [aria-current] {
-  color: var(--blue);
+  color: var(--ink);
   font-weight: 650;
-}
-.top nav [aria-current]:after {
-  content: "";
-  background: var(--blue);
-  width: 100%;
-  height: 3px;
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  border-radius: 3px;
 }
 .tools {
   gap: 24px;
@@ -236,26 +224,26 @@ p {
 }
 .primary,
 .secondary {
-  border-radius: 12px;
+  border-radius: 100px;
   padding: 0 19px;
   height: 44px;
-  font-weight: 550;
+  font-weight: 700;
 }
 .primary {
   background: var(--blue);
-  color: white;
+  color: var(--ink);
 }
 .primary:hover {
-  background: var(--deep);
+  background: var(--pressed);
 }
 .secondary {
-  border: 1px solid #dce3ee;
+  border: 1px solid #dcdcd9;
   color: var(--text);
 }
 .secondary:hover,
 .option:hover,
 .orgblock:hover {
-  background: #f5f8ff;
+  background: #effbff;
 }
 .top .primary {
   border-radius: 24px;
@@ -280,11 +268,10 @@ p {
   border-radius: 14px;
   padding: 6px 6px 6px 20px;
   background: white;
-  box-shadow: 0 3px 15px #225a9410;
   display: flex;
   gap: 10px;
   align-items: center;
-  color: #718198;
+  color: #434343;
 }
 #search input {
   flex: 1;
@@ -297,17 +284,14 @@ p {
 }
 input::placeholder,
 textarea::placeholder {
-  color: #8591a4;
-}
-#search:focus-within {
-  box-shadow: 0 0 0 3px #2453ed52;
+  color: #717171;
 }
 #search button {
   height: 100%;
   padding: 0 26px;
   border-radius: 10px;
-  color: #122131;
-  background: var(--lime);
+  color: var(--ink);
+  background: var(--blue);
   font-weight: 650;
 }
 .filters {
@@ -329,13 +313,13 @@ textarea::placeholder {
   height: 42px;
   background: white;
   padding: 0 15px;
-  border: 1px solid #dee4ed;
+  border: 1px solid #dededb;
   color: var(--text);
   font-weight: 500;
   font-size: 14px;
 }
 .picker svg {
-  color: #59677e;
+  color: #555555;
 }
 .picker .i-chevron-down {
   margin-left: 3px;
@@ -346,7 +330,7 @@ textarea::placeholder {
 .picker.chosen {
   border-color: transparent;
   background: var(--ice);
-  color: var(--deep);
+  color: var(--ink);
 }
 .picker.chosen svg {
   color: inherit;
@@ -362,7 +346,7 @@ textarea::placeholder {
   gap: 20px;
 }
 .view {
-  background: #e9edf5;
+  background: #ebebea;
   padding: 3px;
   border-radius: 11px;
 }
@@ -375,7 +359,7 @@ textarea::placeholder {
 .view button[aria-pressed="true"] {
   background: white;
   box-shadow: 0 1px 4px #1022461c;
-  color: var(--blue);
+  color: var(--ink);
 }
 .summary {
   color: var(--muted);
@@ -385,7 +369,7 @@ textarea::placeholder {
 .summary button,
 .link,
 .entry a:hover {
-  color: var(--blue);
+  color: var(--ink);
 }
 .summary button {
   margin-left: 8px;
@@ -400,7 +384,7 @@ textarea::placeholder {
 }
 .card,
 .panel {
-  border: 1px solid #e6eaf1;
+  border: 1px solid #e8e8e6;
   border-radius: var(--round);
   background: white;
   box-shadow: var(--shadow);
@@ -448,7 +432,7 @@ textarea::placeholder {
   font-size: 12px;
   font-weight: 550;
   border-radius: 40px;
-  color: #1b273c;
+  color: var(--ink);
   backdrop-filter: blur(8px);
 }
 .circle {
@@ -468,14 +452,10 @@ textarea::placeholder {
   width: 36px;
   height: 36px;
 }
-.save[aria-pressed="true"] svg {
-  fill: var(--blue);
-  color: var(--blue);
-}
 .circle:hover,
 .link:hover,
 .back:hover {
-  color: var(--blue);
+  color: var(--ink);
 }
 .body {
   padding: 17px 19px 15px;
@@ -502,14 +482,14 @@ textarea::placeholder {
   margin-top: 10px;
   gap: 7px 17px;
   font-size: 14px;
-  color: #58667b;
+  color: var(--muted);
 }
 .meta span {
   gap: 5px;
   overflow-wrap: anywhere;
 }
 .meta svg {
-  color: #6b788b;
+  color: #616161;
 }
 .tags {
   flex-wrap: wrap;
@@ -526,7 +506,7 @@ textarea::placeholder {
   display: inline-block;
   padding: 3px 9px;
   font-size: 12.5px;
-  color: #305bc2;
+  color: var(--ink);
   background: var(--ice);
   border-radius: 6px;
   overflow-wrap: anywhere;
@@ -534,7 +514,7 @@ textarea::placeholder {
 .foot {
   gap: 6px;
   margin-top: auto;
-  border-top: 1px solid #eef1f5;
+  border-top: 1px solid #efefec;
   padding-top: 13px;
 }
 .org {
@@ -545,7 +525,7 @@ textarea::placeholder {
   font-weight: 500;
 }
 .org:hover {
-  color: var(--blue);
+  color: var(--ink);
 }
 .verified {
   display: inline-flex;
@@ -554,7 +534,7 @@ textarea::placeholder {
 }
 .verified svg {
   fill: var(--blue);
-  color: white;
+  color: var(--ink);
   stroke-width: 2.3;
 }
 .verified svg path:first-child {
@@ -571,14 +551,14 @@ textarea::placeholder {
   overflow-wrap: anywhere;
 }
 .offer b {
-  color: var(--blue);
+  color: var(--ink);
   font-size: 16px;
   margin-left: 3px;
 }
 .progress {
   height: 6px;
   border-radius: 5px;
-  background: #eaf0f8;
+  background: #efefeb;
   margin-bottom: 20px;
   overflow: hidden;
 }
@@ -748,14 +728,14 @@ aside.panel {
 }
 .resource > b {
   margin-left: auto;
-  color: var(--blue);
+  color: var(--ink);
 }
 .tile {
   display: inline-grid;
   place-items: center;
   width: 40px;
   height: 40px;
-  color: var(--blue);
+  color: var(--ink);
   background: var(--ice);
   border-radius: 12px;
   flex: none;
@@ -771,7 +751,7 @@ aside.panel {
 }
 .perks svg {
   margin-top: 4px;
-  color: var(--blue);
+  color: var(--ink);
 }
 .deadline {
   font-size: 14px;
@@ -804,7 +784,7 @@ aside.panel {
 .bio {
   display: flex;
   align-items: stretch;
-  background: #f1f6ff;
+  background: #effaff;
   overflow: hidden;
   border-radius: var(--round);
 }
@@ -838,7 +818,8 @@ aside.panel {
   border-bottom: 3px solid transparent;
 }
 .tabs .active {
-  color: var(--blue);
+  font-weight: 700;
+  color: var(--ink);
   border-color: var(--blue);
 }
 .entry {
@@ -873,7 +854,7 @@ dialog {
   border: 0;
   border-radius: 21px;
   padding: 0;
-  box-shadow: 0 14px 70px #101c3222;
+  box-shadow: 0 14px 70px #02020222;
   overscroll-behavior: contain;
 }
 dialog::backdrop {
@@ -889,7 +870,7 @@ dialog::backdrop {
   border-bottom: 1px solid var(--line);
 }
 .dhead button {
-  background: #f4f6fa;
+  background: #f6f6f4;
 }
 .dbody {
   padding: 21px 26px 26px;
@@ -959,14 +940,14 @@ dialog::backdrop {
   padding: 10px 12px;
   color: var(--ink);
   background: #fff;
-  border: 1px solid #d9dfe9;
+  border: 1px solid #dbdbd9;
   margin-top: 6px;
   min-height: 45px;
   border-radius: 10px;
   resize: vertical;
 }
 input[type="radio"] {
-  accent-color: var(--blue);
+  accent-color: var(--ink);
   width: 18px;
   height: 18px;
   flex: none;
@@ -982,10 +963,10 @@ input[type="radio"] {
 }
 .radio:has(:checked) {
   background: var(--ice);
-  border-color: var(--blue);
+  border-color: var(--ink);
 }
 .radio:has(:disabled) {
-  background: #f6f8fa;
+  background: #f6f6f5;
   color: var(--muted);
   cursor: default;
 }
@@ -1017,7 +998,7 @@ input[type="radio"] {
   font-size: 14px;
 }
 .need {
-  background: #f6f8fb;
+  background: #f8f8f6;
   border-radius: 12px;
   padding: 14px;
 }
@@ -1029,7 +1010,7 @@ input[type="radio"] {
   margin-top: 15px;
 }
 .success svg {
-  color: var(--blue);
+  color: var(--ink);
 }
 .success button svg {
   color: inherit;
@@ -1206,7 +1187,7 @@ input[type="radio"] {
     gap: 3px;
     flex-direction: column;
     font-size: 11px;
-    color: #53627a;
+    color: #565656;
     min-height: 63px;
   }
   #main {
@@ -1237,13 +1218,13 @@ input[type="radio"] {
     display: inline-flex;
     flex: none;
     height: 40px;
-    border: 1px solid #dee4ed;
+    border: 1px solid #dededb;
     border-radius: 11px;
     padding: 0 10px;
     font-size: 13px;
   }
   .more.chosen {
-    color: var(--blue);
+    color: var(--ink);
     background: var(--ice);
   }
   .choices {
@@ -1529,7 +1510,7 @@ input[type="radio"] {
   align-self: start;
   font-size: 14px;
   line-height: 1.7;
-  color: #536077;
+  color: #484848;
 }
 .club .foot .meta {
   margin: 0;
@@ -1537,7 +1518,7 @@ input[type="radio"] {
 }
 .club:hover .openings,
 .club:hover h3 {
-  color: var(--blue);
+  color: var(--ink);
 }
 .club-bio > div {
   display: grid;
@@ -1609,116 +1590,80 @@ input[type="radio"] {
   }
 }
 
-/* Discovery: the three court surfaces share typography and controls. */
+/* Discovery layouts */
 body {
-  background: #f6f8fb;
+  background: #f8f8f6;
 }
 .shelf {
   display: grid;
   place-items: center;
   width: 40px;
   height: 40px;
-  background: #f1f4f9;
+  background: #f2f2f0;
   border-radius: 50%;
   color: var(--text);
 }
 .shelf:hover,
 .shelf[aria-current] {
   background: var(--ice);
-  color: var(--blue);
+  color: var(--ink);
 }
 .top .tools {
   gap: 18px;
 }
 .hero {
-  --court: #08329d;
   position: relative;
   isolation: isolate;
   overflow: hidden;
   margin-top: 24px;
-  border-radius: 22px;
+  border-radius: 24px;
   padding: 0 4.25%;
-  height: clamp(226px, 18.5vw, 262px);
+  height: clamp(230px, 19.8vw, 280px);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  background:
-    linear-gradient(106deg, #07174342, transparent 60%),
-    linear-gradient(var(--court), var(--court));
-  color: #fff;
 }
-.hero.clubs {
-  --court: #0b483d;
-}
-.hero.plans {
-  --court: #a63e1f;
-}
-.hero-art {
-  position: absolute;
-  z-index: -2;
-  inset: 0;
-  background: var(--photo) right center / auto 100% no-repeat;
-  mask-image: linear-gradient(
-    to left,
-    #000 0,
-    #000 min(44%, 210cqh),
-    transparent min(68%, 290cqh)
-  );
-}
-.hero {
-  container-type: size;
-}
-.hero::before {
-  content: "";
-  inset: 0;
-  position: absolute;
-  z-index: -3;
-  background: var(--photo) left center / 200% auto no-repeat;
-  opacity: 0.32;
-  mix-blend-mode: luminosity;
-}
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(90deg, #001d5026, transparent 69%);
-}
-.hero h1 {
-  display: flex;
-  align-items: center;
+.hero h1,
+.page-title h1 {
+  position: relative;
+  isolation: isolate;
   font-size: clamp(37px, 3.1vw, 48px);
-  font-weight: 750;
-  letter-spacing: -0.025em;
-  transform: skew(-7deg);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  transform: skew(-6deg);
   line-height: 1.23;
+  -webkit-text-stroke: 0.018em;
 }
-.hero h1 i {
-  display: inline-block;
-  margin: 0 0 0 0.37em;
-  width: 0.18em;
-  height: 0.72em;
-  background: var(--lime);
-  transform: skew(-16deg);
-  box-shadow: 0.27em 0 0 var(--lime);
+.hero h1::before,
+.page-title h1::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  bottom: 0.015em;
+  right: -3%;
+  height: 0.39em;
+  width: 73%;
+  transform: rotate(-2.3deg);
+  border-radius: 34% 5% 25% 1%;
+  background: var(--blue);
 }
 .hero p {
-  color: white;
-  opacity: 0.94;
-  margin: 8px 0 22px;
+  color: var(--ink);
+  margin: 11px 0 22px;
   line-height: 1.55;
-  letter-spacing: 0.04em;
-  font-size: 15px;
+  letter-spacing: 0.02em;
+  font-size: 16px;
+  font-weight: 550;
 }
 #search button:hover {
-  background: #c6f415;
+  background: var(--pressed);
 }
 #search:focus-within {
-  box-shadow: 0 0 0 3px #dcff5199;
+  box-shadow: 0 0 0 4px #7edeff7a;
 }
 #search input::placeholder {
-  color: #68778f;
+  color: var(--muted);
 }
 .filters .sort,
 .filters .sort:hover {
@@ -1744,7 +1689,7 @@ body {
   font-weight: 650;
 }
 .stamp span {
-  color: var(--blue);
+  color: var(--ink);
   font-size: 12px;
 }
 .stamp b {
@@ -1769,15 +1714,15 @@ body {
   padding-top: 14px;
 }
 .tags .chip {
-  background: #edf3ff;
-  color: #3056aa;
+  background: var(--ice);
+  color: var(--ink);
 }
 .tags em {
   font-weight: 500;
 }
 .progress-label strong {
-  color: var(--blue);
-  font-weight: 550;
+  color: var(--ink);
+  font-weight: 650;
 }
 .plan-card .offer {
   color: var(--muted);
@@ -1787,7 +1732,7 @@ body {
 }
 .plan-card .progress div {
   border-radius: 10px;
-  background: linear-gradient(to right, #3867fb, #1f54f4);
+  background: var(--blue);
 }
 .grid .card.club {
   background: linear-gradient(
@@ -1810,7 +1755,7 @@ body {
   align-items: center;
   white-space: nowrap;
   font-weight: 550;
-  color: #365dba;
+  color: var(--ink);
 }
 .club-logo {
   border-radius: 0;
@@ -1867,20 +1812,9 @@ body {
 }
 @media (max-width: 760px) {
   .hero {
-    height: 178px;
     border-radius: 18px;
     margin-top: 14px;
     padding: 0 18px;
-  }
-  .hero h1 {
-    font-size: 27px;
-  }
-  .hero p {
-    margin: 7px 0 18px;
-    font-size: 13px;
-  }
-  .hero::after {
-    background: linear-gradient(90deg, #03132c59, transparent 80%);
   }
   #search {
     height: 44px;
@@ -1921,18 +1855,6 @@ body {
   }
 }
 @media (max-width: 599px) {
-  .hero-art {
-    background-position: right 0 top 0;
-    background-size: auto 84%;
-    mask-image: linear-gradient(0deg, transparent 30%, black 48%);
-  }
-  .hero::after {
-    background: linear-gradient(90deg, #04163880, transparent 90%);
-  }
-  .hero.clubs .hero-art,
-  .hero.plans .hero-art {
-    background-size: auto 74%;
-  }
   #search {
     width: 100%;
   }
@@ -1943,23 +1865,6 @@ body {
   }
   .shelf {
     width: 30px;
-  }
-  .hero {
-    padding: 0 13px;
-    height: 162px;
-  }
-  .hero h1 {
-    font-size: 23px;
-  }
-  .hero p {
-    font-size: 12px;
-  }
-  .hero-art {
-    background-size: auto 78%;
-  }
-  .hero.clubs .hero-art,
-  .hero.plans .hero-art {
-    background-size: auto 64%;
   }
   .body h3 {
     font-size: 17px;
@@ -2000,7 +1905,7 @@ body {
   border-radius: 16px;
 }
 .desc .orgblock:hover {
-  border-color: #bcccf6;
+  border-color: #8dcedf;
 }
 .detail aside h2,
 .notes h2,
@@ -2025,13 +1930,13 @@ body {
 .tabs button span {
   font: 600 13px/1.5 Arial;
   color: var(--muted);
-  background: #e9edf4;
+  background: #efefec;
   border-radius: 8px;
   padding: 1px 7px;
 }
 .tabs .active span {
-  background: #dfe9ff;
-  color: var(--blue);
+  background: var(--blue);
+  color: var(--ink);
 }
 .resource b {
   white-space: normal;
@@ -2140,7 +2045,7 @@ body {
   gap: 6px;
   font-size: 12px;
   padding: 3px 9px;
-  background: #eff1f6;
+  background: #eee;
   border-radius: 8px;
   font-weight: 600;
   color: var(--muted);
@@ -2189,7 +2094,7 @@ body {
   font-weight: 550;
 }
 .terms a {
-  color: var(--blue);
+  color: var(--ink);
   font-size: 14px;
 }
 .entry h3 {
@@ -2197,7 +2102,7 @@ body {
 }
 .identity {
   padding: 11px 13px;
-  background: #f3f6fc;
+  background: #f2f9fc;
   border-radius: 12px;
   font-weight: 550;
 }
@@ -2370,7 +2275,7 @@ body {
     flex-wrap: wrap;
     align-items: baseline;
     gap: 5px 10px;
-    background: #f6f8fb;
+    background: #f8f8f6;
     border-radius: 12px;
     padding: 12px;
   }
@@ -2426,9 +2331,6 @@ body {
   .hero.plans p {
     letter-spacing: 0;
   }
-  .hero:before {
-    background-size: 330% auto;
-  }
 }
 @media (max-width: 370px) {
   .radio img {
@@ -2440,9 +2342,6 @@ body {
   .entry .partners {
     gap: 2px;
   }
-  .hero.plans p {
-    font-size: 11px;
-  }
   .detail .resource {
     gap: 8px;
   }
@@ -2450,31 +2349,15 @@ body {
 .page-title {
   border-radius: var(--round);
   overflow: hidden;
-  background: #dceefc;
   isolation: isolate;
   position: relative;
   margin: 24px 0 19px;
   padding: 0 4%;
   min-height: 162px;
 }
-.page-title:before,
-.page-title:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-}
-.page-title:before {
-  background: var(--photo) left 35%/200% auto no-repeat;
-}
-.page-title:after {
-  background: var(--photo) right 38% / auto 159% no-repeat;
-  mask-image: linear-gradient(to left, #000 0, #000 31%, transparent 58%);
-}
 .page-title h1 {
   font-size: 35px;
-  font-weight: 750;
-  transform: skew(-6deg);
+  font-weight: 900;
 }
 .page-title p {
   margin-top: 5px;
@@ -2511,13 +2394,6 @@ body {
   .page-title p {
     font-size: 14px;
   }
-  .page-title:after {
-    background-size: auto 109%;
-    mask-image: linear-gradient(to left, black 0, black 48%, transparent 90%);
-  }
-  .hero.plans .hero-art {
-    background-position: right -18px top;
-  }
   #dock a {
     min-height: 64px;
   }
@@ -2526,13 +2402,6 @@ body {
   }
 }
 @media (max-width: 390px) {
-  .hero.clubs .hero-art {
-    background-position: right -12px top;
-  }
-  .hero.clubs .hero-art,
-  .hero.plans .hero-art {
-    mask-image: linear-gradient(0deg, transparent 36%, black 52%);
-  }
   .hero p {
     letter-spacing: 0;
   }
@@ -2541,17 +2410,11 @@ body {
   .top .tools {
     gap: 5px;
   }
-  .hero.plans .hero-art {
-    background-position: right -20px top;
-  }
   .top .logo {
     font-size: 20px;
   }
   .top .logo svg {
     width: 34px;
-  }
-  .page-title:after {
-    background-position: right -22px center;
   }
   .two:has(input[type="date"]),
   .two:has(input[type="month"]) {
@@ -2598,13 +2461,13 @@ body {
   place-items: center;
   min-height: 44px;
   color: var(--text);
-  background: #f3f6fb;
+  background: #f4f4f2;
   border-radius: 12px;
   font-size: 14px;
 }
 #refine :checked + span {
   background: var(--ice);
-  color: var(--blue);
+  color: var(--ink);
   font-weight: 600;
   box-shadow: inset 0 0 0 1px var(--blue);
 }
@@ -2659,7 +2522,7 @@ body {
 .field-pick[aria-expanded="true"] {
   background: var(--ice);
   border-color: transparent;
-  color: var(--deep);
+  color: var(--ink);
 }
 .picker[aria-expanded="true"] svg,
 .field-pick[aria-expanded="true"] svg {
@@ -2683,7 +2546,7 @@ body {
   padding: 6px;
   border-radius: 16px;
   background: white;
-  border: 1px solid #e5eaf2;
+  border: 1px solid #e8e8e6;
   box-shadow:
     0 12px 36px #1528461a,
     0 3px 9px #1528460d;
@@ -2721,22 +2584,22 @@ body {
   right: 10px;
   bottom: -6px;
   height: 1px;
-  background: #edf0f5;
+  background: #eeeeec;
   pointer-events: none;
 }
 @media (hover: hover) {
   .pick-list [role="option"]:hover {
-    background: #f3f6fb;
+    background: #f4f4f2;
   }
 }
 .pick-list [role="option"][aria-selected="true"] {
-  background: var(--ice);
-  color: var(--deep);
-  font-weight: 600;
+  background: var(--blue);
+  color: var(--ink);
+  font-weight: 650;
 }
 .pick-list .i-check {
   stroke-width: 2.3;
-  color: var(--blue);
+  color: var(--ink);
 }
 .pick-list .pointed {
   box-shadow: inset 0 0 0 1.5px #8e9db4;
@@ -2761,12 +2624,12 @@ body {
 
 /* Cooperation workspace and printable collaboration record */
 .reply[data-status="已对接"] {
-  color: #5a43ae;
-  background: #f1efff;
+  color: #004a61;
+  background: var(--ice);
 }
 .reply[data-status="已确认"] {
-  color: var(--deep);
-  background: var(--ice);
+  color: var(--ink);
+  background: var(--blue);
 }
 .entry .flow,
 .deal .flow,
@@ -2794,7 +2657,7 @@ body {
 .summary-bar {
   padding: 13px 18px;
   border-radius: 15px;
-  background: #f0f5fe;
+  background: #e4f8ff;
   margin-bottom: 20px;
   gap: 22px;
   color: var(--text);
@@ -2812,13 +2675,13 @@ body {
 .switch-side {
   font-size: 13px;
   color: var(--muted);
-  background: #f3f5f9;
+  background: #eee;
   border-radius: 20px;
   height: 35px;
   padding: 0 14px;
 }
 .switch-side:hover {
-  color: var(--deep);
+  color: var(--ink);
   background: var(--ice);
 }
 .deal-head {
@@ -2895,7 +2758,7 @@ body {
 }
 .plan-ref,
 .fill-demo {
-  color: var(--blue);
+  color: var(--ink);
   font-size: 14px;
   margin: 16px 0 0;
 }
@@ -2915,7 +2778,7 @@ body {
 .stats strong {
   display: block;
   font-size: 22px;
-  color: var(--deep);
+  color: var(--ink);
   margin-top: 3px;
 }
 .shots:empty,
@@ -2952,8 +2815,8 @@ body {
   gap: 8px;
   padding: 12px;
   margin-top: 7px;
-  background: #f3f7ff;
-  color: var(--deep);
+  background: #e8faff;
+  color: var(--ink);
   border-radius: 12px;
   overflow: hidden;
   cursor: pointer;
@@ -3196,6 +3059,339 @@ body {
     margin-top: 0;
   }
 }
+
+/* RallyLink · illustrated court series */
+.hero,
+.page-title {
+  background: #ffefd8;
+}
+.hero.clubs {
+  background: #d3f3ff;
+}
+.hero.plans {
+  background: #ffe7d9;
+}
+.court-scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.court-scene svg {
+  position: absolute;
+}
+.mobile-hills {
+  display: none;
+}
+.landscape {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.player {
+  height: 95%;
+  width: 45%;
+  bottom: 2.5%;
+  right: 5%;
+  overflow: visible;
+}
+.flight {
+  height: 51%;
+  width: 21%;
+  top: 13%;
+  right: 43%;
+  transform: rotate(-7deg);
+}
+.courtnet {
+  width: 12%;
+  height: 50%;
+  bottom: 4%;
+  right: -2%;
+}
+.page-title .player {
+  height: 100%;
+  right: 3%;
+  bottom: 0;
+}
+.page-title .flight {
+  right: 41%;
+  top: 24%;
+}
+.page-title h1 {
+  width: max-content;
+}
+.logo {
+  gap: 6px;
+}
+.logo .team-mark {
+  width: 46px;
+  height: 44px;
+  transform: rotate(-8deg);
+}
+.top nav a[aria-current],
+.top nav a:hover {
+  isolation: isolate;
+  font-weight: 750;
+}
+.top nav a[aria-current]:after,
+.top nav a:hover:after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  background: var(--blue);
+  left: -7%;
+  height: 10px;
+  bottom: calc(50% - 12px);
+  width: 115%;
+  border-radius: 45% 14% 30% 10%;
+  transform: rotate(-3deg);
+}
+.top nav a:not([aria-current]):hover:after {
+  opacity: 0.45;
+}
+#search button {
+  border-radius: 100px;
+  font-weight: 700;
+}
+.top .primary {
+  padding: 0 22px 0 18px;
+}
+#search {
+  border-radius: 40px;
+  border: 2px solid var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+  padding-block: 5px;
+  gap: 9px;
+}
+#search button {
+  font-weight: 750;
+}
+#search:focus-within {
+  box-shadow:
+    0 3px var(--ink),
+    0 0 0 4px #7edeff99;
+}
+.picker,
+.more {
+  border-radius: 30px;
+}
+.view button[aria-pressed="true"],
+.picker.chosen,
+.more.chosen,
+.save[aria-pressed="true"],
+.shelf[aria-current],
+#refine :checked + span,
+.tabs .active span {
+  background: var(--blue);
+  color: var(--ink);
+}
+.save[aria-pressed="true"] svg {
+  fill: var(--ink);
+  stroke: var(--ink);
+}
+.stamp,
+.cover .type {
+  background: var(--blue);
+  color: var(--ink);
+  backdrop-filter: none;
+}
+.stamp {
+  border-radius: 12px;
+  gap: 3px;
+}
+.stamp span {
+  font-weight: 750;
+}
+.body h3,
+.club h3,
+.deal h1,
+.entry h3,
+.detail h1,
+.panel h2,
+.bio h1 {
+  font-weight: 750;
+}
+.verified svg {
+  color: var(--ink);
+  stroke-width: 2.8;
+}
+.tags .chip,
+.supplies .chip {
+  border-radius: 7px;
+  background: #def7ff;
+  font-weight: 550;
+}
+.link,
+.plan-ref,
+.terms a,
+.openings,
+.fill-demo {
+  text-decoration: underline;
+  text-decoration-color: var(--blue);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 3px;
+}
+.empty-art {
+  width: 145px;
+  display: block;
+  margin: 0 auto 12px;
+}
+#dock [aria-current] {
+  position: relative;
+  isolation: isolate;
+  font-weight: 750;
+}
+#dock [aria-current]::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 24px);
+  width: 46px;
+  height: 29px;
+  z-index: -1;
+  transform: rotate(-5deg);
+  border-radius: 99px;
+  background: var(--blue);
+}
+#dock [aria-current] svg {
+  stroke-width: 2.4;
+}
+@media (max-width: 1050px) {
+  .player {
+    right: 3%;
+    width: 46%;
+  }
+  .flight {
+    width: 17%;
+    right: 43%;
+    top: 13%;
+  }
+  .courtnet {
+    right: -4%;
+  }
+}
+@media (max-width: 960px) {
+  .flight {
+    display: none;
+  }
+  .courtnet {
+    display: none;
+  }
+  .player {
+    right: 1.5%;
+  }
+}
+@media (max-width: 760px) {
+  .logo .team-mark {
+    height: 38px;
+    width: 40px;
+  }
+  #search {
+    box-shadow: 0 2px var(--ink);
+    padding: 4px 4px 4px 14px;
+  }
+  .hero p {
+    font-size: 14px;
+    margin: 9px 0 18px;
+  }
+  .hero {
+    height: 189px;
+  }
+  .page-title .player {
+    width: 46%;
+    right: 2%;
+  }
+  .hero h1 {
+    font-size: clamp(25px, 6.5vw, 30px);
+  }
+  .hero .player {
+    right: 1%;
+    width: 45%;
+  }
+  .top .primary {
+    padding: 0 15px 0 13px;
+  }
+}
+@media (max-width: 599px) {
+  .hero {
+    justify-content: flex-end;
+    padding: 0 16px 17px;
+    height: clamp(190px, 48vw, 218px);
+  }
+  .hero h1 {
+    margin-top: 0;
+    font-size: clamp(24px, 6.55vw, 30px);
+  }
+  .hero .player {
+    width: 48%;
+    right: 0.7%;
+    bottom: 32%;
+    height: 66%;
+  }
+  .hero .landscape {
+    display: none;
+  }
+  .mobile-hills {
+    display: block;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .page-title .landscape {
+    height: 68%;
+    top: auto;
+    bottom: 0;
+  }
+  .hero p {
+    margin: 9px 0 clamp(30px, 7vw, 38px);
+    font-size: 13px;
+    letter-spacing: 0.01em;
+  }
+  .hero.plans p {
+    font-size: 12px;
+    letter-spacing: -0.02em;
+  }
+  .page-title {
+    padding-left: 17px;
+  }
+  .page-title .player {
+    width: 51%;
+    right: 0;
+  }
+  .page-title p {
+    font-size: 13px;
+  }
+  .page-title h1 {
+    font-size: 25px;
+  }
+}
+@media (max-width: 365px) {
+  .hero {
+    height: 170px;
+    padding: 0 12px 15px;
+  }
+  .hero h1 {
+    font-size: 22px;
+  }
+  .hero p {
+    font-size: 12px;
+    margin: 7px 0 24px;
+  }
+  .hero.plans p {
+    font-size: 11px;
+  }
+  .hero .player {
+    width: 47%;
+    bottom: 34%;
+    height: 65%;
+  }
+  .page-title p {
+    font-size: 12px;
+  }
+  .page-title {
+    padding-left: 13px;
+  }
+}
 </style>
 </head>
 <body>
@@ -3278,6 +3474,313 @@ const paths={
 };
 
 paths.bottle = '<path d="M9 2h6v4H9zM9 6l-2 4v10a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V10l-2-4M7 12h10M7 18h10"/>';
+
+// Original RallyLink court illustrations. All geometry lives in the page, so a
+// dropped image request doesn't remove the mascot or the navigation identity.
+const courtArt = (() => {
+  const ink = "#020202",
+    blue = "#7EDEFF",
+    lemon = "#E5F864",
+    white = "#FFFDF6",
+    peach = "#FF9272";
+  const g = (t, s) => `<g transform="${t}">${s}</g>`;
+  const p = (d, fill = "none", w = 4, stroke = ink) =>
+    `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`;
+  const flat = (d, fill = ink) => p(d, fill, 0);
+  const oval = (x, y, rx, ry, c = ink, w = 0) =>
+    `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}" stroke="${ink}" stroke-width="${w}"/>`;
+  const svg = (c, box, s) =>
+    `<svg aria-hidden="true" class="${c}" viewBox="${box}" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round">${s}</svg>`;
+  const star = (x, y, size, c = ink) =>
+    g(
+      `translate(${x} ${y}) scale(${size})`,
+      flat("M0-17Q1-1 13 0Q2 1 0 17Q-2 2-13 0Q-2-1 0-17", c),
+    );
+  const shadow = (x, y, width = 85) => oval(x, y, width, 7);
+  const ball = (x, y, z = 1) =>
+    g(
+      `translate(${x} ${y}) rotate(-35) scale(${z})`,
+      oval(0, 0, 19, 19, lemon, 3.6) +
+        p("M-15-10C-4-8-4 8-15 10M15-10C4-8 4 8 15 10", "none", 3.4, white),
+    );
+  // The double slash on the sweatband is repeated on the sneakers and in the wordmark.
+  function face(mood = "grin", color = blue, flip = false) {
+    const eyes =
+      mood === "joy"
+        ? p("M-33 5Q-27-8-21 5M-7 5Q-1-8 5 5", "none", 5)
+        : oval(-28, 1, 4.5, 9) +
+          (mood === "wink"
+            ? p("M-6 3L5 0M-6 3L4 6", "none", 4.5)
+            : oval(-3, 1, 4.5, 9));
+    const mouth =
+      mood === "oh"
+        ? oval(-14, 22, 7, 9)
+        : mood === "wink"
+          ? p("M-24 17Q-13 34 3 15", "none", 5)
+          : flat("M-28 14Q-16 19 2 13Q0 35-15 33Q-26 31-28 14") +
+            flat("M-21 28Q-16 21-6 26Q-13 35-21 28", peach);
+    return g(
+      flip ? "scale(-1 1)" : "translate(0)",
+      p("M44-28Q61-56 85-46Q75-24 50-24Q78-25 86-9Q65-4 45-19Z", white, 4.6) +
+        oval(0, 0, 62, 61, color, 5.2) +
+        p(
+          "M35-48C-4-9 44 5 30 50M-54-26Q-35-10-50 13Q-57 26-39 44",
+          "none",
+          4,
+        ) +
+        p(
+          "M-60-26Q-35-48 47-42Q59-39 61-23L61-14Q-6-29-62-6Q-66-19-60-26Z",
+          white,
+          4.5,
+        ) +
+        flat("M12-26L20-38H27L19-26ZM23-26L31-38H38L30-26Z") +
+        g(
+          "rotate(-5)",
+          eyes +
+            mouth +
+            p(
+              "M-41 13L-44 19M-34 13L-37 19M14 10L11 16M21 10L18 16",
+              "none",
+              2.8,
+            ),
+        ),
+    );
+  }
+  const limb = (d) => p(d, "none", 12);
+  const shoe = (x, y, rotation, flip = false) =>
+    g(
+      `translate(${x} ${y}) rotate(${rotation}) scale(${flip ? -1 : 1} 1)`,
+      p("M-11-12Q0-16 12-10L12 6H-12Z", white) +
+        p("M-12-6L12-4", "none", 4, blue) +
+        p(
+          "M-13-2Q-20-11-29-6L-37 2Q-57-2-58 16Q-59 25-49 26H9Q21 26 18 11L14-2Q1 5-13-2Z",
+          white,
+          4.5,
+        ) +
+        p("M-56 15Q-23 21 17 15M-32-3L-28 4M-24-4L-20 2", "none", 3) +
+        flat("M-16 12L-9 4H-3L-10 12ZM-6 12L1 4H7L0 12Z"),
+    );
+  const fist = (x, y, r = 0) =>
+    g(
+      `translate(${x} ${y}) rotate(${r})`,
+      p(
+        "M-10 12C-24 3-19-13-11-14Q-6-21 2-16Q12-18 13-9Q23-3 15 6L11 14Q4 20-10 12Z",
+        white,
+        4,
+      ) + p("M-11-14L-10-7M2-16L2-9M13-9L12-3M-15 3Q-3-5 5 3L-1 7", "none", 3),
+    );
+  const racket = g(
+    "translate(119 136) rotate(-38)",
+    p("M-19-57Q0-28-5 3L5 3Q1-28 19-57Z", blue, 4) +
+      p("M-9-50L0-31L9-50Z", white, 3) +
+      p("M-7-18H7V26H-7Z", peach, 4) +
+      p("M-6-8L6-13M-6 2L6-3M-6 12L6 7M-6 22L6 17", "none", 2.5) +
+      oval(0, -89, 39, 49, blue, 4) +
+      oval(0, -89, 31, 41, white, 3) +
+      p(
+        "M-22-117V-61M-11-126V-52M0-129V-49M11-126V-52M22-117V-61M-19-121H19M-26-111H26M-29-100H29M-30-89H30M-29-78H29M-26-67H26M-19-57H19",
+        "none",
+        1.7,
+      ),
+  );
+  const rally = () =>
+    shadow(215, 234, 121) +
+    p(
+      "M329 134L383 131M324 146L358 145M51 132L26 140M60 145L49 161",
+      "none",
+      4,
+    ) +
+    star(355, 65, 0.88) +
+    star(171, 39, 0.65) +
+    limb(
+      "M207 142Q159 141 148 203M241 146Q282 220 328 177M264 124Q296 95 333 118M177 110Q154 155 118 136",
+    ) +
+    shoe(145, 201, 18) +
+    shoe(326, 174, -64, true) +
+    racket +
+    fist(119, 136, -35) +
+    fist(330, 117, 91) +
+    g("translate(221 100) rotate(-12) scale(1.13)", face()) +
+    ball(127, 57, 0.97) +
+    p("M118 24L113 12M137 26L144 15M151 40L157 37", "none", 4);
+  const palm = (x, y, flip) =>
+    g(
+      `translate(${x} ${y}) scale(${flip ? -1 : 1} 1)`,
+      p(
+        "M-12 13Q-25 0-19-6Q-16-9-11-4L-15-17Q-17-25-10-23L-6-16Q-7-30 0-26Q6-25 5-8Q10-20 13-10Q15 7 5 13Z",
+        white,
+        4,
+      ) + p("M-12-4Q-5-2-6 4", "none", 3),
+    );
+  const team = () =>
+    shadow(199, 232, 151) +
+    p("M201 45L201 24M182 50L170 34M221 50L234 34", "none", 5) +
+    star(36, 37, 0.76) +
+    star(366, 164, 0.67) +
+    limb(
+      "M89 147Q88 198 61 175M127 143Q159 164 147 211M157 126Q189 132 184 86M72 116Q27 97 29 143M241 115Q210 108 218 85M320 115Q370 108 365 74M277 142L263 206M301 141Q317 181 344 162",
+    ) +
+    shoe(65, 178, -55) +
+    shoe(144, 207, -5, true) +
+    shoe(261, 208, 2) +
+    shoe(344, 166, -61, true) +
+    fist(30, 144, -62) +
+    fist(364, 77, 8) +
+    palm(184, 82, false) +
+    palm(218, 82, true) +
+    g("translate(110 106) rotate(8) scale(.96)", face("joy", blue, true)) +
+    g("translate(294 92) rotate(-13) scale(.96)", face("grin", lemon));
+  function present() {
+    return g(
+      "translate(115 131) rotate(-13)",
+      p("M-4-32C-77-36-45-95 0-40C17-98 78-63 6-33Z", peach, 5) +
+        p("M-28-55L0-35L29-56", "none", 3) +
+        p("M-58-28H58V66H-58Z", lemon, 5) +
+        p("M-65-36H65V-9H-65Z", lemon, 5) +
+        p("M-12-36H12V66H-12Z", peach, 4.5) +
+        p("M-62-9H62", "none", 4) +
+        star(-36, 13, 0.65),
+    );
+  }
+  const gifts = () =>
+    shadow(202, 235, 133) +
+    star(42, 71, 0.86) +
+    star(341, 48, 0.88) +
+    star(369, 79, 0.44) +
+    p("M26 100L9 96M53 40L44 23M314 135L351 130M322 147L369 142", "none", 4) +
+    limb(
+      "M249 140Q272 204 307 180M225 147Q189 168 204 211M208 110Q102 103 59 167",
+    ) +
+    shoe(313, 183, -58, true) +
+    shoe(204, 206, 12) +
+    g("translate(241 100) rotate(-11) scale(1.10)", face("wink")) +
+    present() +
+    limb("M283 142Q264 184 171 164") +
+    fist(168, 162, -80) +
+    fist(60, 175, -28);
+  const check = () =>
+    shadow(200, 236, 133) +
+    star(41, 64, 0.9) +
+    star(358, 147, 0.69) +
+    limb(
+      "M143 144Q133 181 109 212M170 144Q210 172 196 208M94 106Q38 106 41 154M208 97L307 151",
+    ) +
+    shoe(110, 209, 1) +
+    shoe(196, 210, 0, true) +
+    fist(42, 151, -55) +
+    g("translate(153 103) rotate(6) scale(1.08)", face("joy", blue, true)) +
+    g(
+      "translate(273 128) rotate(12)",
+      p("M-59-69H58V74H-59Z", peach, 5) +
+        p("M-48-58H48V63H-48Z", white) +
+        p("M-25-49V-75H-12C-13-93 11-93 12-75H25V-49Z", lemon) +
+        p("M-28-5L-9 11L26-24", "none", 13) +
+        p("M-27 33H28M-27 46H9", "none", 4),
+    ) +
+    fist(222, 154, -64) +
+    fist(332, 113, 76) +
+    p("M330 34L342 13M342 56L370 44", "none", 5);
+  const curious = () =>
+    shadow(191, 230, 109) +
+    limb(
+      "M149 138L138 204M183 140L193 203M108 92Q62 130 86 168M220 115L250 156",
+    ) +
+    shoe(137, 204, 0) +
+    shoe(193, 204, 0, true) +
+    fist(87, 166, -37) +
+    g("translate(159 93) rotate(12) scale(1.15)", face("oh", blue, true)) +
+    p("M307 145L344 186", "none", 20) +
+    oval(275, 109, 52, 52, white, 6) +
+    oval(275, 109, 42, 42, "#C3F3FF", 4) +
+    ball(277, 108, 1.3) +
+    fist(324, 162, 45) +
+    star(348, 49, 0.85);
+  const cloud = (x, y, z) =>
+    g(
+      `translate(${x} ${y}) scale(${z})`,
+      flat(
+        "M0 38Q4 20 27 23C29-5 69-11 80 15Q109 3 117 29Q141 22 148 38Q66 42 0 38",
+        white,
+      ),
+    );
+  const grove = (x, y, z) =>
+    g(
+      `translate(${x} ${y}) scale(${z})`,
+      flat(
+        "M0 0Q5-53 20-53Q31-53 32 0Q31-87 50-84Q63-83 64 0Q70-43 81-42Q94-41 96 0Z",
+        "#5C9959",
+      ) + p("M16-33L18 2M45-65L47 2M78-25L80 3", "none", 2.1, "#316243"),
+    );
+  // Sky, a meandering baseline, rough grass, and the foreground court.
+  const landscape = (screen) => {
+    const clay = screen === "plans",
+      lawn = screen === "clubs";
+    const ground = clay ? "#f7a175" : lawn ? "#A0D479" : "#9ddab4";
+    const court = clay ? "#ed895e" : lawn ? "#83BF6A" : "#82CEAD";
+    return `<svg class="landscape" viewBox="0 0 1200 266" preserveAspectRatio="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round">
+    <defs><filter id="grass-noise" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".43 .74" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComposite in2="SourceAlpha" operator="in"/></filter></defs>
+    ${oval(1072, 73, 44, 44, clay ? "#ffba57" : "#ffcf58")}
+    ${cloud(972, 67, 0.96)}${cloud(430, 46, 0.8)}${cloud(586, 82, 0.41)}
+    ${flat("M0 224Q133 197 222 204T457 184Q581 128 703 157T964 145Q1097 85 1200 99V266H0Z", clay ? "#f8c47f" : "#BFDB74")}
+    ${grove(1122, 148, 1.12)}${grove(572, 189, 0.76)}
+    ${flat("M0 194Q93 152 319 211Q448 235 610 161Q685 125 854 175Q951 208 1062 168Q1143 132 1200 141V266H0Z", clay ? "#ffb778" : "#95C76A")}
+    ${flat("M0 243Q244 221 484 238L703 196L1200 155V266H0Z", ground)}
+    ${flat("M395 266L721 208L1200 167V266Z", court)}
+    ${p("M442 270L747 208L1210 170M1116 267L989 188M1210 201L858 234L715 267", "none", 5, white)}
+    <g opacity=".34" style="mix-blend-mode:multiply"><path filter="url(#grass-noise)" d="M0 194Q93 152 319 211Q448 235 610 161Q685 125 854 175Q951 208 1062 168Q1143 132 1200 141V266H0Z"/></g>
+    ${p("M584 210l-9-8m11 7l-1-12m5 11l5-9M26 230l-4-10m10 8l5-12M1134 155l6-6m-14 6l-3-8", "none", 3, "#508E4E")}
+    </svg>`;
+  };
+  const net = () =>
+    svg(
+      "courtnet",
+      "0 0 170 145",
+      `
+    <defs><pattern id="stringed" width="11" height="12" patternUnits="userSpaceOnUse"><path d="M0 0H11V12H0Z" fill="none" stroke="#163929" stroke-width="1.5"/></pattern></defs>
+    ${g("rotate(-8 20 86)", p("M12 27H195V120H12Z", "url(#stringed)", 3) + p("M12 24H194V37H12Z", white, 3) + p("M8 20H20V126H8Z", "#345747", 3))}`,
+    );
+  const compactLandscape = (mode) => {
+    const clay = mode === "plans",
+      lawn = mode === "clubs";
+    return `<svg class="mobile-hills" viewBox="0 0 360 190" preserveAspectRatio="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round">
+ ${cloud(143, 19, 0.35)}
+ ${cloud(32, 14, 0.19)}
+ ${flat("M0 131Q47 107 90 119Q156 134 189 104T286 91Q323 100 360 66V190H0Z", clay ? "#FBC590" : "#CBDD84")}
+ ${flat("M0 119Q28 107 80 125T212 115Q248 90 306 103Q344 113 360 98V190H0Z", clay ? "#ffac6d" : "#9ACC74")}
+ ${flat("M0 170L229 112L360 97V190H0Z", clay ? "#ec8b60" : lawn ? "#80BD6D" : "#7DCEAE")}
+ ${p("M42 177L236 119L369 105M288 115L356 170M170 195L361 158", "none", 2.6, white)}
+ <path opacity=".35" style="mix-blend-mode:multiply" filter="url(#grass-noise)" d="M0 119Q28 107 80 125T212 115Q248 90 306 103Q344 113 360 98V190H0Z"/>
+ ${p("M16 126l-3-5m7 5l1-7m2 6l3-3M168 115l-3-5m7 4l1-6m3 6l4-5", "none", 1.5, clay ? "#B4582B" : "#548F53")}
+ </svg>`;
+  };
+  const scene = (mode) => {
+    const draw = { events: rally, clubs: team, plans: gifts, work: check }[
+      mode
+    ];
+    return `<div class="court-scene" aria-hidden="true">${landscape(mode)}${mode === "work" ? "" : compactLandscape(mode)}${mode === "events" ? net() : ""}
+    ${svg("flight", "0 0 310 145", '<path d="M4 106Q69 17 125 74C193 143 213 39 165 62S176 153 282 49" fill="none" stroke="#171717" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="7 9"/>' + (mode === "events" ? star(287, 44, 0.65) : ball(283, 47, 0.87)) + star(62, 33, 0.65))}
+    ${svg("player", "0 0 400 260", draw())}</div>`;
+  };
+  const mark = svg("team-mark", "-72 -72 162 142", g("rotate(-4)", face()));
+  const sticker = (mode) =>
+    svg(
+      "rally-sticker",
+      "0 0 400 260",
+      {
+        events: rally,
+        clubs: team,
+        plans: gifts,
+        work: check,
+        empty: curious,
+      }[mode](),
+    );
+  return {
+    scene,
+    mark,
+    sticker,
+    empty: () => sticker("empty").replace("rally-sticker", "empty-art"),
+  };
+})();
 
 // One local record represents both participants in the offline demo.
 // The role switch is for preview only. It never signs or submits on its own.
@@ -3436,7 +3939,7 @@ function work() {
   const waiting = groups.brand.filter(
     (r) => r.status === "已确认" && !nextStep(r).todo,
   );
-  return `<div class="page-title" style="--photo:url('${asset("sky")}')"><div><h1>我的合作</h1>
+  return `<div class="page-title">${courtArt.scene("work")}<div><h1>我的合作</h1>
  <p>${scope.filter((r) => nextStep(r).todo).length} 项待处理 · ${scope.filter((r) => r.status === "已完成").length} 场已完成</p></div></div>
  <div class="tabs work-tabs">${tabs}</div>
  ${tab === "brand" ? `<div class="summary-bar">${byline(orgs[6])}<span>待交付 ${waiting.length}　待验收 ${groups.brand.filter((r) => r.status === "已确认" && nextStep(r).todo).length}　已完成 ${accepted.length}</span><button class="secondary" data-do="export-brand">${icon("clipboard-list", 16)}导出合作汇总</button></div>` : ""}
@@ -3984,7 +4487,11 @@ const pic = (n, alt = "") =>
   '">';
 const icon = (name, size = 18) =>
   `<svg class="icon i-${name}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]}</svg>`;
-const logo = `<svg viewBox="0 0 52 42" aria-hidden="true"><g transform="rotate(-30 25 21)" fill="currentColor"><path d="M30 3C19 3 10 14 3 15h12L0 22h13l-8 5c15-1 13 12 25 12a18 18 0 0 0 0-36Z"/><g stroke="white" stroke-width="2.9" fill="none"><path d="M19 8c15 6 13 21 1 27M43 9c-11 6-11 19 0 24"/></g></g></svg><b>RallyLink</b>`;
+const favicon = document.createElement("link");
+favicon.rel = "icon";
+favicon.href = "data:image/svg+xml," + encodeURIComponent(courtArt.mark);
+document.head.append(favicon);
+const logo = courtArt.mark + "<b>RallyLink</b>";
 const verified =
   '<span class="verified" title="已核验" aria-label="已核验">' +
   icon("badge-check", 16) +
@@ -4450,7 +4957,7 @@ function clubCard(o) {
   </article>`;
 }
 const empty = (s, cta = "清除筛选", act = "reset") =>
-  `<div class="empty">${icon("search-x", 34)}<h3>${s}</h3><button class="secondary" data-do="${act}">${cta}</button></div>`;
+  `<div class="empty">${courtArt.empty()}<h3>${s}</h3><button class="secondary" data-do="${act}">${cta}</button></div>`;
 function filters() {
   const unique = (a) => [...new Set(a)];
   const isClub = mode === "clubs",
@@ -4594,9 +5101,9 @@ function explore() {
       "搜索品牌、产品或城市",
     ],
   }[mode];
-  return `<section class="hero ${mode}" style="--photo:url('${asset(mode)}')">
-    <div class="hero-art" aria-hidden="true"></div>
-    <h1>${title}<i aria-hidden="true"></i></h1>
+  return `<section class="hero ${mode}">
+    ${courtArt.scene(mode)}
+    <h1>${title}</h1>
     <p>${sub}</p>
     <form id="search" role="search">${icon("search", 20)}<input name="q" type="search" placeholder="${place}" aria-label="${place}" value="${esc(filter.q)}"><button>搜索</button></form>
   </section><section id="results" aria-label="筛选和结果"></section>`;
