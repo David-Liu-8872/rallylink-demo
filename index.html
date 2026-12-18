@@ -11,7 +11,3192 @@
 <meta property="og:title" content="RallyLink · 网球赞助平台原型">
 <meta property="og:description" content="发现网球活动，体验从申请赞助到交付验收的完整流程。">
 <link rel="preload" href="assets/events.webp" as="image">
-<link rel="stylesheet" href="app.css">
+<style>:root {
+  --blue: #2453ed;
+  --deep: #1847ce;
+  --ice: #eef4ff;
+  --ink: #101c32;
+  --text: #344259;
+  --muted: #5c6a82;
+  --line: #e5eaf1;
+  --lime: #dcff51;
+  --round: 20px;
+  --g: 24px;
+  --shadow: 0 2px 5px #20376604, 0 6px 24px #20376606;
+  font:
+    15px/1.55 "Inter",
+    "PingFang SC",
+    "Microsoft YaHei",
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+a,
+button {
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  padding: 0;
+  border: none;
+  background: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  white-space: nowrap;
+  transition:
+    background 0.18s,
+    color 0.18s,
+    transform 0.18s;
+}
+button:active {
+  transform: scale(0.975);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+:focus-visible,
+.thumbs label:focus-within {
+  outline: 3px solid #759aff;
+  outline-offset: 3px;
+}
+.icon {
+  flex: none;
+  vertical-align: middle;
+}
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+strong,
+h1,
+h2,
+h3,
+h4,
+b {
+  font-weight: 650;
+}
+h1 {
+  font-size: 32px;
+  letter-spacing: -0.5px;
+  line-height: 1.3;
+}
+h2 {
+  font-size: 20px;
+}
+h3 {
+  font-size: 19px;
+  line-height: 1.45;
+}
+h4 {
+  margin: 22px 0 10px;
+}
+small {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 400;
+}
+p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+.wrap {
+  width: min(1248px, 91%);
+  margin: 0 auto;
+}
+#header {
+  border-bottom: 1px solid #edf0f5;
+  background: white;
+}
+.top,
+.spread,
+.tools,
+.profile,
+.filters,
+.views,
+.choices,
+.view,
+.tags,
+.org,
+.meta,
+.meta span,
+.identity,
+.foot,
+.option,
+.orgblock,
+.resource,
+.line,
+.entry,
+.tabs,
+.page-title,
+.dhead,
+.deadline {
+  display: flex;
+  align-items: center;
+}
+.top,
+.spread,
+.filters,
+.foot,
+.line,
+.page-title,
+.dhead {
+  justify-content: space-between;
+}
+.top {
+  height: 72px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--blue);
+  letter-spacing: -1.25px;
+  font-size: 26px;
+  line-height: 1;
+}
+.logo b {
+  font-family: Arial, sans-serif;
+  font-weight: 900;
+  transform: skew(-9deg);
+  -webkit-text-stroke: 0.65px;
+}
+.logo svg {
+  width: 43px;
+  overflow: visible;
+}
+.top nav {
+  display: flex;
+  height: 100%;
+  gap: clamp(26px, 3.1vw, 52px);
+  margin: 0 auto 0 clamp(40px, 6.2vw, 106px);
+}
+.top nav a {
+  display: grid;
+  align-items: center;
+  position: relative;
+  font-size: 16px;
+  font-weight: 550;
+  color: var(--text);
+}
+.top nav a[aria-current],
+.top nav a:hover,
+#dock [aria-current] {
+  color: var(--blue);
+  font-weight: 650;
+}
+.top nav [aria-current]:after {
+  content: "";
+  background: var(--blue);
+  width: 100%;
+  height: 3px;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 3px;
+}
+.tools {
+  gap: 24px;
+}
+.profile {
+  gap: 9px;
+}
+.profile img {
+  border-radius: 100%;
+  width: 38px;
+  height: 38px;
+}
+.primary,
+.secondary {
+  border-radius: 12px;
+  padding: 0 19px;
+  height: 44px;
+  font-weight: 550;
+}
+.primary {
+  background: var(--blue);
+  color: white;
+}
+.primary:hover {
+  background: var(--deep);
+}
+.secondary {
+  border: 1px solid #dce3ee;
+  color: var(--text);
+}
+.secondary:hover,
+.option:hover,
+.orgblock:hover {
+  background: #f5f8ff;
+}
+.top .primary {
+  border-radius: 24px;
+  height: 40px;
+  padding: 0 21px 0 17px;
+  gap: 5px;
+}
+.wide {
+  width: 100%;
+  height: 48px;
+  font-size: 16px;
+}
+.wide + .wide {
+  margin-top: 10px;
+}
+#dock {
+  display: none;
+}
+#search {
+  width: min(460px, 54%);
+  height: 52px;
+  border-radius: 14px;
+  padding: 6px 6px 6px 20px;
+  background: white;
+  box-shadow: 0 3px 15px #225a9410;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: #718198;
+}
+#search input {
+  flex: 1;
+  min-width: 20px;
+  border: none;
+  outline: 0;
+  padding: 0;
+  background: none;
+  color: var(--ink);
+}
+input::placeholder,
+textarea::placeholder {
+  color: #8591a4;
+}
+#search:focus-within {
+  box-shadow: 0 0 0 3px #2453ed52;
+}
+#search button {
+  height: 100%;
+  padding: 0 26px;
+  border-radius: 10px;
+  color: #122131;
+  background: var(--lime);
+  font-weight: 650;
+}
+.filters {
+  margin: 25px 0 22px;
+  gap: 14px;
+}
+.choices {
+  gap: 12px;
+}
+.picker {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  align-self: center;
+  position: relative;
+  cursor: pointer;
+  gap: 8px;
+  border-radius: 22px;
+  height: 42px;
+  background: white;
+  padding: 0 15px;
+  border: 1px solid #dee4ed;
+  color: var(--text);
+  font-weight: 500;
+  font-size: 14px;
+}
+.picker svg {
+  color: #59677e;
+}
+.picker .i-chevron-down {
+  margin-left: 3px;
+}
+.picker:hover {
+  border-color: #bcc6d5;
+}
+.picker.chosen {
+  border-color: transparent;
+  background: var(--ice);
+  color: var(--deep);
+}
+.picker.chosen svg {
+  color: inherit;
+}
+.sort {
+  padding: 0;
+  border: 0;
+}
+.sort:hover {
+  background: white;
+}
+.views {
+  gap: 20px;
+}
+.view {
+  background: #e9edf5;
+  padding: 3px;
+  border-radius: 11px;
+}
+.view button {
+  width: 37px;
+  height: 34px;
+  border-radius: 8px;
+  color: var(--muted);
+}
+.view button[aria-pressed="true"] {
+  background: white;
+  box-shadow: 0 1px 4px #1022461c;
+  color: var(--blue);
+}
+.summary {
+  color: var(--muted);
+  margin: 0 0 16px;
+  font-size: 14px;
+}
+.summary button,
+.link,
+.entry a:hover {
+  color: var(--blue);
+}
+.summary button {
+  margin-left: 8px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--g);
+}
+.grid.saved {
+  margin-top: 25px;
+}
+.card,
+.panel {
+  border: 1px solid #e6eaf1;
+  border-radius: var(--round);
+  background: white;
+  box-shadow: var(--shadow);
+}
+.card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    box-shadow 0.22s,
+    transform 0.22s;
+  display: flex;
+  flex-direction: column;
+}
+.cover {
+  aspect-ratio: 1.87;
+  position: relative;
+  background: #e9eef7;
+  overflow: hidden;
+  width: 100%;
+}
+.cover img {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.4s;
+}
+.p1 {
+  object-position: center 26%;
+}
+.p2 {
+  object-position: center 38%;
+}
+.p3 {
+  object-position: center 69%;
+}
+.p4,
+.p6 {
+  object-position: center 24%;
+}
+.type {
+  position: absolute;
+  left: 15px;
+  top: 15px;
+  padding: 5px 11px;
+  background: #ffffffef;
+  font-size: 12px;
+  font-weight: 550;
+  border-radius: 40px;
+  color: #1b273c;
+  backdrop-filter: blur(8px);
+}
+.circle {
+  background: white;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  flex: none;
+  color: var(--text);
+}
+.cover .save {
+  position: absolute;
+  right: 14px;
+  top: 13px;
+  background: #fffffff5;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+}
+.save[aria-pressed="true"] svg {
+  fill: var(--blue);
+  color: var(--blue);
+}
+.circle:hover,
+.link:hover,
+.back:hover {
+  color: var(--blue);
+}
+.body {
+  padding: 17px 19px 15px;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.body h3 {
+  letter-spacing: -0.2px;
+  overflow-wrap: anywhere;
+}
+.stretch:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.card:has(.stretch:focus-visible) {
+  outline: 3px solid var(--blue);
+}
+.meta {
+  flex-wrap: wrap;
+  margin-top: 10px;
+  gap: 7px 17px;
+  font-size: 14px;
+  color: #58667b;
+}
+.meta span {
+  gap: 5px;
+  overflow-wrap: anywhere;
+}
+.meta svg {
+  color: #6b788b;
+}
+.tags {
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 16px 0 18px;
+}
+.tags em {
+  font-style: normal;
+  font-size: 13px;
+  color: var(--muted);
+  margin-right: 3px;
+}
+.chip {
+  display: inline-block;
+  padding: 3px 9px;
+  font-size: 12.5px;
+  color: #305bc2;
+  background: var(--ice);
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+.foot {
+  gap: 6px;
+  margin-top: auto;
+  border-top: 1px solid #eef1f5;
+  padding-top: 13px;
+}
+.org {
+  position: relative;
+  z-index: 2;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.org:hover {
+  color: var(--blue);
+}
+.verified {
+  display: inline-flex;
+  vertical-align: middle;
+  align-items: center;
+}
+.verified svg {
+  fill: var(--blue);
+  color: white;
+  stroke-width: 2.3;
+}
+.verified svg path:first-child {
+  stroke: var(--blue);
+}
+.foot small {
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.offer {
+  margin: 15px 0 10px;
+  font-size: 14px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.offer b {
+  color: var(--blue);
+  font-size: 16px;
+  margin-left: 3px;
+}
+.progress {
+  height: 6px;
+  border-radius: 5px;
+  background: #eaf0f8;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+.progress div {
+  background: var(--blue);
+  height: 100%;
+  border-radius: 5px;
+}
+.progress-label {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 5px 0 8px;
+}
+.club-logo {
+  display: block;
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  flex: none;
+}
+.orgblock .club-logo {
+  width: 44px;
+  height: 44px;
+}
+.grid.list {
+  grid-template-columns: 1fr;
+}
+.list .card {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+}
+.list .body {
+  padding: 20px 26px;
+}
+.list .cover {
+  aspect-ratio: auto;
+  min-height: 184px;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    box-shadow: 0 9px 25px #10316814;
+    transform: translateY(-3px);
+  }
+  .card:hover .cover img {
+    transform: scale(1.035);
+  }
+}
+footer {
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  margin: 48px 0 24px;
+}
+.empty {
+  padding: 65px 10px;
+  text-align: center;
+  color: var(--muted);
+}
+.empty h3 {
+  margin: 10px 0 22px;
+  font-weight: 500;
+}
+
+/* Details, profiles, application history */
+.trail,
+.back {
+  min-height: 74px;
+}
+.trail .tools {
+  gap: 10px;
+}
+.trail .circle {
+  border: 1px solid var(--line);
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted);
+}
+.detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(345px, 1fr);
+  gap: 0 30px;
+  grid-template-rows: auto 1fr;
+  align-items: start;
+}
+.banner {
+  width: 100%;
+  aspect-ratio: 2.05;
+  border-radius: var(--round);
+  overflow: hidden;
+}
+.desc {
+  margin-top: 22px;
+}
+.desc .meta {
+  font-size: 15px;
+  gap: 9px 21px;
+}
+.desc h1,
+.bio h1 {
+  margin: 14px 0;
+}
+.state {
+  color: #107453;
+  background: #e6f9f1;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-weight: 550;
+  font-size: 13px;
+}
+.state:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.off {
+  background: var(--line);
+  color: var(--muted);
+}
+.orgblock,
+.resource,
+.option {
+  gap: 12px;
+  padding: 13px 0;
+}
+.orgblock {
+  margin: 18px 0;
+  border-block: 1px solid var(--line);
+  padding: 17px 0;
+}
+.orgblock > svg,
+.option > svg {
+  margin-left: auto;
+  color: var(--muted);
+}
+.orgblock small,
+.option small,
+.resource small {
+  margin-top: 3px;
+}
+.panel {
+  padding: 24px;
+}
+aside.panel {
+  position: sticky;
+  top: 20px;
+}
+.desc h2,
+.panel h2:not(:first-child) {
+  margin: 24px 0 10px;
+}
+.desc p,
+.bio p,
+.dbody p {
+  color: var(--text);
+  font-size: 16px;
+}
+.resource {
+  border-bottom: 1px solid var(--line);
+  padding: 15px 0;
+}
+.resource > b {
+  margin-left: auto;
+  color: var(--blue);
+}
+.tile {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: var(--blue);
+  background: var(--ice);
+  border-radius: 12px;
+  flex: none;
+}
+.perks {
+  margin: 10px 0 20px;
+}
+.perks div {
+  display: flex;
+  gap: 10px;
+  color: var(--text);
+  margin: 8px 0;
+}
+.perks svg {
+  margin-top: 4px;
+  color: var(--blue);
+}
+.deadline {
+  font-size: 14px;
+  color: var(--muted);
+  gap: 6px;
+  justify-content: center;
+  margin: 22px 0 13px;
+}
+.sticky-cta {
+  border-top: 1px solid var(--line);
+  margin-top: 20px;
+}
+.line {
+  align-items: baseline;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+  gap: 16px;
+}
+.line span {
+  color: var(--muted);
+  flex: none;
+}
+.line b {
+  font-weight: 550;
+  text-align: right;
+}
+.line + small {
+  margin-top: 12px;
+}
+.bio {
+  display: flex;
+  align-items: stretch;
+  background: #f1f6ff;
+  overflow: hidden;
+  border-radius: var(--round);
+}
+.bio > div {
+  padding: 32px 4%;
+  flex: 1;
+}
+.bio > img {
+  width: 42%;
+  height: auto;
+  max-height: 318px;
+}
+.bio p,
+.dbody p {
+  margin-top: 15px;
+}
+.section-title {
+  margin: 34px 0 18px;
+}
+.page-title {
+  margin: 40px 0 26px;
+}
+.tabs {
+  gap: 28px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 22px;
+}
+.tabs button {
+  padding: 12px 0;
+  font-size: 16px;
+  border-bottom: 3px solid transparent;
+}
+.tabs .active {
+  color: var(--blue);
+  border-color: var(--blue);
+}
+.entry {
+  gap: 24px;
+  margin-bottom: 15px;
+  padding: 18px;
+}
+.entry > img {
+  width: 154px;
+  height: 106px;
+  border-radius: 12px;
+}
+.entry h3 {
+  margin: 6px 0;
+}
+.entry button {
+  margin-left: auto;
+}
+.wrap,
+dialog {
+  overflow-wrap: anywhere;
+}
+/* Modal forms */
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog {
+  color: var(--ink);
+  width: min(490px, 92vw);
+  max-height: 88vh;
+  max-height: 88dvh;
+  border: 0;
+  border-radius: 21px;
+  padding: 0;
+  box-shadow: 0 14px 70px #101c3222;
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: #0c192f66;
+  backdrop-filter: blur(4px);
+}
+.dhead {
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  padding: 16px 21px 12px 26px;
+  border-bottom: 1px solid var(--line);
+}
+.dhead button {
+  background: #f4f6fa;
+}
+.dbody {
+  padding: 21px 26px 26px;
+}
+.dbody h3 {
+  margin: 10px 0;
+}
+.dbody p {
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+.dbody .error {
+  color: #bc3428;
+}
+.option {
+  width: 100%;
+  text-align: left;
+  white-space: normal;
+  justify-content: flex-start;
+}
+.option + .option {
+  border-top: 1px solid var(--line);
+}
+.identity {
+  justify-content: flex-start;
+  gap: 7px;
+  font-size: 14px;
+  flex-wrap: wrap;
+  color: var(--text);
+  margin: 12px 0 18px;
+}
+.identity .verified {
+  margin-right: 3px;
+}
+#create .identity {
+  margin: 0 0 15px;
+}
+.field {
+  font-size: 14px;
+  font-weight: 550;
+  display: block;
+  margin: 15px 0;
+  color: var(--text);
+}
+.two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.two .field {
+  margin: 0;
+}
+.two + .two,
+.two + #dates {
+  margin-top: 15px;
+}
+#dates + .two {
+  margin-top: 15px;
+}
+.field input,
+.field .field-pick,
+.field textarea {
+  display: block;
+  width: 100%;
+  font-size: 15px;
+  font-weight: 400;
+  padding: 10px 12px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #d9dfe9;
+  margin-top: 6px;
+  min-height: 45px;
+  border-radius: 10px;
+  resize: vertical;
+}
+input[type="radio"] {
+  accent-color: var(--blue);
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.radio {
+  display: flex;
+  border: 1px solid var(--line);
+  gap: 12px;
+  padding: 13px 10px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.radio:has(:checked) {
+  background: var(--ice);
+  border-color: var(--blue);
+}
+.radio:has(:disabled) {
+  background: #f6f8fa;
+  color: var(--muted);
+  cursor: default;
+}
+.thumbs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.thumbs label {
+  flex: 1;
+  position: relative;
+  min-width: 0;
+  cursor: pointer;
+}
+.thumbs input {
+  position: absolute;
+  opacity: 0;
+}
+.thumbs img {
+  height: 50px;
+  border-radius: 8px;
+}
+.thumbs :checked + img {
+  outline: 3px solid var(--blue);
+  outline-offset: 1px;
+}
+.link {
+  min-height: 40px;
+  font-size: 14px;
+}
+.need {
+  background: #f6f8fb;
+  border-radius: 12px;
+  padding: 14px;
+}
+.need > .field {
+  margin-top: 0;
+}
+.success {
+  text-align: center;
+  margin-top: 15px;
+}
+.success svg {
+  color: var(--blue);
+}
+.success button svg {
+  color: inherit;
+}
+#toast {
+  position: fixed;
+  bottom: 36px;
+  left: 50%;
+  transform: translate(-50%, 15px);
+  opacity: 0;
+  background: var(--ink);
+  color: white;
+  border-radius: 12px;
+  padding: 11px 20px;
+  z-index: 12;
+  pointer-events: none;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+#toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.more {
+  display: none;
+}
+@media (max-width: 1140px) {
+  :root {
+    --g: 18px;
+  }
+  .wrap {
+    width: 93%;
+  }
+  .body {
+    padding: 15px;
+  }
+  .meta {
+    gap: 8px 12px;
+    font-size: 13px;
+  }
+  .tags {
+    gap: 5px;
+  }
+  .chip {
+    font-size: 12px;
+    padding: 3px 7px;
+  }
+  .tags em {
+    margin: 0;
+  }
+  .foot small {
+    font-size: 12px;
+  }
+  .org {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .detail {
+    gap: 24px;
+  }
+  .panel {
+    padding: 18px;
+  }
+}
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .choices {
+    gap: 8px;
+  }
+  .picker {
+    padding: 0 9px;
+    gap: 5px;
+  }
+  .views {
+    gap: 8px;
+  }
+  .sort {
+    padding: 0;
+  }
+  .view button {
+    width: 31px;
+  }
+  .top nav {
+    margin: 0 auto;
+    gap: 22px;
+  }
+  .top nav a {
+    font-size: 15px;
+  }
+  .tools {
+    gap: 16px;
+  }
+  .top .primary {
+    padding: 0 14px;
+  }
+  .logo {
+    font-size: 23px;
+  }
+  .detail {
+    grid-template-columns: minmax(0, 1fr) 315px;
+  }
+  .banner {
+    aspect-ratio: 1.6;
+  }
+}
+@media (max-width: 850px) {
+  .view {
+    display: none;
+  }
+  .profile svg {
+    display: none;
+  }
+  .filters {
+    gap: 6px;
+  }
+  .top nav {
+    gap: 17px;
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --round: 16px;
+    --g: 18px;
+  }
+  .wrap {
+    width: calc(100% - 32px);
+  }
+  .top {
+    height: 62px;
+  }
+  .top nav,
+  .profile svg,
+  .views,
+  .choices > .picker:nth-of-type(n + 4) {
+    display: none;
+  }
+  .logo {
+    font-size: 22px;
+    gap: 2px;
+  }
+  .logo svg {
+    width: 38px;
+  }
+  .top .primary {
+    height: 35px;
+    font-size: 14px;
+    padding: 0 15px 0 11px;
+  }
+  .profile img {
+    width: 34px;
+    height: 34px;
+  }
+  #dock {
+    background: #fffe;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 5;
+    display: flex;
+    justify-content: space-evenly;
+    box-shadow: 0 -4px 25px #19274306;
+    border-top: 1px solid var(--line);
+    backdrop-filter: blur(15px);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  #dock a {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    flex-direction: column;
+    font-size: 11px;
+    color: #53627a;
+    min-height: 63px;
+  }
+  #main {
+    padding-bottom: calc(62px + env(safe-area-inset-bottom));
+  }
+  #search {
+    height: 43px;
+    padding: 4px 4px 4px 13px;
+    width: min(100%, 370px);
+    gap: 7px;
+  }
+  #search input {
+    font-size: 14px;
+  }
+  #search .icon {
+    width: 18px;
+  }
+  #search button {
+    font-size: 14px;
+    padding: 0 18px;
+  }
+  .filters {
+    margin: 17px 0 15px;
+    gap: 7px;
+  }
+  .more {
+    min-width: 40px;
+    display: inline-flex;
+    flex: none;
+    height: 40px;
+    border: 1px solid #dee4ed;
+    border-radius: 11px;
+    padding: 0 10px;
+    font-size: 13px;
+  }
+  .more.chosen {
+    color: var(--blue);
+    background: var(--ice);
+  }
+  .choices {
+    flex: 1;
+    gap: 6px;
+    min-width: 0;
+  }
+  .picker {
+    padding: 0 5px;
+    flex: 1;
+    min-width: 0;
+    justify-content: center;
+    height: 40px;
+    font-size: 13px;
+    border-radius: 11px;
+    gap: 3px;
+  }
+  .picker span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .picker svg:first-child {
+    display: none;
+  }
+  .picker .i-chevron-down {
+    width: 13px;
+    margin: 0;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .body {
+    padding: 15px 16px 13px;
+  }
+  h3 {
+    font-size: 18px;
+  }
+  .meta {
+    font-size: 13.5px;
+    gap: 6px 15px;
+  }
+  .tags {
+    margin: 14px 0 15px;
+    gap: 6px;
+  }
+  .chip {
+    padding: 4px 8px;
+  }
+  .foot {
+    padding-top: 12px;
+  }
+  .org {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .cover .save {
+    width: 38px;
+    height: 38px;
+    right: 12px;
+    top: 12px;
+  }
+  .type {
+    left: 13px;
+    top: 13px;
+  }
+  .list .card {
+    display: flex;
+  }
+  .list .body {
+    padding: 15px;
+  }
+  .list .cover {
+    aspect-ratio: 1.95;
+    min-height: unset;
+  }
+  .back,
+  .trail {
+    min-height: 56px;
+  }
+  .detail {
+    display: block;
+  }
+  .banner {
+    aspect-ratio: 1.85;
+  }
+
+  .desc .meta {
+    font-size: 14px;
+    gap: 7px 12px;
+  }
+  h1,
+  .desc h1 {
+    font-size: 24px;
+  }
+  h2 {
+    font-size: 18px;
+  }
+  .desc {
+    margin-top: 16px;
+  }
+  .desc p,
+  .bio p {
+    font-size: 15px;
+  }
+  body:has(.detail) #dock {
+    display: none;
+  }
+  body:has(.detail) #main {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+  .sticky-cta {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    z-index: 4;
+  }
+  .deadline {
+    margin: 0;
+    font-size: 12px;
+    white-space: nowrap;
+    gap: 4px;
+  }
+  .sticky-cta .primary {
+    max-width: 47%;
+    padding: 0 10px;
+  }
+
+  .bio > div {
+    padding: 18px;
+  }
+  .bio h1 {
+    margin: 0;
+  }
+  .page-title {
+    margin: 22px 0 16px;
+  }
+  .entry {
+    gap: 10px;
+    padding: 15px;
+    align-items: start;
+    flex-wrap: wrap;
+  }
+  .entry > img {
+    width: 76px;
+    height: 80px;
+  }
+  .entry .entry-content {
+    flex: 1;
+    min-width: 60%;
+  }
+  .entry button {
+    width: 100%;
+    height: 40px;
+    margin-top: 3px;
+  }
+  .entry h3 {
+    font-size: 16px;
+  }
+  .tabs button {
+    font-size: 14px;
+  }
+  footer {
+    font-size: 11px;
+    margin: 30px 0 17px;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  dialog {
+    margin: auto auto 0;
+    width: 100%;
+    max-width: 100%;
+    border-radius: 22px 22px 0 0;
+  }
+  .dhead {
+    padding: 14px 17px;
+  }
+  .dbody {
+    padding: 17px 18px calc(20px + env(safe-area-inset-bottom));
+  }
+  .field input,
+  .field .field-pick,
+  .field textarea {
+    font-size: 16px;
+    min-width: 0;
+    padding: 10px 8px;
+  }
+  .two {
+    gap: 8px;
+  }
+  #toast {
+    bottom: 96px;
+  }
+}
+
+@media (max-width: 365px) {
+  #search input {
+    font-size: 13px;
+  }
+  #search button {
+    padding: 0 14px;
+  }
+  .picker {
+    font-size: 12px;
+    padding: 0 3px;
+  }
+  .chip {
+    padding: 3px 6px;
+  }
+  .org {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .meta {
+    gap: 6px 10px;
+  }
+  .foot small {
+    font-size: 11px;
+  }
+  .more {
+    padding: 0 8px;
+  }
+  .sticky-cta {
+    padding-inline: 10px;
+  }
+  .deadline svg {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 760px) {
+  .grid:not(.list) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .body {
+    padding: 13px;
+  }
+  .chip {
+    font-size: 11.5px;
+    padding: 3px 5px;
+  }
+  .org,
+  .foot small {
+    font-size: 11.5px;
+  }
+}
+.thumbs + small {
+  margin-bottom: 15px;
+}
+
+/* Club identity is shared across the directory, profiles and applications. */
+.grid .card.club {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  gap: 16px;
+  align-items: center;
+  padding: 22px 22px 17px;
+}
+.club .club-logo {
+  width: 72px;
+  height: 72px;
+}
+.club .meta {
+  margin: 6px 0 0;
+}
+.club p,
+.club .foot {
+  grid-column: 1/-1;
+}
+.club p {
+  align-self: start;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #536077;
+}
+.club .foot .meta {
+  margin: 0;
+  gap: 20px;
+}
+.club:hover .openings,
+.club:hover h3 {
+  color: var(--blue);
+}
+.club-bio > div {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 26px;
+  align-items: center;
+}
+.club-bio .club-logo {
+  grid-row: 1/4;
+  width: 120px;
+  height: 120px;
+}
+.club-bio h1 {
+  margin: 0;
+}
+@media (min-width: 761px) {
+  .grid.list .card.club {
+    grid-template-columns: auto 1fr auto;
+    grid-template-rows: auto auto;
+    gap: 8px 20px;
+    padding: 22px;
+  }
+  .list .club .club-logo {
+    grid-row: 1/3;
+  }
+  .list .club p {
+    grid-column: 2;
+  }
+  .list .club .foot {
+    grid-area: 1/3/3/4;
+    margin: auto 0;
+    gap: 24px;
+    padding: 0;
+    border: 0;
+  }
+}
+@media (max-width: 760px) {
+  .grid .card.club {
+    padding: 17px;
+    gap: 13px;
+  }
+  .club .club-logo {
+    width: 62px;
+    height: 62px;
+  }
+  .club-bio > div {
+    column-gap: 14px;
+  }
+  .club-bio .club-logo {
+    grid-row: 1;
+    width: 64px;
+    height: 64px;
+  }
+  .club-bio h1 {
+    font-size: 21px;
+  }
+  .club-bio .meta,
+  .club-bio p {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 365px) {
+  .club h3 {
+    font-size: 16px;
+  }
+  .club .club-logo {
+    width: 54px;
+    height: 54px;
+  }
+}
+
+/* Discovery: the three court surfaces share typography and controls. */
+body {
+  background: #f6f8fb;
+}
+.shelf {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: #f1f4f9;
+  border-radius: 50%;
+  color: var(--text);
+}
+.shelf:hover,
+.shelf[aria-current] {
+  background: var(--ice);
+  color: var(--blue);
+}
+.top .tools {
+  gap: 18px;
+}
+.hero {
+  --court: #08329d;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: 24px;
+  border-radius: 22px;
+  padding: 0 4.25%;
+  height: clamp(226px, 18.5vw, 262px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  background:
+    linear-gradient(106deg, #07174342, transparent 60%),
+    linear-gradient(var(--court), var(--court));
+  color: #fff;
+}
+.hero.clubs {
+  --court: #0b483d;
+}
+.hero.plans {
+  --court: #a63e1f;
+}
+.hero-art {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background: var(--photo) right center / auto 100% no-repeat;
+  mask-image: linear-gradient(
+    to left,
+    #000 0,
+    #000 min(44%, 210cqh),
+    transparent min(68%, 290cqh)
+  );
+}
+.hero {
+  container-type: size;
+}
+.hero::before {
+  content: "";
+  inset: 0;
+  position: absolute;
+  z-index: -3;
+  background: var(--photo) left center / 200% auto no-repeat;
+  opacity: 0.32;
+  mix-blend-mode: luminosity;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #001d5026, transparent 69%);
+}
+.hero h1 {
+  display: flex;
+  align-items: center;
+  font-size: clamp(37px, 3.1vw, 48px);
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  transform: skew(-7deg);
+  line-height: 1.23;
+}
+.hero h1 i {
+  display: inline-block;
+  margin: 0 0 0 0.37em;
+  width: 0.18em;
+  height: 0.72em;
+  background: var(--lime);
+  transform: skew(-16deg);
+  box-shadow: 0.27em 0 0 var(--lime);
+}
+.hero p {
+  color: white;
+  opacity: 0.94;
+  margin: 8px 0 22px;
+  line-height: 1.55;
+  letter-spacing: 0.04em;
+  font-size: 15px;
+}
+#search button:hover {
+  background: #c6f415;
+}
+#search:focus-within {
+  box-shadow: 0 0 0 3px #dcff5199;
+}
+#search input::placeholder {
+  color: #68778f;
+}
+.filters .sort,
+.filters .sort:hover {
+  background: transparent;
+}
+.stamp {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 2px;
+  left: 15px;
+  top: 15px;
+  background: #ffffffef;
+  backdrop-filter: blur(10px);
+  color: var(--ink);
+  width: 50px;
+  height: 56px;
+  border-radius: 13px;
+  box-shadow: 0 2px 8px #001b4314;
+  line-height: 1;
+  font-size: 13px;
+  font-weight: 650;
+}
+.stamp span {
+  color: var(--blue);
+  font-size: 12px;
+}
+.stamp b {
+  font:
+    750 25px/1 "Helvetica Neue",
+    Arial,
+    sans-serif;
+  letter-spacing: -0.035em;
+}
+.cover .save {
+  top: 15px;
+  right: 15px;
+  box-shadow: 0 2px 8px #001b4314;
+}
+.closed .cover img {
+  filter: saturate(0.3);
+}
+.body h3 {
+  font-size: 20px;
+}
+.card .foot {
+  padding-top: 14px;
+}
+.tags .chip {
+  background: #edf3ff;
+  color: #3056aa;
+}
+.tags em {
+  font-weight: 500;
+}
+.progress-label strong {
+  color: var(--blue);
+  font-weight: 550;
+}
+.plan-card .offer {
+  color: var(--muted);
+}
+.plan-card .offer b {
+  font-size: 17px;
+}
+.plan-card .progress div {
+  border-radius: 10px;
+  background: linear-gradient(to right, #3867fb, #1f54f4);
+}
+.grid .card.club {
+  background: linear-gradient(
+    141deg,
+    color-mix(in srgb, var(--club) 6%, white),
+    white 49%
+  );
+}
+.club-name {
+  min-width: 0;
+}
+.club .foot {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+.club .openings {
+  font-size: 13px;
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  white-space: nowrap;
+  font-weight: 550;
+  color: #365dba;
+}
+.club-logo {
+  border-radius: 0;
+}
+.org .club-logo {
+  width: 28px;
+  height: 28px;
+}
+@media (min-width: 761px) {
+  .grid.list .event-card .cover {
+    min-height: 210px;
+  }
+  .list .body {
+    justify-content: center;
+  }
+  .list .plan-card .offer {
+    margin: 14px 0 9px;
+  }
+  .list .club .foot {
+    flex-wrap: nowrap;
+  }
+}
+@media (max-width: 1140px) {
+  .body h3 {
+    font-size: 18px;
+  }
+  .club .foot .meta {
+    gap: 10px;
+    font-size: 13px;
+  }
+  .club .openings {
+    font-size: 12px;
+  }
+}
+@media (max-width: 950px) {
+  .hero {
+    height: 211px;
+  }
+  .top .tools {
+    gap: 12px;
+  }
+}
+@media (max-width: 850px) {
+  .shelf {
+    display: none;
+  }
+  .hero h1 {
+    font-size: 32px;
+  }
+  .hero p {
+    margin: 8px 0 17px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 760px) {
+  .hero {
+    height: 178px;
+    border-radius: 18px;
+    margin-top: 14px;
+    padding: 0 18px;
+  }
+  .hero h1 {
+    font-size: 27px;
+  }
+  .hero p {
+    margin: 7px 0 18px;
+    font-size: 13px;
+  }
+  .hero::after {
+    background: linear-gradient(90deg, #03132c59, transparent 80%);
+  }
+  #search {
+    height: 44px;
+    border-radius: 12px;
+  }
+  .shelf {
+    display: grid;
+    background: none;
+    width: 36px;
+  }
+  .body h3 {
+    font-size: 19px;
+  }
+  .more {
+    background: white;
+  }
+  .stamp {
+    left: 13px;
+    top: 13px;
+    width: 46px;
+    height: 52px;
+    border-radius: 12px;
+  }
+  .stamp b {
+    font-size: 23px;
+  }
+  #dock a {
+    font-size: 12px;
+  }
+  #dock [aria-current] svg {
+    stroke-width: 2.2;
+  }
+  .club .foot .meta {
+    gap: 16px;
+  }
+  .grid .club p {
+    font-size: 14px;
+  }
+}
+@media (max-width: 599px) {
+  .hero-art {
+    background-position: right 0 top 0;
+    background-size: auto 84%;
+    mask-image: linear-gradient(0deg, transparent 30%, black 48%);
+  }
+  .hero::after {
+    background: linear-gradient(90deg, #04163880, transparent 90%);
+  }
+  .hero.clubs .hero-art,
+  .hero.plans .hero-art {
+    background-size: auto 74%;
+  }
+  #search {
+    width: 100%;
+  }
+}
+@media (max-width: 365px) {
+  .top .tools {
+    gap: 6px;
+  }
+  .shelf {
+    width: 30px;
+  }
+  .hero {
+    padding: 0 13px;
+    height: 162px;
+  }
+  .hero h1 {
+    font-size: 23px;
+  }
+  .hero p {
+    font-size: 12px;
+  }
+  .hero-art {
+    background-size: auto 78%;
+  }
+  .hero.clubs .hero-art,
+  .hero.plans .hero-art {
+    background-size: auto 64%;
+  }
+  .body h3 {
+    font-size: 17px;
+  }
+  .club .foot .meta {
+    gap: 9px;
+    font-size: 12px;
+  }
+  .club .openings {
+    font-size: 12px;
+  }
+}
+/* Detail action block, organization headers and cooperation workspace. */
+.detail aside {
+  grid-column: 2;
+  grid-row: 1/3;
+}
+.notes {
+  grid-column: 1;
+  line-height: 1.8;
+}
+.notes h2 {
+  margin: 20px 0 8px;
+}
+.notes h2:first-child {
+  margin-top: 0;
+}
+.notes p {
+  color: var(--text);
+}
+.notes .line:last-of-type {
+  margin-bottom: 10px;
+}
+.desc .orgblock {
+  background: white;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.desc .orgblock:hover {
+  border-color: #bcccf6;
+}
+.detail aside h2,
+.notes h2,
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.detail aside h2:before,
+.notes h2:before,
+.section-title:before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 17px;
+  transform: skew(-17deg);
+  border-radius: 1px;
+  background: var(--blue);
+  margin-left: 3px;
+}
+.section-title span,
+.tabs button span {
+  font: 600 13px/1.5 Arial;
+  color: var(--muted);
+  background: #e9edf4;
+  border-radius: 8px;
+  padding: 1px 7px;
+}
+.tabs .active span {
+  background: #dfe9ff;
+  color: var(--blue);
+}
+.resource b {
+  white-space: normal;
+  text-align: right;
+}
+.perks svg,
+.success svg {
+  color: #128364;
+}
+.success button svg {
+  color: inherit;
+}
+.perks svg {
+  font-weight: 650;
+  stroke-width: 2.5;
+}
+.detail .orgblock strong {
+  font-size: 16px;
+}
+.detail .progress {
+  margin-bottom: 4px;
+}
+.detail .progress-label {
+  margin-top: 22px;
+}
+.detail .wide {
+  gap: 12px;
+}
+.club-bio {
+  position: relative;
+  border: 1px solid var(--line);
+  isolation: isolate;
+  background: linear-gradient(
+    105deg,
+    white 40%,
+    color-mix(in srgb, var(--club) 12%, white)
+  );
+}
+.club-bio > div {
+  padding: 35px 4%;
+  min-width: 0;
+}
+.club-bio .club-logo {
+  width: 108px;
+  height: 108px;
+}
+.club-bio:before {
+  content: "";
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border: 3px solid currentColor;
+  border-radius: 50%;
+  right: -26px;
+  top: -15%;
+  opacity: 0.105;
+  color: var(--club);
+  transform: rotate(-28deg);
+  z-index: -1;
+  background:
+    radial-gradient(
+      ellipse at -26% 50%,
+      transparent 37%,
+      currentColor 37.2% 37.7%,
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 126% 50%,
+      transparent 37%,
+      currentColor 37.2% 37.7%,
+      transparent 38%
+    );
+}
+.club-bio .meta {
+  margin-top: 9px;
+}
+.club-bio p {
+  font-size: 15px;
+  max-width: 680px;
+  line-height: 1.65;
+}
+.club-bio .verified svg {
+  width: 21px;
+  height: 21px;
+}
+
+.tabs {
+  gap: 32px;
+}
+.entry {
+  padding: 20px;
+  gap: 22px;
+}
+.entry .flow,
+.partners,
+.reply {
+  display: flex;
+  align-items: center;
+}
+.entry .flow {
+  gap: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.reply {
+  gap: 6px;
+  font-size: 12px;
+  padding: 3px 9px;
+  background: #eff1f6;
+  border-radius: 8px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.reply[data-status="待回应"] {
+  color: #925107;
+  background: #fff3dd;
+}
+.reply[data-status="已完成"] {
+  color: #057454;
+  background: #e2f9ef;
+}
+.reply:before {
+  content: "";
+  height: 6px;
+  width: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.entry .entry-content {
+  flex: 1;
+  min-width: 0;
+}
+.entry .partners {
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.partners > svg {
+  color: #8995a8;
+}
+.partners .org .club-logo {
+  width: 22px;
+  height: 22px;
+}
+.entry .terms {
+  width: 30%;
+  padding: 0 12px 0 26px;
+  border-left: 1px solid var(--line);
+}
+.terms b,
+.terms a {
+  display: block;
+  margin-top: 6px;
+  line-height: 1.55;
+  font-weight: 550;
+}
+.terms a {
+  color: var(--blue);
+  font-size: 14px;
+}
+.entry h3 {
+  margin: 8px 0 11px;
+}
+.identity {
+  padding: 11px 13px;
+  background: #f3f6fc;
+  border-radius: 12px;
+  font-weight: 550;
+}
+.identity small {
+  margin-left: auto;
+}
+.dbody h4 small {
+  display: inline-block;
+  margin-left: 8px;
+}
+.supplies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.radio img {
+  width: 62px;
+  height: 50px;
+  border-radius: 8px;
+}
+.radio {
+  align-items: center;
+}
+.radio input {
+  margin: 0 2px 0 0;
+}
+.radio:has(:disabled) img {
+  opacity: 0.55;
+  filter: grayscale(0.6);
+}
+.radio:has(:disabled) small + small {
+  color: #955316;
+}
+.option .tile {
+  width: 49px;
+  height: 49px;
+  border-radius: 15px;
+}
+.option[data-do="newPlan"] .tile {
+  background: #fff0e5;
+  color: #c14f14;
+}
+#modal:has(#create) {
+  width: min(580px, 94vw);
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] {
+    animation: reveal 0.18s ease-out;
+  }
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(9px);
+    }
+  }
+  .save[aria-pressed="true"] svg {
+    animation: pop 0.26s ease-out;
+  }
+  @keyframes pop {
+    50% {
+      transform: scale(1.23);
+    }
+  }
+}
+@media (max-width: 1050px) {
+  .entry {
+    gap: 14px;
+  }
+  .entry > img {
+    width: 110px;
+    height: 104px;
+  }
+  .entry .terms {
+    width: 27%;
+    padding-left: 14px;
+  }
+  .entry .partners {
+    gap: 5px;
+  }
+  .entry .partners .org {
+    font-size: 12px;
+  }
+}
+@media (max-width: 760px) {
+  .detail .panel {
+    padding: 17px 16px;
+    margin: 0 0 22px;
+  }
+  .detail .resource {
+    padding: 12px 0;
+  }
+  .detail .resource .tile {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+  .detail .resource strong {
+    font-size: 14px;
+  }
+  .detail .resource small {
+    display: none;
+  }
+  .detail .panel h2:not(:first-child) {
+    margin-top: 18px;
+  }
+  .desc .orgblock {
+    padding: 12px 14px;
+    margin: 14px 0;
+  }
+  .desc h1 {
+    margin: 10px 0;
+  }
+  .desc .orgblock .club-logo {
+    width: 38px;
+    height: 38px;
+  }
+  .detail .orgblock strong {
+    font-size: 15px;
+  }
+  .detail .perks {
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+  .detail .panel {
+    position: static;
+  }
+  .sticky-cta {
+    box-shadow: 0 -5px 18px #0e275408;
+  }
+  .club-bio > div {
+    padding: 19px;
+  }
+  .club-bio .club-logo {
+    width: 62px;
+    height: 62px;
+  }
+  .club-bio .meta {
+    margin-top: 14px;
+  }
+  .club-bio .verified svg {
+    width: 16px;
+    height: 16px;
+  }
+  .club-bio:before {
+    width: 210px;
+    height: 210px;
+    right: -76px;
+    opacity: 0.07;
+  }
+  .club-bio p {
+    font-size: 14px;
+  }
+  .page-title .secondary {
+    height: 40px;
+    font-size: 14px;
+    padding: 0 12px;
+  }
+  .entry {
+    gap: 13px;
+    padding: 16px;
+  }
+  .entry > img {
+    width: 78px;
+    height: 82px;
+  }
+  .entry .terms {
+    width: 100%;
+    border: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 5px 10px;
+    background: #f6f8fb;
+    border-radius: 12px;
+    padding: 12px;
+  }
+  .entry b,
+  .entry .terms a {
+    margin: 0;
+    font-size: 14px;
+  }
+  .entry .terms a {
+    width: 100%;
+  }
+  .entry h3 {
+    margin: 5px 0;
+  }
+  .entry .partners .verified,
+  .entry .partners .org .club-logo {
+    display: none;
+  }
+  .entry .partners {
+    gap: 4px;
+  }
+  .entry .partners .org {
+    font-size: 12px;
+  }
+  .entry button {
+    height: 44px;
+  }
+  .tabs {
+    gap: 20px;
+  }
+  .tabs button {
+    gap: 4px;
+  }
+  .tabs button span {
+    font-size: 12px;
+  }
+  #modal:has(#create) {
+    width: 100%;
+  }
+  .radio img {
+    width: 50px;
+    height: 46px;
+  }
+  .radio {
+    gap: 10px;
+  }
+  .radio strong {
+    font-size: 14px;
+  }
+  .identity small {
+    font-size: 12px;
+  }
+  .hero.plans p {
+    letter-spacing: 0;
+  }
+  .hero:before {
+    background-size: 330% auto;
+  }
+}
+@media (max-width: 370px) {
+  .radio img {
+    display: none;
+  }
+  .tabs {
+    gap: 14px;
+  }
+  .entry .partners {
+    gap: 2px;
+  }
+  .hero.plans p {
+    font-size: 11px;
+  }
+  .detail .resource {
+    gap: 8px;
+  }
+}
+.page-title {
+  border-radius: var(--round);
+  overflow: hidden;
+  background: #dceefc;
+  isolation: isolate;
+  position: relative;
+  margin: 24px 0 19px;
+  padding: 0 4%;
+  min-height: 162px;
+}
+.page-title:before,
+.page-title:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.page-title:before {
+  background: var(--photo) left 35%/200% auto no-repeat;
+}
+.page-title:after {
+  background: var(--photo) right 38% / auto 159% no-repeat;
+  mask-image: linear-gradient(to left, #000 0, #000 31%, transparent 58%);
+}
+.page-title h1 {
+  font-size: 35px;
+  font-weight: 750;
+  transform: skew(-6deg);
+}
+.page-title p {
+  margin-top: 5px;
+  color: var(--text);
+}
+@media (min-width: 600px) and (max-width: 760px) {
+  #search {
+    width: 53%;
+  }
+}
+@media (min-width: 761px) and (max-width: 970px) {
+  .terms b {
+    font-size: 14px;
+    text-wrap: pretty;
+  }
+  .entry .terms {
+    width: 25%;
+    padding-right: 0;
+  }
+  .entry button {
+    padding: 0 12px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 760px) {
+  .page-title {
+    min-height: 121px;
+    margin: 16px 0 12px;
+    padding: 0 20px;
+  }
+  .page-title h1 {
+    font-size: 26px;
+  }
+  .page-title p {
+    font-size: 14px;
+  }
+  .page-title:after {
+    background-size: auto 109%;
+    mask-image: linear-gradient(to left, black 0, black 48%, transparent 90%);
+  }
+  .hero.plans .hero-art {
+    background-position: right -18px top;
+  }
+  #dock a {
+    min-height: 64px;
+  }
+  html {
+    scroll-padding-bottom: 90px;
+  }
+}
+@media (max-width: 390px) {
+  .hero.clubs .hero-art {
+    background-position: right -12px top;
+  }
+  .hero.clubs .hero-art,
+  .hero.plans .hero-art {
+    mask-image: linear-gradient(0deg, transparent 36%, black 52%);
+  }
+  .hero p {
+    letter-spacing: 0;
+  }
+}
+@media (max-width: 355px) {
+  .top .tools {
+    gap: 5px;
+  }
+  .hero.plans .hero-art {
+    background-position: right -20px top;
+  }
+  .top .logo {
+    font-size: 20px;
+  }
+  .top .logo svg {
+    width: 34px;
+  }
+  .page-title:after {
+    background-position: right -22px center;
+  }
+  .two:has(input[type="date"]),
+  .two:has(input[type="month"]) {
+    grid-template-columns: 1fr;
+  }
+}
+#refine {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 12px;
+}
+#refine .field {
+  margin: 0;
+}
+#refine .field:nth-of-type(odd):last-of-type {
+  grid-column: 1/-1;
+}
+#refine fieldset,
+.refine-action {
+  grid-column: 1/-1;
+  display: flex;
+  gap: 8px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+#refine legend {
+  margin: 0 0 8px;
+  font-weight: 550;
+  font-size: 14px;
+  color: var(--text);
+}
+#refine fieldset label {
+  flex: 1;
+  position: relative;
+  cursor: pointer;
+}
+#refine input {
+  position: absolute;
+  opacity: 0;
+}
+#refine fieldset span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  color: var(--text);
+  background: #f3f6fb;
+  border-radius: 12px;
+  font-size: 14px;
+}
+#refine :checked + span {
+  background: var(--ice);
+  color: var(--blue);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--blue);
+}
+#refine input:focus-visible + span {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.refine-action {
+  margin-top: 7px;
+}
+.refine-action .primary {
+  flex: 1;
+}
+.refine-action button {
+  height: 48px;
+}
+@media (max-width: 365px) {
+  #refine fieldset span {
+    font-size: 13px;
+  }
+}
+@media (max-width: 760px) {
+  #search input {
+    font-size: 16px;
+  }
+  #search input::placeholder {
+    font-size: 14px;
+  }
+}
+@media (max-width: 365px) {
+  #search input::placeholder {
+    font-size: 12px;
+  }
+}
+
+/* Shared select menus */
+.field .field-pick {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  white-space: normal;
+}
+.field-pick .i-chevron-down {
+  color: var(--muted);
+}
+.picker .i-chevron-down,
+.field-pick .i-chevron-down {
+  transition: transform 0.16s ease;
+}
+.picker[aria-expanded="true"],
+.field-pick[aria-expanded="true"] {
+  background: var(--ice);
+  border-color: transparent;
+  color: var(--deep);
+}
+.picker[aria-expanded="true"] svg,
+.field-pick[aria-expanded="true"] svg {
+  color: inherit;
+}
+[aria-expanded="true"] > .i-chevron-down {
+  transform: rotate(180deg);
+}
+.picker:focus-visible,
+.field-pick:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px #728198;
+}
+.pick-list {
+  position: fixed;
+  z-index: 40;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #d0d8e5 transparent;
+  padding: 6px;
+  border-radius: 16px;
+  background: white;
+  border: 1px solid #e5eaf2;
+  box-shadow:
+    0 12px 36px #1528461a,
+    0 3px 9px #1528460d;
+  transform-origin: top;
+  color: var(--text);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.pick-list.above {
+  transform-origin: bottom;
+}
+.pick-list [role="option"] {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  min-height: 40px;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+  transition: background-color 0.12s;
+}
+.pick-list .all-values {
+  position: relative;
+  margin-bottom: 11px;
+}
+.pick-list .all-values:after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: -6px;
+  height: 1px;
+  background: #edf0f5;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .pick-list [role="option"]:hover {
+    background: #f3f6fb;
+  }
+}
+.pick-list [role="option"][aria-selected="true"] {
+  background: var(--ice);
+  color: var(--deep);
+  font-weight: 600;
+}
+.pick-list .i-check {
+  stroke-width: 2.3;
+  color: var(--blue);
+}
+.pick-list .pointed {
+  box-shadow: inset 0 0 0 1.5px #8e9db4;
+}
+@media (max-width: 760px) {
+  .pick-list [role="option"] {
+    min-height: 44px;
+    font-size: 15px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pick-list {
+    animation: unfold 0.13s ease-out;
+  }
+  @keyframes unfold {
+    from {
+      opacity: 0.2;
+      transform: scale(0.985);
+    }
+  }
+}
+
+/* Cooperation workspace and printable collaboration record */
+.reply[data-status="已对接"] {
+  color: #5a43ae;
+  background: #f1efff;
+}
+.reply[data-status="已确认"] {
+  color: var(--deep);
+  background: var(--ice);
+}
+.entry .flow,
+.deal .flow,
+.deal .partners,
+.summary-bar {
+  flex-wrap: wrap;
+}
+.entry .flow .reply {
+  flex: none;
+}
+.entry button {
+  min-width: 144px;
+}
+.summary-bar,
+.deal-head,
+.deal .flow,
+.deal .as-role,
+.deal .scope,
+.plan-ref,
+.deal .secondary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.summary-bar {
+  padding: 13px 18px;
+  border-radius: 15px;
+  background: #f0f5fe;
+  margin-bottom: 20px;
+  gap: 22px;
+  color: var(--text);
+  font-size: 14px;
+}
+.summary-bar .secondary {
+  margin-left: auto;
+  background: white;
+  height: 39px;
+}
+.deal {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+.switch-side {
+  font-size: 13px;
+  color: var(--muted);
+  background: #f3f5f9;
+  border-radius: 20px;
+  height: 35px;
+  padding: 0 14px;
+}
+.switch-side:hover {
+  color: var(--deep);
+  background: var(--ice);
+}
+.deal-head {
+  gap: 22px;
+  margin: 6px 0 28px;
+}
+.deal-head > .photo {
+  width: 158px;
+  height: 115px;
+  border-radius: 16px;
+}
+.deal .flow,
+.deal .as-role {
+  font-size: 14px;
+  color: var(--muted);
+}
+.deal h1 {
+  font-size: 29px;
+  margin: 8px 0 12px;
+}
+.deal .partners {
+  gap: 10px;
+}
+.deal-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(318px, 34%);
+  align-items: start;
+  gap: 22px;
+}
+.deal .line {
+  padding: 13px 0;
+  align-items: start;
+}
+.deal .line b {
+  white-space: pre-wrap;
+}
+.deal .line:last-child {
+  border: 0;
+  padding-bottom: 0;
+}
+.deal .as-role {
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+.deal-next .as-role .club-logo {
+  width: 28px;
+  height: 28px;
+}
+.deal .secondary {
+  justify-content: center;
+}
+.deal .panel h2 {
+  margin: 0;
+}
+.deal .panel p {
+  font-size: 14px;
+  line-height: 1.75;
+  margin: 7px 0 20px;
+}
+.deal .contact {
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  margin-top: 20px;
+}
+.deal .contact small {
+  margin-top: 7px;
+}
+.end-deal {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.plan-ref,
+.fill-demo {
+  color: var(--blue);
+  font-size: 14px;
+  margin: 16px 0 0;
+}
+.stats,
+.shots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+.stats {
+  background: var(--ice);
+  border-radius: 14px;
+  padding: 18px 14px;
+  text-align: center;
+}
+.stats strong {
+  display: block;
+  font-size: 22px;
+  color: var(--deep);
+  margin-top: 3px;
+}
+.shots:empty,
+.shots[hidden] {
+  display: none;
+}
+.shots img {
+  height: auto;
+  aspect-ratio: 1.65;
+  border-radius: 10px;
+}
+.shots a:hover {
+  opacity: 0.87;
+}
+.scope {
+  margin: 14px 0;
+  color: #137056;
+}
+.proof {
+  margin-bottom: 25px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.copy-text {
+  width: 100%;
+  resize: vertical;
+}
+
+.photo-select {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  margin-top: 7px;
+  background: #f3f7ff;
+  color: var(--deep);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+}
+.photo-select:focus-within {
+  outline: 2px solid var(--blue);
+}
+.field .photo-select input {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  height: 100%;
+  margin: 0;
+}
+.deal .proof .link {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+#agreement .two + .two {
+  margin-top: 16px;
+}
+@media (max-width: 760px) {
+  .work-tabs {
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .work-tabs button {
+    font-size: 14px;
+  }
+  .work-tabs button:nth-child(n + 3) span {
+    display: none;
+  }
+  .summary-bar {
+    gap: 12px;
+    justify-content: space-between;
+    padding: 14px;
+  }
+  .summary-bar span {
+    width: 100%;
+    order: 3;
+  }
+  .summary-bar .secondary {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  .deal-head {
+    gap: 13px;
+    margin: 8px 0 18px;
+  }
+  .deal-head > .photo {
+    width: 78px;
+    height: 86px;
+    border-radius: 12px;
+  }
+  .deal h1 {
+    font-size: 19px;
+    line-height: 1.4;
+    margin: 6px 0;
+  }
+  .deal .flow,
+  .deal .org {
+    font-size: 12px;
+  }
+  .deal .partners {
+    gap: 5px;
+  }
+  .deal .partners .club-logo,
+  .deal .partners .verified {
+    display: none;
+  }
+  .deal-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .deal .panel {
+    width: 100%;
+    padding: 17px;
+  }
+  .deal .line {
+    font-size: 14px;
+    gap: 12px;
+    padding: 11px 0;
+  }
+  .deal .as-role {
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+  }
+  .deal .contact {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding-top: 14px;
+    margin-top: 14px;
+  }
+  .deal .contact small {
+    margin: 0;
+    font-size: 12px;
+  }
+  .deal .panel p {
+    margin: 5px 0 14px;
+  }
+  .deal .panel h2 {
+    font-size: 18px;
+  }
+  .switch-side {
+    font-size: 12px;
+    padding: 0 11px;
+  }
+  .stats,
+  .shots {
+    gap: 6px;
+  }
+  .stats {
+    padding: 14px 5px;
+  }
+  .stats strong {
+    font-size: 18px;
+  }
+  .stats small {
+    font-size: 12px;
+  }
+  .shots img {
+    aspect-ratio: 1.24;
+  }
+  .deal .wide {
+    height: 44px;
+    font-size: 15px;
+  }
+}
+@media (max-width: 380px) {
+  .work-tabs button span {
+    display: none;
+  }
+  .summary-bar .secondary {
+    font-size: 12px;
+    padding: 0 9px;
+  }
+  .deal-head > .photo {
+    display: none;
+  }
+  .entry .entry-content {
+    min-width: 50%;
+  }
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+  body:has(.deal) {
+    background: white;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  body:has(.deal) :is(#header, #dock, #toast, .trail, .deal-next, .plan-ref) {
+    display: none;
+  }
+  body:has(.deal) #main {
+    padding: 0;
+  }
+  body:has(.deal) .wrap {
+    width: 100%;
+  }
+  .deal-grid {
+    display: block;
+  }
+  .deal .agreement {
+    box-shadow: none;
+    border: 0;
+    padding: 0;
+  }
+  .deal .line {
+    font-size: 13px;
+    padding: 7px 0;
+    break-inside: avoid;
+  }
+  .deal .shots {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .deal .shots img {
+    max-height: 110px;
+    object-fit: contain;
+  }
+  .deal .deal-head {
+    margin-bottom: 20px;
+  }
+  .deal .deal-head h1 {
+    font-size: 23px;
+  }
+  .deal .deal-head > .photo {
+    width: 126px;
+    height: 90px;
+  }
+  .deal .stats {
+    padding: 12px;
+  }
+  body:has(.deal) footer {
+    margin-top: 20px;
+  }
+}
+.earlier {
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.earlier summary {
+  cursor: pointer;
+}
+@media screen and (max-width: 760px) {
+  body:has(.deal-next .primary) #dock {
+    display: none;
+  }
+  body:has(.deal-next .primary) #main {
+    padding-bottom: calc(86px + env(safe-area-inset-bottom));
+  }
+  .deal-next .primary {
+    z-index: 8;
+    position: fixed;
+    bottom: calc(11px + env(safe-area-inset-bottom));
+    left: 16px;
+    width: calc(100% - 32px);
+    height: 48px;
+  }
+  .deal-next:has(.primary):before {
+    content: "";
+    position: fixed;
+    bottom: 0;
+    inset-inline: 0;
+    height: calc(70px + env(safe-area-inset-bottom));
+    background: white;
+    box-shadow: 0 -5px 20px #2037660a;
+    z-index: 7;
+    border-top: 1px solid var(--line);
+  }
+  .deal-next .primary + .wide {
+    margin-top: 0;
+  }
+}
+</style>
 </head>
 <body>
 <header id="header"></header>
@@ -19,8 +3204,2104 @@
 <nav id="dock" aria-label="移动导航"></nav>
 <dialog id="modal" aria-labelledby="modal-title"></dialog>
 <div id="toast" role="status"></div>
-<script src="icons.js"></script>
-<script src="cooperation.js"></script>
-<script src="app.js"></script>
+<script>// Lucide · assets/lucide-license.txt
+const paths={
+  "search": "<path d=\"m21 21-4.34-4.34\" /><circle cx=\"11\" cy=\"11\" r=\"8\" />",
+  "x": "<path d=\"M18 6 6 18\" /><path d=\"m6 6 12 12\" />",
+  "map-pin": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" /><circle cx=\"12\" cy=\"10\" r=\"3\" />",
+  "calendar-days": "<path d=\"M8 2v3\" /><path d=\"M16 2v3\" /><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /><path d=\"M3 9h18\" /><path d=\"M8 13h.01\" /><path d=\"M12 13h.01\" /><path d=\"M16 13h.01\" /><path d=\"M8 17h.01\" /><path d=\"M12 17h.01\" /><path d=\"M16 17h.01\" />",
+  "users-round": "<path d=\"M18 21a8 8 0 0 0-16 0\" /><circle cx=\"10\" cy=\"8\" r=\"5\" /><path d=\"M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3\" />",
+  "chevron-down": "<path d=\"m6 9 6 6 6-6\" />",
+  "chevron-right": "<path d=\"m9 18 6-6-6-6\" />",
+  "chevron-left": "<path d=\"m15 18-6-6 6-6\" />",
+  "arrow-up-right": "<path d=\"M7 7h10v10\" /><path d=\"M7 17 17 7\" />",
+  "arrow-left": "<path d=\"m12 19-7-7 7-7\" /><path d=\"M19 12H5\" />",
+  "arrow-right": "<path d=\"M5 12h14\" /><path d=\"m12 5 7 7-7 7\" />",
+  "plus": "<path d=\"M5 12h14\" /><path d=\"M12 5v14\" />",
+  "check": "<path d=\"M20 6 9 17l-5-5\" />",
+  "badge-check": "<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76\" /><path d=\"m16 9-5.5 5.5L8 12\" />",
+  "bookmark": "<path d=\"M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z\" />",
+  "layout-grid": "<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\" /><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\" /><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\" /><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\" />",
+  "list": "<path d=\"M3 5h.01\" /><path d=\"M3 12h.01\" /><path d=\"M3 19h.01\" /><path d=\"M8 5h13\" /><path d=\"M8 12h13\" /><path d=\"M8 19h13\" />",
+  "rows-3": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /><path d=\"M21 9H3\" /><path d=\"M21 15H3\" />",
+  "arrow-down-up": "<path d=\"m3 16 4 4 4-4\" /><path d=\"M7 20V4\" /><path d=\"m21 8-4-4-4 4\" /><path d=\"M17 4v16\" />",
+  "arrow-up-down": "<path d=\"m21 16-4 4-4-4\" /><path d=\"M17 20V4\" /><path d=\"m3 8 4-4 4 4\" /><path d=\"M7 4v16\" />",
+  "sliders-horizontal": "<path d=\"M10 5H3\" /><path d=\"M12 19H3\" /><path d=\"M14 3v4\" /><path d=\"M16 17v4\" /><path d=\"M21 12h-9\" /><path d=\"M21 19h-5\" /><path d=\"M21 5h-7\" /><path d=\"M8 10v4\" /><path d=\"M8 12H3\" />",
+  "shapes": "<path d=\"M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z\" /><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\" /><circle cx=\"17.5\" cy=\"17.5\" r=\"3.5\" />",
+  "gift": "<path d=\"M12 7v14\" /><path d=\"M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8\" /><path d=\"M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5\" /><rect x=\"3\" y=\"7\" width=\"18\" height=\"4\" rx=\"1\" />",
+  "clock-3": "<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M12 6v6h4\" />",
+  "handshake": "<path d=\"m11 17 2 2a1 1 0 1 0 3-3\" /><path d=\"m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4\" /><path d=\"m21 3 1 11h-2\" /><path d=\"M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3\" /><path d=\"M3 4h8\" />",
+  "send": "<path d=\"M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z\" /><path d=\"M20.7 3.3 9.34 14.66\" />",
+  "package": "<path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\" /><path d=\"M12 22V12\" /><polyline points=\"3.29 7 12 12 20.71 7\" /><path d=\"m7.5 4.27 9 5.15\" />",
+  "check-circle-2": "<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"m16 9-5.5 5.5L8 12\" />",
+  "circle-check": "<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"m16 9-5.5 5.5L8 12\" />",
+  "circle-check-big": "<path d=\"M21.801 10A10 10 0 1 1 17 3.335\" /><path d=\"m9 11 3 3L22 4\" />",
+  "share-2": "<circle cx=\"18\" cy=\"5\" r=\"3\" /><circle cx=\"6\" cy=\"12\" r=\"3\" /><circle cx=\"18\" cy=\"19\" r=\"3\" /><line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\" /><line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\" />",
+  "globe": "<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\" /><path d=\"M2 12h20\" />",
+  "trophy": "<path d=\"M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2\" /><path d=\"M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2\" /><path d=\"M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3\" /><path d=\"M4 22h16\" /><path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\" /><path d=\"M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3\" />",
+  "building-2": "<path d=\"M10 12h4\" /><path d=\"M10 8h4\" /><path d=\"M14 21v-3a2 2 0 0 0-4 0v3\" /><path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\" /><path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\" />",
+  "user-round": "<circle cx=\"12\" cy=\"8\" r=\"5\" /><path d=\"M20 21a8 8 0 0 0-16 0\" />",
+  "user-round-check": "<path d=\"M2 21a8 8 0 0 1 13.292-6\" /><circle cx=\"10\" cy=\"8\" r=\"5\" /><path d=\"m16 19 2 2 4-4\" />",
+  "calendar-plus": "<path d=\"M16 18h6\" /><path d=\"M16 2v3\" /><path d=\"M19 15v6\" /><path d=\"M21 11.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.3\" /><path d=\"M3 9h18\" /><path d=\"M8 2v3\" />",
+  "megaphone": "<path d=\"M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z\" /><path d=\"M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14\" /><path d=\"M8 6v8\" />",
+  "list-filter": "<path d=\"M2 5h20\" /><path d=\"M6 12h12\" /><path d=\"M9 19h6\" />",
+  "funnel": "<path d=\"M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z\" />",
+  "trash-2": "<path d=\"M10 11v6\" /><path d=\"M14 11v6\" /><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\" /><path d=\"M3 6h18\" /><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\" />",
+  "circle-alert": "<circle cx=\"12\" cy=\"12\" r=\"10\" /><line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\" /><line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\" />",
+  "check-check": "<path d=\"M18 6 7 17l-5-5\" /><path d=\"m22 10-7.5 7.5L13 16\" />",
+  "image": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" /><circle cx=\"9\" cy=\"9\" r=\"2\" /><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" />",
+  "camera": "<path d=\"M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z\" /><circle cx=\"12\" cy=\"13\" r=\"3\" />",
+  "store": "<path d=\"M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5\" /><path d=\"M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244\" /><path d=\"M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05\" />",
+  "inbox": "<polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\" /><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11\" />",
+  "calendar-check": "<path d=\"M8 2v3\" /><path d=\"M16 2v3\" /><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /><path d=\"M3 9h18\" /><path d=\"m9 15 2 2 4-4\" />",
+  "clipboard-list": "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" /><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" /><path d=\"M12 11h4\" /><path d=\"M12 16h4\" /><path d=\"M8 11h.01\" /><path d=\"M8 16h.01\" />",
+  "pencil-line": "<path d=\"M13 21h8\" /><path d=\"m15 5 4 4\" /><path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" />",
+  "ticket": "<path d=\"M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\" /><path d=\"M13 5v2\" /><path d=\"M13 17v2\" /><path d=\"M13 11v2\" />",
+  "message-circle": "<path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\" />",
+  "heart": "<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\" />",
+  "link-2": "<path d=\"M9 17H7A5 5 0 0 1 7 7h2\" /><path d=\"M15 7h2a5 5 0 1 1 0 10h-2\" /><line x1=\"8\" x2=\"16\" y1=\"12\" y2=\"12\" />",
+  "calendar-range": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /><path d=\"M16 2v3\" /><path d=\"M3 9h18\" /><path d=\"M8 2v3\" /><path d=\"M17 13h-6\" /><path d=\"M13 17H7\" /><path d=\"M7 13h.01\" /><path d=\"M17 17h.01\" />",
+  "menu": "<path d=\"M4 5h16\" /><path d=\"M4 12h16\" /><path d=\"M4 19h16\" />",
+  "circle-user-round": "<path d=\"M17.925 20.056a6 6 0 0 0-11.851.001\" /><circle cx=\"12\" cy=\"11\" r=\"4\" /><circle cx=\"12\" cy=\"12\" r=\"10\" />",
+  "rotate-ccw": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /><path d=\"M3 3v5h5\" />",
+  "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\" /><path d=\"M12 2v2\" /><path d=\"M12 20v2\" /><path d=\"m4.93 4.93 1.41 1.41\" /><path d=\"m17.66 17.66 1.41 1.41\" /><path d=\"M2 12h2\" /><path d=\"M20 12h2\" /><path d=\"m6.34 17.66-1.41 1.41\" /><path d=\"m19.07 4.93-1.41 1.41\" />",
+  "map": "<path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\" /><path d=\"M15 5.764v15\" /><path d=\"M9 3.236v15\" />",
+  "sparkles": "<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" /><path d=\"M20 2v4\" /><path d=\"M22 4h-4\" /><circle cx=\"4\" cy=\"20\" r=\"2\" />",
+  "house": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />",
+  "layers": "<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\" /><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\" /><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\" />",
+  "tag": "<path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\" /><circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />",
+  "tags": "<path d=\"M13.172 2a2 2 0 0 1 1.414.586l6.71 6.71a2.4 2.4 0 0 1 0 3.408l-4.592 4.592a2.4 2.4 0 0 1-3.408 0l-6.71-6.71A2 2 0 0 1 6 9.172V3a1 1 0 0 1 1-1z\" /><path d=\"M2 7v6.172a2 2 0 0 0 .586 1.414l6.71 6.71a2.4 2.4 0 0 0 3.191.193\" /><circle cx=\"10.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\" />",
+  "flag": "<path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\" />",
+  "user": "<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\" /><circle cx=\"12\" cy=\"7\" r=\"4\" />",
+  "search-x": "<path d=\"m13.5 8.5-5 5\" /><path d=\"m8.5 8.5 5 5\" /><circle cx=\"11\" cy=\"11\" r=\"8\" /><path d=\"m21 21-4.3-4.3\" />",
+  "shield-check": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /><path d=\"m9 12 2 2 4-4\" />"
+};
+
+paths.bottle = '<path d="M9 2h6v4H9zM9 6l-2 4v10a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V10l-2-4M7 12h10M7 18h10"/>';
+
+// One local record represents both participants in the offline demo.
+// The role switch is for preview only. It never signs or submits on its own.
+const roleTitle = { club: "主理人", brand: "品牌方" };
+const otherSide = (side) => (side === "club" ? "brand" : "club");
+const senderSide = (r) => (r.pid ? "club" : "brand");
+const mySide = (r) => (r.incoming ? otherSide(senderSide(r)) : senderSide(r));
+let previewSide;
+const viewingSide = (r) => previewSide || mySide(r);
+const counterpart = (r, side) =>
+  orgs[side === "club" ? item(r.eid).org : r.org];
+const closedDeal = (r) => ["已撤回", "已婉拒", "已取消"].includes(r.status);
+const used = (plan) =>
+  plan.used +
+  state.records.filter((r) => r.pid === plan.id && r.agreed && !closedDeal(r))
+    .length;
+const completed = (o) =>
+  o.count +
+  state.records.filter(
+    (r) =>
+      r.status === "已完成" && (r.org === o.id || item(r.eid).org === o.id),
+  ).length;
+const dealStatus = (r) =>
+  `<span class="reply" data-status="${esc(r.status)}">${esc(r.status)}</span>`;
+const participants = (r) =>
+  `<div class="partners">${byline(counterpart(r, "club"))}${icon("x", 13)}${byline(counterpart(r, "brand"))}</div>`;
+const shiftDay = (date, n) => {
+  const d = new Date(date + "T12:00:00Z");
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+};
+function draftTerms(r) {
+  const e = item(r.eid),
+    p = item(r.pid);
+  const date = e.date.length === 10 ? e.date : "";
+  return {
+    date,
+    venue: e.venue === "场地待定" ? "" : e.venue,
+    offer: r.offer,
+    rights: r.message,
+    arrival: date ? shiftDay(date, -2) : "",
+    due: date ? shiftDay(e.finish || date, 3) : "",
+    cost: p?.freight ? "运费" + p.freight + "，其他费用另议" : "",
+    usage: "仅限品牌内部复盘，公开发布需另行授权",
+  };
+}
+function sampleEvidence(r) {
+  const e = item(r.eid);
+  const qty =
+    (r.terms.offer.match(/\d+\s*(?:份|支|套|瓶|箱|件|包)/) || [])[0] ||
+    "按约收到";
+  return {
+    people: String(Math.max(1, e.num - 2)),
+    received: qty,
+    given: qty,
+    link: r.id === "match" ? "https://example.com/recap" : "",
+    sample: true,
+    feedback: "签到时发放，球友反馈独立包装方便随身携带。",
+    photos: r.id === "match" ? [1, 10, 4, 6, 2] : [e.img, 1, 10],
+  };
+}
+function initDeals() {
+  for (const r of state.records) if (r.status === "沟通中") r.status = "已对接";
+  if (state.dealSamples) return;
+  for (const [id, eid, pid, org, offer, message] of [
+    [
+      "match",
+      "e0",
+      "p1",
+      7,
+      "电解质饮料 64 瓶",
+      "补给区展示、5 张活动照片、社群回顾",
+    ],
+    [
+      "review",
+      "e3",
+      null,
+      6,
+      "运动防晒试用装 48 份",
+      "签到区试用、3 张现场照片及球友反馈",
+    ],
+    ["follow", "e5", null, 6, "防晒礼盒 8 份", "颁奖区产品展示、3 张颁奖照片"],
+  ]) {
+    if (state.records.some((r) => r.eid === eid && r.org === org)) continue;
+    const r = {
+      id,
+      eid,
+      pid,
+      org,
+      offer,
+      message,
+      version: 1,
+      status: pid ? "已对接" : "已确认",
+    };
+    r.terms = { ...draftTerms(r), cost: "品牌包邮，社群承担现场布置费用" };
+    if (pid) r.signedBy = "brand";
+    else r.agreed = true;
+    if (id === "review") r.proof = sampleEvidence(r);
+    state.records.push(r);
+  }
+  state.dealSamples = true;
+  persist();
+}
+function nextStep(r, side = mySide(r)) {
+  const mine = (label, info) => ({ label, info, todo: true });
+  const wait = (info, label = "查看合作单") => ({ label, info, todo: false });
+  if (closedDeal(r)) return wait(r.reason || r.status, "查看记录");
+  if (r.status === "待回应")
+    return senderSide(r) === side
+      ? wait("等对方回应", "查看申请")
+      : mine("查看申请", "等你回应申请");
+  if (r.status === "已对接") {
+    if (!r.signedBy) return mine("拟定合作单", "微信谈妥后，核对合作条件");
+    return r.signedBy === side
+      ? wait("等" + roleTitle[otherSide(side)] + "确认第 " + r.version + " 版")
+      : mine("确认合作单", "对方已确认，等你核对");
+  }
+  if (r.status === "已完成") return wait("品牌已验收", "查看结案报告");
+  if (r.proof && !r.revise)
+    return side === "brand"
+      ? mine("验收材料", "主理人已交付")
+      : wait("等品牌验收", "查看材料");
+  const due = fmt(r.terms.due) + "前交付";
+  if (r.revise)
+    return side === "club"
+      ? mine("补充材料", "品牌请你补充材料")
+      : wait("等主理人补充材料");
+  return side === "club"
+    ? mine("提交材料", due)
+    : wait("等主理人交付 · " + fmt(r.terms.due) + " 截止");
+}
+const brandRecords = () =>
+  state.records.filter((r) => mySide(r) === "brand" && r.org === 6);
+function work() {
+  const records = state.records,
+    groups = {
+      all: records,
+      todo: records.filter((r) => nextStep(r).todo),
+      club: records.filter((r) => mySide(r) === "club"),
+      brand: brandRecords(),
+    };
+  const rows = groups[tab] || records;
+  const scope = tab === "club" || tab === "brand" ? rows : records;
+  const tabs = Object.entries({
+    all: "全部",
+    todo: "待我处理",
+    club: "我是主理人",
+    brand: "我是品牌方",
+  })
+    .map(
+      ([id, name]) =>
+        `<button class="${tab === id ? "active" : ""}" data-do="tab" data-id="${id}" aria-pressed="${tab === id}">${name} <span>${groups[id].length}</span></button>`,
+    )
+    .join("");
+  const accepted = groups.brand.filter((r) => r.status === "已完成");
+  const waiting = groups.brand.filter(
+    (r) => r.status === "已确认" && !nextStep(r).todo,
+  );
+  return `<div class="page-title" style="--photo:url('${asset("sky")}')"><div><h1>我的合作</h1>
+ <p>${scope.filter((r) => nextStep(r).todo).length} 项待处理 · ${scope.filter((r) => r.status === "已完成").length} 场已完成</p></div></div>
+ <div class="tabs work-tabs">${tabs}</div>
+ ${tab === "brand" ? `<div class="summary-bar">${byline(orgs[6])}<span>待交付 ${waiting.length}　待验收 ${groups.brand.filter((r) => r.status === "已确认" && nextStep(r).todo).length}　已完成 ${accepted.length}</span><button class="secondary" data-do="export-brand">${icon("clipboard-list", 16)}导出合作汇总</button></div>` : ""}
+ <div class="records">${
+   rows
+     .map((r) => {
+       const e = item(r.eid),
+         step = nextStep(r);
+       return `<article class="panel entry">
+ ${pic(e.img)}
+ <div class="entry-content"><div class="flow">${dealStatus(r)}${esc(step.info)}</div>
+ <h3><a href="#deal/${r.id}">${esc(e.title)}</a></h3>${participants(r)}</div>
+ <div class="terms"><small>${r.incoming ? "收到" : "发出"}的申请 · ${r.terms ? fmt(r.terms.date) : when(e)}</small><b>${esc(r.terms?.offer || r.offer)}</b></div>
+ <button class="${step.todo ? "primary" : "secondary"}" data-do="request" data-id="${r.id}">${step.label}${icon("arrow-right", 16)}</button></article>`;
+     })
+     .join("") ||
+   empty(
+     tab === "todo" ? "目前没有待办" : "暂无合作记录",
+     "去看赞助机会",
+     "plans",
+   )
+ }</div>`;
+}
+
+function termLines(r) {
+  const t = r.terms;
+  if (!t) return line("赞助方案", r.offer) + line("合作权益", r.message);
+  return (
+    line("赞助内容", t.offer) +
+    line("社群交付", t.rights) +
+    line("活动安排", fmt(t.date, true) + " · " + t.venue) +
+    line("到位日期", fmt(t.arrival, true)) +
+    line("费用承担", t.cost) +
+    line("交付截止", fmt(t.due, true)) +
+    line("素材授权", t.usage)
+  );
+}
+function proofBlock(r) {
+  const p = r.proof;
+  return `<div class="proof"><div class="spread"><h2>活动实绩</h2><small>${p.sample ? "示例材料 · " : ""}${r.status === "已完成" ? "已验收" : r.revise ? "待补充" : "待验收"}</small></div>
+ <div class="stats">${[
+   ["实际到场", p.people + " 人"],
+   ["实际收到", p.received],
+   ["实际发放", p.given],
+ ]
+   .map(([k, v]) => `<div><small>${k}</small><strong>${esc(v)}</strong></div>`)
+   .join("")}</div>
+ <div class="shots">${p.photos.map((img, i) => `<a href="${typeof img === "number" ? asset(img) : esc(img)}" download="现场照片-${i + 1}.${typeof img === "number" ? "webp" : "jpg"}" title="保存照片"><img src="${typeof img === "number" ? asset(img) : esc(img)}" alt="现场照片 ${i + 1}"></a>`).join("")}</div>
+ ${p.link ? `<div class="line"><span>回顾链接</span><a class="link" rel="noopener noreferrer" target="_blank" href="${esc(p.link)}">${esc(p.link)}</a></div>` : ""}${p.feedback ? line("现场反馈", p.feedback) : ""}
+ <small class="scope">${icon("shield-check", 16)}${esc(r.terms.usage)}</small></div>`;
+}
+function dealActions(r, side) {
+  const button = (cmd, label, cls = "primary wide") =>
+    `<button class="${cls}" data-do="${cmd}" data-id="${r.id}">${label}</button>`;
+  const sub = (cmd, label) => button(cmd, label, "secondary wide");
+  const info = (title, text) => `<h2>${title}</h2><p>${esc(text)}</p>`;
+  if (closedDeal(r)) return info(r.status, r.reason || "本次申请已结束");
+  if (r.status === "待回应")
+    return (
+      info(
+        senderSide(r) === side ? "等待对方回应" : "是否同意对接？",
+        "双方同意后才显示微信号。对接后可在微信谈细节，暂不占用赞助名额。",
+      ) +
+      (senderSide(r) === side
+        ? sub("withdraw", "撤回申请")
+        : button("accept", "同意对接") + sub("decline", "婉拒"))
+    );
+  const club = side === "club";
+  if (r.status === "已完成")
+    return (
+      info(
+        "品牌已验收",
+        club
+          ? "本次合作已计入社群主页。主页只展示累计次数，照片和反馈仅双方可见。"
+          : "结案报告已汇总约定、实绩与授权范围，可保存给团队复盘。",
+      ) +
+      (club ? button("copy-track", "复制社群合作履历") : "") +
+      button(
+        "print-report",
+        icon("clipboard-list") + "打印 / 存为 PDF",
+        club ? "secondary wide" : "primary wide",
+      ) +
+      `<a class="secondary wide" href="#${club ? "club/" + item(r.eid).org : r.org === 6 ? "work" : "brand/" + r.org}" ${club || r.org !== 6 ? "" : 'data-do="brand-summary"'}>${club ? "查看社群主页" : r.org === 6 ? "查看品牌汇总" : "查看品牌主页"}${icon("arrow-right", 16)}</a>`
+    );
+  let body = "";
+  if (r.status === "已对接") {
+    const quota = r.pid
+      ? r.agreed
+        ? "原名额保留，双方确认后更新约定。"
+        : "双方确认同一版后，锁定 1 场计划名额。"
+      : "双方确认后，交付要求和截止日会记在这里。";
+    if (!r.signedBy)
+      body =
+        info("微信谈妥了吗？", "赞助和回报已预填，核对后请对方确认。" + quota) +
+        button("edit-terms", "拟定合作单");
+    else
+      body =
+        info(nextStep(r, side).info, quota) +
+        (r.signedBy !== side
+          ? button("sign", "确认第 " + r.version + " 版合作单")
+          : "") +
+        sub("edit-terms", "修改约定");
+  } else if (r.proof && !r.revise) {
+    body = club
+      ? info(
+          "等待品牌验收",
+          "验收后自动生成结案报告，社群主页的已完成合作次数会增加 1 次。",
+        )
+      : info(
+          "核对交付材料",
+          "对照约定检查数量、照片和反馈。验收后会生成结案报告，计入双方合作次数。",
+        ) +
+        button("approve", "验收并生成报告") +
+        sub("revise", "请主理人补充");
+  } else {
+    body =
+      info(
+        r.revise
+          ? "需要补充材料"
+          : club
+            ? "活动结束后提交材料"
+            : "等待主理人交付",
+        r.revise ||
+          fmt(r.terms.due, true) +
+            "前提交。" +
+            (club
+              ? "品牌验收后，社群主页会增加 1 次已完成合作。"
+              : "可复制交付清单，微信提醒对方。"),
+      ) +
+      (club ? button("evidence", r.revise ? "补充材料" : "提交交付材料") : "") +
+      (!r.proof ? sub("edit-terms", "变更约定") : "");
+  }
+  const who = counterpart(r, otherSide(side));
+  return (
+    body +
+    sub(
+      "summary",
+      icon("clipboard-list", 16) +
+        (r.status === "已对接" ? "复制合作摘要" : "复制交付清单"),
+    ) +
+    `<div class="contact">${byline(who)}<small>演示微信号　RL_demo_${who.id + 1}</small></div>` +
+    (r.status === "已对接" && !r.agreed
+      ? button("cancel-deal", "结束对接", "link end-deal")
+      : "")
+  );
+}
+function dealPage(r) {
+  const e = item(r.eid),
+    p = item(r.pid),
+    side = viewingSide(r),
+    done = r.status === "已完成";
+  return `<div class="deal"><div class="spread trail">${back("work", "我的合作")}
+ <button class="switch-side" data-do="switch-side" data-id="${r.id}">${icon("rotate-ccw", 15)}演示切换至${roleTitle[otherSide(side)]}</button></div>
+ <div class="deal-head">${pic(e.img)}<div>
+ <div class="flow">${dealStatus(r)}<span>${done ? "结案报告" : r.terms ? "合作单 · 第 " + r.version + " 版" : "合作申请"}</span></div>
+ <h1>${esc(e.title)}</h1>${participants(r)}</div></div>
+ <div class="deal-grid"><div class="panel agreement">
+ ${r.proof ? proofBlock(r) : ""}
+ <div class="spread"><h2>${r.terms ? "合作约定" : "申请内容"}</h2>${r.terms ? `<small>${r.signedBy ? roleTitle[r.signedBy] + "已确认" : "双方已确认"}</small>` : ""}</div>
+ ${termLines(r)}
+ ${r.previous ? `<details class="earlier"><summary>查看原约定 · 第 ${r.previous.version} 版</summary>${termLines(r.previous)}</details>` : ""}
+ ${p ? `<a class="plan-ref" href="#plan/${p.id}">${icon("gift", 16)}${esc(p.title)}${icon("chevron-right", 14)}</a>` : ""}
+ </div>
+ <div class="panel deal-next"><div class="as-role">${badge(counterpart(r, side))}${esc(counterpart(r, side).name)} · ${roleTitle[side]}</div>
+ ${dealActions(r, side)}</div></div></div>`;
+}
+function editTerms(r) {
+  const t = r.terms || draftTerms(r),
+    e = item(r.eid),
+    p = item(r.pid);
+  dialog(
+    r.terms ? "修改合作约定" : "拟定合作单",
+    `<form id="agreement" data-id="${r.id}">
+ <strong>${esc(e.title)}</strong>
+ ${p ? line("计划要求", p.returns) : ""}
+ ${field("赞助内容和数量", "offer", "", "text", t.offer, 'maxlength="200"')}
+ <label class="field">社群交付内容<textarea name="rights" required rows="2" maxlength="500">${esc(t.rights)}</textarea></label>
+ <div class="two">${field("活动日期", "date", "", "date", t.date)}${field("活动场地", "venue", "请确定具体场地", "text", t.venue)}</div>
+ <div class="two">${field("赞助到位日期", "arrival", "", "date", t.arrival)}${field("交付截止日", "due", "", "date", t.due)}</div>
+ ${field("费用承担", "cost", "如品牌包邮，无其他费用", "text", t.cost)}
+ ${field("素材授权范围", "usage", "", "text", t.usage)}
+ <small>你将确认第 ${(r.version || 0) + 1} 版，等对方确认后生效。改期或调整数量需重新确认。</small>
+ ${submit("确认此版，交对方核对")}</form>`,
+  );
+}
+function evidenceForm(r) {
+  const p = r.proof || {};
+  dialog(
+    r.revise ? "补充交付材料" : "提交交付材料",
+    `<form id="evidence" data-id="${r.id}">
+ <strong>${esc(item(r.eid).title)}</strong>
+ ${line("约定交付", r.terms.rights)}${r.revise ? line("需要补充", r.revise) : ""}
+ <button class="link fill-demo" type="button" data-do="fill-demo" data-id="${r.id}">${icon("sparkles", 16)}填入演示数据和照片</button>
+ ${field("实际到场人数", "people", "人", "number", p.people, 'min="0" max="999999"')}
+ <div class="two">${field("实际收到", "received", "如 64 瓶", "text", p.received)}${field("实际发放", "given", "如 60 瓶", "text", p.given)}</div>
+ <label class="field">现场照片或回顾链接，至少一项<span class="photo-select">${icon("camera", 18)}选择现场照片<input aria-label="选择现场照片" name="photos" type="file" multiple accept="image/jpeg,image/png,image/webp"></span></label>
+ <small id="photo-note">最多 9 张，选择新照片会替换原照片</small>
+ <div class="shots" id="preview"></div>
+ <label class="field">回顾或材料链接<input type="url" name="link" value="${esc(p.link)}" placeholder="https://"></label>
+ <label class="field">现场反馈（选填）<textarea rows="2" name="feedback" maxlength="500" placeholder="球友的实际使用感受">${esc(p.feedback)}</textarea></label>
+ <small>请按约定提交有权提供的材料。授权范围为${esc(r.terms.usage)}。</small>
+ ${submit("提交品牌验收")}</form>`,
+  );
+  previewPhotos($("#evidence"), p);
+}
+function previewPhotos(form, proof) {
+  $("#preview").hidden = false;
+  $("#photo-note").textContent = "最多 9 张，选择新照片会替换原照片";
+  form.demoPhotos = proof.sample;
+  form.savedPhotos = proof.photos || [];
+  form.elements.photos.value = "";
+  $("#preview").innerHTML = form.savedPhotos
+    .map(
+      (img) =>
+        `<img alt="材料预览" src="${typeof img === "number" ? asset(img) : esc(img)}">`,
+    )
+    .join("");
+}
+function saveDeal(message) {
+  persist();
+  render();
+  notice(message);
+}
+function canConfirm(r, terms) {
+  const p = item(r.pid),
+    e = item(r.eid);
+  if (!terms.date || !terms.venue) return "请补全活动时间和场地";
+  if (terms.arrival > terms.date || terms.due < terms.date)
+    return "赞助需在活动当日或之前到位，交付截止日不能早于活动";
+  const duration =
+    e.finish && e.finish > e.date
+      ? (Date.parse(e.finish) - Date.parse(e.date)) / 86400000
+      : 0;
+  const finish = shiftDay(terms.date, duration);
+  if (terms.due < finish) return "交付日期不能早于活动结束日期";
+  if (!p) return "";
+  if (!r.agreed && used(p) >= p.max) return "计划已满额，暂时无法确认";
+  return eligible({ ...e, date: terms.date, finish }, p, r);
+}
+async function readPhoto(file) {
+  if (
+    !["image/jpeg", "image/png", "image/webp"].includes(file.type) ||
+    file.size > 12 * 1024 * 1024
+  )
+    throw Error("请选择 12 MB 内的 JPG、PNG 或 WebP 照片");
+  const img = new Image();
+  img.src = URL.createObjectURL(file);
+  try {
+    await img.decode();
+    const canvas = document.createElement("canvas"),
+      factor = Math.min(1, 960 / Math.max(img.width, img.height));
+    canvas.width = Math.max(1, Math.round(img.width * factor));
+    canvas.height = Math.max(1, Math.round(img.height * factor));
+    canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL("image/jpeg", 0.78);
+  } finally {
+    URL.revokeObjectURL(img.src);
+  }
+}
+async function submitDealForm(form) {
+  const r = state.records.find((v) => v.id === form.dataset.id),
+    side = viewingSide(r);
+  const err = (msg) => (form.querySelector(".error").textContent = msg);
+  const { photos, ...data } = Object.fromEntries(new FormData(form));
+  for (const k in data) data[k] = data[k].trim();
+  if (form.id === "explain") {
+    if (!data.reason) return err("请填写原因");
+    if (form.dataset.cmd === "revise") {
+      if (side !== "brand" || !r.proof || r.status !== "已确认") return;
+      r.revise = data.reason;
+      return saveDeal("已记录补充要求");
+    }
+    if (r.agreed) return;
+    r.reason = data.reason;
+    r.status =
+      form.dataset.cmd === "withdraw"
+        ? "已撤回"
+        : form.dataset.cmd === "decline"
+          ? "已婉拒"
+          : "已取消";
+    return saveDeal(r.status);
+  }
+  if (form.id === "agreement") {
+    if (r.proof || !["已对接", "已确认"].includes(r.status)) return;
+    if (Object.values(data).some((v) => !v)) return err("请补全合作条件");
+    const issue = canConfirm(r, data);
+    if (issue) return err(issue);
+    if (r.terms && Object.keys(data).every((k) => data[k] === r.terms[k]))
+      return err("内容没有变化，可关闭窗口查看原合作单");
+    if (r.status === "已确认")
+      r.previous = { version: r.version, terms: r.terms };
+    r.terms = data;
+    r.version = (r.version || 0) + 1;
+    r.signedBy = side;
+    r.status = "已对接";
+    return saveDeal("已确认此版，等待对方核对");
+  }
+  if (side !== "club" || r.status !== "已确认" || (r.proof && !r.revise))
+    return;
+  if (!data.received || !data.given)
+    return err("请补充收发情况，不适用可填「无」");
+  if (data.link && !/^https?:\/\//i.test(data.link))
+    return err("请填写 http 或 https 链接");
+  const files = Array.from(form.elements.photos.files);
+  if (files.length > 9) return err("最多选择 9 张照片");
+  if (!files.length && !form.savedPhotos.length && !data.link)
+    return err("请上传现场照片或填写回顾链接");
+  const button = form.querySelector(".primary");
+  button.disabled = true;
+  try {
+    data.photos = files.length ? [] : form.savedPhotos;
+    for (const file of files) data.photos.push(await readPhoto(file));
+    if (!form.isConnected || !modal.open) return;
+    data.sample = !files.length && form.demoPhotos;
+    const previous = r.proof;
+    r.proof = data;
+    if (JSON.stringify(state).length > 4600000) {
+      r.proof = previous;
+      return err("本机存储空间有限，请减少照片或使用材料链接");
+    }
+    delete r.revise;
+    saveDeal("材料已保存，等待品牌验收");
+  } catch (ex) {
+    err(
+      ex.message.startsWith("请选择")
+        ? ex.message
+        : "照片读取失败，请更换图片或使用链接",
+    );
+  } finally {
+    button.disabled = false;
+  }
+}
+async function copyDeal(r) {
+  const t = r.terms;
+  const text = [
+    item(r.eid).title,
+    orgs[item(r.eid).org].name + " × " + orgs[r.org].name,
+    t
+      ? "第 " +
+        r.version +
+        " 版 · " +
+        (r.signedBy
+          ? "等" + roleTitle[otherSide(r.signedBy)] + "确认"
+          : "双方已确认")
+      : "微信协商草案",
+    "赞助 " + (t?.offer || r.offer),
+    "交付 " + (t?.rights || r.message),
+    ...(t
+      ? [
+          "活动 " + t.date + " " + t.venue,
+          "到位 " + t.arrival + " · " + t.cost,
+          "交付截止 " + t.due,
+          "素材用途 " + t.usage,
+        ]
+      : []),
+    r.revise ? "请补充 " + r.revise : "",
+    "请在 RallyLink「我的合作」查看本场记录。",
+  ].join("\n");
+  return copyText(text);
+}
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    notice("已复制，可粘贴到微信");
+  } catch {
+    dialog(
+      "长按复制到微信",
+      `<textarea class="copy-text" rows="12" readonly>${esc(text)}</textarea>`,
+    );
+  }
+}
+function exportBrand() {
+  const table = [
+    [
+      "活动",
+      "社群",
+      "状态",
+      "数据来源",
+      "进度",
+      "日期",
+      "赞助",
+      "到位日期",
+      "应交内容",
+      "交付截止",
+      "实际到场人数",
+      "实际收到",
+      "实际发放",
+      "照片数",
+      "回顾链接",
+      "反馈",
+      "素材授权",
+      "补充要求",
+      "结束原因",
+    ],
+  ];
+  for (const r of brandRecords()) {
+    const e = item(r.eid),
+      t = r.terms,
+      p = r.status === "已完成" ? r.proof : null;
+    table.push([
+      e.title,
+      orgs[e.org].name,
+      r.status,
+      p?.sample ? "演示材料" : "本机原型",
+      nextStep(r).info,
+      t?.date || e.date,
+      t?.offer || r.offer,
+      t?.arrival,
+      t?.rights || r.message,
+      t?.due,
+      p?.people,
+      p?.received,
+      p?.given,
+      p?.photos.length,
+      p?.link,
+      p?.feedback,
+      t?.usage,
+      r.revise,
+      r.reason,
+    ]);
+  }
+  const quote = (v) =>
+    '"' +
+    String(v ?? "")
+      .replace(/^([\s]*[=+@-])/, "'$1")
+      .replaceAll('"', '""') +
+    '"';
+  const csv = table.map((row) => row.map(quote).join(",")).join("\r\n");
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(
+    new Blob(["\ufeff", csv], { type: "text/csv;charset=utf-8" }),
+  );
+  link.download = orgs[6].name + "-合作汇总.csv";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 2000);
+}
+function dealAction(cmd, r) {
+  if (cmd === "export-brand") return exportBrand();
+  if (cmd === "brand-summary") {
+    tab = "brand";
+    location.hash = "work";
+    return;
+  }
+  if (!r) return;
+  const side = viewingSide(r);
+  switch (cmd) {
+    case "request":
+      location.hash = "deal/" + r.id;
+      break;
+    case "switch-side":
+      previewSide = otherSide(side);
+      render();
+      break;
+    case "accept":
+      if (r.status !== "待回应" || senderSide(r) === side) return;
+      r.status = "已对接";
+      saveDeal("已对接，可交换微信");
+      break;
+    case "withdraw":
+    case "decline":
+    case "cancel-deal":
+    case "revise": {
+      const title = {
+        withdraw: "撤回申请",
+        decline: "婉拒申请",
+        "cancel-deal": "结束对接",
+        revise: "请主理人补充",
+      }[cmd];
+      dialog(
+        title,
+        `<form id="explain" data-id="${r.id}" data-cmd="${cmd}">${area(cmd === "revise" ? "需要补充的材料" : "原因", "reason", cmd === "revise" ? "如还缺一张补给区照片" : "如档期不合适")}${submit("确认" + title)}</form>`,
+      );
+      break;
+    }
+    case "edit-terms":
+      editTerms(r);
+      break;
+    case "sign": {
+      if (r.status !== "已对接" || r.signedBy !== otherSide(side)) return;
+      const issue = canConfirm(r, r.terms);
+      if (issue) return notice(issue);
+      r.status = "已确认";
+      r.agreed = true;
+      delete r.signedBy;
+      delete r.previous;
+      saveDeal("双方已确认合作");
+      break;
+    }
+    case "evidence":
+      evidenceForm(r);
+      break;
+    case "fill-demo": {
+      const form = $("#evidence"),
+        data = sampleEvidence(r);
+      for (const k of ["people", "received", "given", "feedback", "link"])
+        form.elements[k].value = data[k];
+      previewPhotos(form, data);
+      break;
+    }
+    case "approve":
+      if (side !== "brand" || r.status !== "已确认" || !r.proof || r.revise)
+        return;
+      r.status = "已完成";
+      saveDeal("已生成结案报告，双方合作次数已更新");
+      break;
+    case "copy-track": {
+      const o = counterpart(r, "club");
+      copyText(
+        o.name +
+          " · " +
+          o.city +
+          "\n我们已在 RallyLink 完成 " +
+          completed(o) +
+          " 次品牌合作，均由品牌验收。欢迎了解我们的近期活动和赞助需求。\n（原型演示数据）",
+      );
+      break;
+    }
+    case "print-report":
+      window.print();
+      break;
+    case "summary":
+      copyDeal(r);
+      break;
+  }
+}
+
+// All organizations, terms, and dates below are illustrative.
+const $ = (s) => document.querySelector(s);
+const esc = (s) =>
+  String(s ?? "").replace(
+    /[&<>"']/g,
+    (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        c
+      ],
+  );
+const asset = (n) => window.images?.[n] || "assets/" + n + ".webp";
+const pic = (n, alt = "") =>
+  '<img src="' +
+  asset(n) +
+  '" alt="' +
+  esc(alt) +
+  '" class="photo p' +
+  n +
+  '">';
+const icon = (name, size = 18) =>
+  `<svg class="icon i-${name}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]}</svg>`;
+const logo = `<svg viewBox="0 0 52 42" aria-hidden="true"><g transform="rotate(-30 25 21)" fill="currentColor"><path d="M30 3C19 3 10 14 3 15h12L0 22h13l-8 5c15-1 13 12 25 12a18 18 0 0 0 0-36Z"/><g stroke="white" stroke-width="2.9" fill="none"><path d="M19 8c15 6 13 21 1 27M43 9c-11 6-11 19 0 24"/></g></g></svg><b>RallyLink</b>`;
+const verified =
+  '<span class="verified" title="已核验" aria-label="已核验">' +
+  icon("badge-check", 16) +
+  "</span>";
+const forms = ["实物赞助", "现金赞助", "服务赞助", "优惠权益", "其他合作"];
+const types = [
+  "日常球局",
+  "网球比赛",
+  "网球社交",
+  "网球体验",
+  "网球旅行",
+  "观赛活动",
+  "品牌联名活动",
+  "其他",
+];
+const orgs = [
+  [
+    "西湖网球社",
+    "杭州",
+    "westlake.svg",
+    "#136047",
+    386,
+    12,
+    "在西湖边打球，也在球场上交朋友。每周组织双打和女子网球活动。",
+    1,
+  ],
+  [
+    "ACE 网球俱乐部",
+    "上海",
+    "ace.svg",
+    "#174bad",
+    520,
+    16,
+    "面向业余球友的城市网球俱乐部，每月举办积分赛和主题训练营。",
+    2,
+  ],
+  [
+    "Tenora 网球旅行",
+    "墨尔本",
+    "tenora.svg",
+    "#d46842",
+    260,
+    8,
+    "以网球为线索，带球友走进不同城市，在旅行中体验当地球场。",
+    3,
+  ],
+  [
+    "好球社 Good Rally",
+    "深圳",
+    "good-rally.svg",
+    "#af512e",
+    315,
+    6,
+    "下班后的网球聚会，周末的轻松双打。我们喜欢一边运动一边认识新朋友。",
+    4,
+  ],
+  [
+    "慢拍俱乐部",
+    "北京",
+    "slow.svg",
+    "#594ab7",
+    178,
+    5,
+    "从第一拍开始，陪伴初学者建立每周运动的习惯。",
+    5,
+  ],
+  [
+    "成都上旋网球社",
+    "成都",
+    "topspin.svg",
+    "#197f7c",
+    425,
+    9,
+    "为热爱竞技的本地球友提供分级对抗、主题训练和单打联赛。",
+    6,
+  ],
+  [
+    "晴屿防晒",
+    "杭州",
+    "sol.svg",
+    "#de8d20",
+    "美妆及个护",
+    18,
+    "专注户外运动防晒，支持网球社群在日常活动中体验轻薄防晒产品。",
+    7,
+  ],
+  [
+    "跃力补给",
+    "上海",
+    "leap.svg",
+    "#15805e",
+    "运动饮料及饮用水",
+    24,
+    "为运动人群提供日常补水和电解质饮品，关注运动场上的实际体验。",
+    8,
+  ],
+  [
+    "底线运动",
+    "南京",
+    "baseline.svg",
+    "#bc5333",
+    "运动服饰及鞋履",
+    5,
+    "设计轻便、耐用的运动配件，为网球运动者提供毛巾、护腕等装备。",
+    9,
+  ],
+].map(([name, city, mark, color, scale, count, bio, img], id) => ({
+  id,
+  name,
+  city,
+  mark,
+  color,
+  scale,
+  count,
+  bio,
+  img,
+  kind: id < 6 ? "club" : "brand",
+}));
+const events = [
+  [
+    0,
+    "西湖春日女子双打邀请赛",
+    1,
+    "杭州",
+    "黄龙体育中心",
+    "05-08",
+    32,
+    "04-24",
+    [
+      ["运动饮料", "64 瓶"],
+      ["防晒用品", "32 支"],
+      ["赛事奖品", "4 份"],
+    ],
+    "16 组女子双打搭档，分组循环后决出优胜组合。现场设补给区、试用台与赛后合影环节。",
+    "补给区产品展示、5 张授权现场照片、1 篇小红书活动回顾",
+  ],
+  [
+    1,
+    "上海城市网球公开赛",
+    1,
+    "上海",
+    "旗忠网球中心",
+    "05-15",
+    128,
+    "04-30",
+    [
+      ["现金赞助", "¥5,000", 1],
+      ["网球装备", "24 筒比赛用球"],
+      ["运动饮料", "256 瓶"],
+    ],
+    "来自上海多个俱乐部的业余球员将分级参赛。赛场设有观众席和品牌体验区。",
+    "赛事海报 Logo、现场展位、10 张活动照片",
+  ],
+  [
+    2,
+    "蔚蓝海岸 · 红土网球之旅",
+    4,
+    "尼斯",
+    "海滨网球俱乐部",
+    "05-22",
+    24,
+    "05-01",
+    [
+      ["运动服饰", "24 套"],
+      ["防晒用品", "24 支"],
+    ],
+    "前往法国南部的海滨红土球场，体验当地教练的训练课程和双打交流。",
+    "产品试用、1 篇旅行笔记、6 张产品使用照片",
+  ],
+  [
+    3,
+    "湾区落日网球派对",
+    2,
+    "深圳",
+    "深圳湾体育中心",
+    "05-29",
+    48,
+    "05-10",
+    [
+      ["运动饮料", "96 瓶"],
+      ["摄影服务", "2 小时", 2],
+    ],
+    "周末傍晚以轮换搭档的方式轻松打球，赛后在场边享受音乐和冷饮。",
+    "补给区展示、8 张现场照片、1 篇社群回顾",
+  ],
+  [
+    4,
+    "挥出第一拍 · 新手体验日",
+    3,
+    "北京",
+    "国家网球中心",
+    "06-05",
+    18,
+    "05-20",
+    [
+      ["网球装备", "18 支体验拍"],
+      ["优惠权益", "18 张体验券", 3],
+    ],
+    "小班体验发球和底线对拉，教练带领新手完成第一轮回合。",
+    "现场产品试用、10 份体验反馈",
+  ],
+  [
+    5,
+    "成都夏季单打挑战赛",
+    1,
+    "成都",
+    "天府国际网球中心",
+    "06-12",
+    64,
+    "05-25",
+    [
+      ["赛事奖品", "8 份"],
+      ["现金赞助", "¥2,000", 1],
+    ],
+    "面向进阶球友的单打比赛，分组晋级，决赛安排专业摄影。",
+    "场边广告位、8 张现场照片、社群推广",
+  ],
+  [
+    0,
+    "钱塘江畔周末球局",
+    0,
+    "杭州",
+    "场地待定",
+    "06",
+    16,
+    "05-26",
+    [["运动饮料", "32 瓶"]],
+    "周六早晨的轻松练球局，主理人带队轮换搭档。",
+    "产品派发、3 张现场照片",
+  ],
+  [
+    2,
+    "墨尔本网球俱乐部交流赛",
+    2,
+    "墨尔本",
+    "公园网球场",
+    "07-10",
+    36,
+    "06-15",
+    [
+      ["摄影服务", "3 小时", 2],
+      ["运动服饰", "36 件"],
+    ],
+    "和当地俱乐部的双打搭档进行友谊赛，在球场边分享旅行经历。",
+    "活动回顾、社群推送、现场产品展示",
+  ],
+  [
+    1,
+    "城市球友早场训练营",
+    0,
+    "上海",
+    "徐家汇体育公园",
+    "04-10",
+    20,
+    "03-28",
+    [["网球装备", "10 筒训练球"]],
+    "基础体能、步伐和网前练习。",
+    "社群推广、活动照片",
+  ],
+].map(
+  ([org, title, t, city, venue, date, num, end, needs, desc, returns], i) => ({
+    id: "e" + i,
+    org,
+    title,
+    type: types[t],
+    city,
+    venue,
+    date: "2027-" + date,
+    num,
+    end: "2027-" + end,
+    needs,
+    desc,
+    returns,
+    img: i === 1 ? "shanghai" : i < 6 ? i + 1 : i + 4,
+    country: org === 2 ? (i === 2 ? "法国" : "澳大利亚") : "中国",
+    closed: i === 8,
+  }),
+);
+const plans = [
+  [
+    6,
+    "夏日网球防晒体验计划",
+    "杭州、上海、南京",
+    20,
+    30,
+    12,
+    "防晒霜",
+    "30 支",
+    "网球比赛、户外球局",
+    "产品展示、5 张授权照片、1 篇小红书回顾、10 份真实反馈",
+    "04-30",
+    "希望球友在户外打球时试用防晒霜，分享实际使用感受。要求防晒品类独家。",
+  ],
+  [
+    7,
+    "球场能量补给计划",
+    "全国",
+    16,
+    40,
+    16,
+    "电解质饮料",
+    "64 瓶",
+    "日常球局、网球比赛",
+    "补给区展示、5 张活动照片、社群回顾",
+    "05-20",
+    "为训练和比赛提供冰爽饮品，欢迎在补给区开展试饮。",
+  ],
+  [
+    8,
+    "上场吧！网球装备支持计划",
+    "全国",
+    20,
+    12,
+    8,
+    "运动毛巾和护腕",
+    "32 套",
+    "双打比赛、网球社交",
+    "现场体验、5 张产品照片",
+    "05-25",
+    "面向网球社群提供夏日运动配件，征集真实的场上使用反馈。",
+  ],
+].map(
+  (
+    [org, title, city, num, max, used, item, amount, pref, returns, end, desc],
+    i,
+  ) => ({
+    id: "p" + i,
+    org,
+    title,
+    city,
+    num,
+    max,
+    used,
+    needs: [[item, amount]],
+    pref,
+    returns,
+    end: "2027-" + end,
+    desc,
+    img: 7 + i,
+    date: "2027-05-01",
+    until: "2027-07-31",
+    freight: "品牌承担",
+  }),
+);
+const startup = { saved: [], created: [], records: [], single: false };
+const storeKey = "rallylink-demo-v1";
+let state = startup;
+try {
+  state = JSON.parse(localStorage.getItem(storeKey)) || startup;
+} catch {}
+function persist() {
+  try {
+    localStorage.setItem(storeKey, JSON.stringify(state));
+  } catch {
+    notice("仅在本次打开期间保存");
+  }
+}
+for (const obj of state.created) (obj.until ? plans : events).unshift(obj);
+const all = () => [...events, ...plans];
+const item = (id) => all().find((x) => x.id === id);
+const fmt = (d, y = false) => {
+  let [year, m, day] = d.split("-");
+  return (y ? year + "年" : "") + +m + "月" + (day ? +day + "日" : "");
+};
+const when = (x) =>
+  fmt(x.date) +
+  (x.until
+    ? " – " + fmt(x.until)
+    : x.finish && x.finish !== x.date
+      ? " – " + fmt(x.finish)
+      : x.date.length === 7
+        ? "（筹备中）"
+        : "");
+const status = (x) =>
+  x.closed ? "已截止" : x.until && used(x) >= x.max ? "已满额" : "招募中";
+const tags = (a) =>
+  a.map((x) => '<span class="chip">' + esc(x) + "</span>").join("");
+const meta = (i, s) => "<span>" + icon(i, 16) + esc(s) + "</span>";
+const badge = (o) =>
+  `<img class="club-logo" alt="" src="${window.images?.[o.mark] || "assets/" + o.mark}">`;
+const orgline = (o) => `${badge(o)}<span>${o.name}</span>${verified}`;
+const byline = (o) =>
+  `<a class="org" href="#${o.kind}/${o.id}">${orgline(o)}</a>`;
+let mode = "events",
+  key = "",
+  filter = {},
+  tab = "all",
+  timer;
+const titles = {
+  events: "活动广场",
+  clubs: "社群广场",
+  plans: "赞助机会",
+  work: "我的合作",
+};
+const sections = Object.keys(titles);
+const section = () =>
+  ({
+    deal: "work",
+    event: "events",
+    club: "clubs",
+    plan: "plans",
+    brand: "plans",
+  })[mode] || mode;
+function notice(s) {
+  const t = $("#toast");
+  t.textContent = s;
+  t.className = "show";
+  clearTimeout(timer);
+  timer = setTimeout(() => (t.className = ""), 2400);
+}
+function header() {
+  const links = (mobile) =>
+    sections
+      .map(
+        (k, i) =>
+          `<a href="#${k}" ${section() === k ? 'aria-current="page"' : ""}>${mobile ? icon(["calendar-days", "users-round", "gift", "handshake"][i], 21) : ""}${titles[k]}</a>`,
+      )
+      .join("");
+  $("#header").innerHTML =
+    `<div class="wrap top"><a class="logo" aria-label="RallyLink 首页" href="#events">${logo}</a><nav>${links(false)}</nav><div class="tools"><a class="shelf" aria-label="我的收藏" title="我的收藏" href="#saved" ${mode === "saved" ? 'aria-current="page"' : ""}>${icon("bookmark", 21)}</a><button class="primary" data-do="publish">${icon("plus", 19)}发布</button><button class="profile" aria-label="个人菜单" data-do="account">${pic("me")}${icon("chevron-down", 16)}</button></div></div>`;
+  $("#dock").innerHTML = links(true);
+}
+function saveBtn(id) {
+  let on = state.saved.includes(id);
+  return `<button data-do="save" data-id="${id}" aria-label="${on ? "取消收藏" : "收藏"}" aria-pressed="${on}" class="save circle">${icon("bookmark", 18)}</button>`;
+}
+function progress(x) {
+  return `<div class="spread progress-label"><span>已确认 ${used(x)} / ${x.max} 场</span><strong>剩余 ${x.max - used(x)} 场</strong></div><div class="progress"><div style="width:${(100 * used(x)) / x.max}%"></div></div>`;
+}
+function dateStamp(x) {
+  const [, m, d] = x.date.split("-");
+  if (x.closed || !d || (x.finish && x.finish !== x.date))
+    return `<span class="type">${x.closed ? "已截止" : when(x)}</span>`;
+  return `<time class="stamp" datetime="${x.date}"><span>${+m}月</span><b>${d}</b></time>`;
+}
+function card(x) {
+  const o = orgs[x.org],
+    plan = !!x.until,
+    href = "#" + (plan ? "plan" : "event") + "/" + x.id;
+  const place = meta("map-pin", x.city),
+    size = meta(
+      "users-round",
+      plan ? (x.num ? x.num + " 人起" : "不限人数") : x.num + " 人",
+    );
+  const terms = plan
+    ? `<div class="offer">每场提供 <b>${esc(x.needs.map((v) => v[1] + " " + v[0]).join("、"))}</b></div>${progress(x)}`
+    : `<div class="tags"><em>寻求</em>${tags(x.needs.map((v) => v[0]))}</div>`;
+  return `<article class="card ${plan ? "plan-card" : "event-card"}${x.closed ? " closed" : ""}">
+  <div class="cover">${pic(x.img)}${plan ? `<span class="type">${status(x) === "招募中" ? forms[x.needs[0][2] || 0] : status(x)}</span>` : dateStamp(x)}${saveBtn(x.id)}</div>
+  <div class="body"><h3><a href="${href}" class="stretch">${esc(x.title)}</a></h3>
+  <div class="meta">${place}${size}${plan ? "" : meta(x.type === "网球比赛" ? "trophy" : x.type === "网球旅行" ? "globe" : "tag", x.type)}${x.closed ? meta("calendar-days", when(x)) : ""}</div>
+  ${terms}
+  <div class="foot">${byline(o)}<small>${x.closed ? "招募已结束" : fmt(x.end) + "截止"}</small></div></div></article>`;
+}
+function clubCard(o) {
+  const n = events.filter((e) => e.org === o.id && !e.closed).length;
+  return `<article class="card club" style="--club:${o.color}">
+    ${badge(o)}
+    <div class="club-name"><h3><a href="#club/${o.id}" class="stretch">${o.name} ${verified}</a></h3>
+    <div class="meta">${meta("map-pin", o.city)}</div></div>
+    <p>${o.bio}</p>
+    <div class="foot"><div class="meta">${meta("users-round", o.scale + " 人")}${meta("handshake", completed(o) + " 次合作")}</div><span class="openings">${n ? n + " 场招募中" : "查看社群"}${icon("arrow-up-right", 15)}</span></div>
+  </article>`;
+}
+const empty = (s, cta = "清除筛选", act = "reset") =>
+  `<div class="empty">${icon("search-x", 34)}<h3>${s}</h3><button class="secondary" data-do="${act}">${cta}</button></div>`;
+function filters() {
+  const unique = (a) => [...new Set(a)];
+  const isClub = mode === "clubs",
+    isPlan = mode === "plans",
+    rows = isClub ? orgs.slice(0, 6) : isPlan ? plans : events;
+  const config = [
+    [
+      "city",
+      "map-pin",
+      "全部城市",
+      unique([
+        ...rows.flatMap((x) => x.city.split("、")),
+        ...(isPlan
+          ? events.filter((x) => x.country === "中国").map((x) => x.city)
+          : []),
+      ]),
+    ],
+    ...(isClub
+      ? [
+          [
+            "size",
+            "users-round",
+            "社群规模",
+            ["200 人以下", "200–399 人", "400 人以上"],
+          ],
+        ]
+      : [
+          [
+            "month",
+            "calendar-days",
+            "活动时间",
+            unique(
+              rows.flatMap((x) =>
+                x.until ? months(x) : [fmt(x.date.slice(0, 7), true)],
+              ),
+            ).sort((a, b) => a.localeCompare(b, "zh", { numeric: true })),
+          ],
+          ...(isPlan ? [] : [["type", "shapes", "活动类型", types]]),
+          ["form", "gift", isPlan ? "赞助形式" : "赞助需求", forms],
+        ]),
+  ];
+  const sorts = isClub
+    ? ["综合排序", "人数最多", "合作最多"]
+    : ["最新发布", "即将截止", isPlan ? "名额最多" : "人数最多"];
+  const select = ([id, i, label, opts], sort = false) => {
+    const value = filter[id] || label;
+    const name = sort ? "排序方式" : label;
+    return `<button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="${esc(name)}" class="picker ${sort ? "sort" : ""} ${filter[id] ? "chosen" : ""}">${icon(i, 17)}<span>${esc(value)}</span>${icon("chevron-down", 15)}</button>
+    <select hidden aria-label="${name}" data-filter="${id}">${[label, ...opts].map((x, j) => `<option value="${j ? esc(x) : ""}" ${x === filter[id] ? "selected" : ""}>${esc(x)}</option>`).join("")}</select>`;
+  };
+  return `<div class="filters"><div class="choices">${config.map((c) => select(c)).join("")}</div><button class="more ${filter.sort || filter.form ? "chosen" : ""}" data-do="more" aria-label="更多筛选和排序">${icon("sliders-horizontal", 17)}</button><div class="views">${select(["sort", "arrow-down-up", sorts[0], sorts.slice(1)], true)}<div class="view">${["layout-grid", "list"].map((i, j) => `<button aria-pressed="${!!j === state.single}" data-do="layout" data-id="${j}" aria-label="${j ? "列表" : "网格"}视图">${icon(i, 18)}</button>`).join("")}</div></div></div>`;
+}
+function months(x) {
+  let d = new Date(x.date + "T12:00:00"),
+    arr = [];
+  d.setDate(1);
+  while (d <= new Date(x.until + "T23:59:59") && arr.length < 120) {
+    arr.push(d.getFullYear() + "年" + (d.getMonth() + 1) + "月");
+    d.setMonth(d.getMonth() + 1);
+  }
+  return arr;
+}
+function listing() {
+  closeMenu();
+  let c = mode === "clubs",
+    p = mode === "plans",
+    f = filter;
+  let rows = (c ? orgs.slice(0, 6) : p ? plans : events).filter(
+    (x) =>
+      (!f.city ||
+        x.city.split("、").includes(f.city) ||
+        (p && x.city === "全国" && f.city !== "墨尔本")) &&
+      (!f.q ||
+        [
+          x.name,
+          x.title,
+          x.type,
+          x.city,
+          x.bio,
+          x.desc,
+          orgs[x.org]?.name,
+          x.needs?.flat().join(" "),
+        ]
+          .join(" ")
+          .toLowerCase()
+          .includes(f.q.toLowerCase())) &&
+      (!f.type || x.type === f.type) &&
+      (!f.month ||
+        (p
+          ? months(x).includes(f.month)
+          : fmt(x.date.slice(0, 7), true) === f.month)) &&
+      (!f.form || x.needs.some((v) => forms[v[2] || 0] === f.form)) &&
+      (!f.size ||
+        (f.size === "200 人以下"
+          ? x.scale < 200
+          : f.size === "200–399 人"
+            ? x.scale >= 200 && x.scale < 400
+            : x.scale >= 400)),
+  );
+  rows.sort(
+    (a, b) =>
+      Number(!!a.closed) - Number(!!b.closed) ||
+      (f.sort === "人数最多"
+        ? (b.scale || b.num) - (a.scale || a.num)
+        : f.sort === "合作最多"
+          ? b.count - a.count
+          : f.sort === "即将截止"
+            ? a.end.localeCompare(b.end)
+            : f.sort === "名额最多"
+              ? b.max - used(b) - a.max + used(a)
+              : 0),
+  );
+  const active = Object.entries(f).some(([k, v]) => v && k !== "sort");
+  $("#results").innerHTML =
+    filters() +
+    (active && rows.length
+      ? `<div class="summary" role="status">找到 ${rows.length} ${c ? "个社群" : p ? "份计划" : "场活动"} <button data-do="reset">清除筛选 ${icon("x", 15)}</button></div>`
+      : "") +
+    (rows.length
+      ? `<div class="grid ${state.single ? "list" : ""}">${rows.map(c ? clubCard : card).join("")}</div>`
+      : empty("没有符合条件的结果"));
+}
+function explore() {
+  const active = events.filter((e) => !e.closed);
+  const recruiting = plans.filter((x) => status(x) === "招募中");
+  const clubs = orgs.filter((o) => o.kind === "club");
+  const [title, sub, place] = {
+    events: [
+      "发现网球活动",
+      `${active.length} 场活动正在寻找赞助`,
+      "搜索活动、社群或城市",
+    ],
+    clubs: [
+      "探索网球社群",
+      `${clubs.length} 个社群 · ${new Set(clubs.map((c) => c.city)).size} 座城市`,
+      "搜索社群或城市",
+    ],
+    plans: [
+      "发现赞助机会",
+      `${recruiting.length} 个计划 · 可赞助 ${recruiting.reduce((s, x) => s + x.max - used(x), 0)} 场`,
+      "搜索品牌、产品或城市",
+    ],
+  }[mode];
+  return `<section class="hero ${mode}" style="--photo:url('${asset(mode)}')">
+    <div class="hero-art" aria-hidden="true"></div>
+    <h1>${title}<i aria-hidden="true"></i></h1>
+    <p>${sub}</p>
+    <form id="search" role="search">${icon("search", 20)}<input name="q" type="search" placeholder="${place}" aria-label="${place}" value="${esc(filter.q)}"><button>搜索</button></form>
+  </section><section id="results" aria-label="筛选和结果"></section>`;
+}
+
+const back = (to, title) =>
+  `<a class="back" href="#${to}">${icon("arrow-left")}${title}</a>`;
+const line = (name, val) =>
+  `<div class="line"><span>${name}</span><b>${esc(val)}</b></div>`;
+const orgBlock = (o) =>
+  `<a class="orgblock" href="#${o.kind}/${o.id}">${badge(o)}<div><strong>${o.name} ${verified}</strong><small>${o.city} · 已完成 ${completed(o)} 次合作</small></div>${icon("chevron-right")}</a>`;
+const record = (eid, pid) =>
+  state.records.find(
+    (r) => r.eid === eid && r.org === item(pid)?.org && !closedDeal(r),
+  );
+function resourceIcon(what, type) {
+  if (type) return ["package", "ticket", "camera", "gift", "handshake"][type];
+  if (what.includes("防晒")) return "sun";
+  if (what.includes("奖品")) return "trophy";
+  if (what.includes("饮料")) return "bottle";
+  return "package";
+}
+const requestList = (x) =>
+  x.needs
+    .map(
+      ([what, qty, t = 0]) =>
+        `<div class="resource"><span class="tile">${icon(resourceIcon(what, t))}</span><div><strong>${esc(what)}</strong><small>${forms[t]}</small></div><b>${esc(qty)}</b></div>`,
+    )
+    .join("");
+function detail(x) {
+  let p = !!x.until,
+    o = orgs[x.org],
+    open = status(x) === "招募中",
+    exists = !p && record(x.id, "p0");
+  const cta = `<button class="primary wide" data-do="${exists ? "request" : p ? "apply" : "sponsor"}" data-id="${exists ? exists.id : x.id}" ${open || exists ? "" : "disabled"}>${exists ? (exists.status === "待回应" ? "查看赞助意向" : "查看合作记录") : !open ? status(x) : p ? "用活动申请" : "我想赞助"}${open ? icon("arrow-right") : ""}</button>`;
+  return `<div class="spread trail">${back(section(), titles[section()])}<div class="tools">${saveBtn(x.id)}<button class="circle" data-do="share" aria-label="复制链接">${icon("link-2")}</button></div></div>
+<div class="detail"><div class="story">
+<div class="banner">${pic(x.img)}</div>
+<div class="desc"><div class="meta"><span class="state ${open ? "" : "off"}">${status(x)}</span>${p ? "品牌赞助计划" : x.type + " · " + (x.date.length === 7 ? "筹备中" : "已确定")}</div>
+<h1>${esc(x.title)}</h1><div class="meta">${meta("calendar-days", when(x))}${meta("map-pin", x.city + (p ? "" : " · " + x.venue))}${meta("users-round", p && !x.num ? "人数不限" : x.num + (p ? " 人起" : " 人"))}</div>
+${orgBlock(o)}
+</div></div>
+<aside class="panel"><h2>${p ? "每场赞助内容" : "正在寻求的赞助"}</h2>${requestList(x)}
+${p && x.freight ? line("运费", x.freight) : ""}
+<h2>${p ? "品牌希望获得" : "可提供的权益"}</h2><div class="perks">${x.returns
+    .split(/[、，\n]/)
+    .filter(Boolean)
+    .map((v) => "<div>" + icon("check", 16) + esc(v) + "</div>")
+    .join("")}</div>
+${p ? progress(x) : "<small>可以只赞助其中一项，也可以提供部分数量。</small>"}
+<div class="sticky-cta"><div class="deadline">${icon("clock-3", 16)}${fmt(x.end, true)}截止</div>${cta}</div></aside><section class="notes"><h2>${p ? "计划介绍" : "活动介绍"}</h2><p>${esc(x.desc)}</p>
+${p ? "<h2>申请条件</h2>" + line("活动地区", x.city) + line("时间范围", fmt(x.date, true) + " – " + fmt(x.until, true)) + line("最低人数", x.num ? x.num + " 人 / 场" : "不限") + line("品牌偏好", x.pref || "不限") + "<small>偏好仅供参考，符合地区、时间和人数要求的已核验社群可申请。</small>" : ""}
+</section></div>`;
+}
+function profile(o) {
+  const c = o.kind === "club",
+    rows = (c ? events : plans).filter((x) => x.org === o.id);
+  return `<div class="spread trail">${back(section(), titles[section()])}<button class="circle" data-do="share" aria-label="复制链接">${icon("link-2")}</button></div><div class="bio club-bio" style="--club:${o.color}"><div>${badge(o)}<h1>${o.name} ${verified}</h1><div class="meta">${meta("map-pin", o.city)}${meta(c ? "users-round" : "tag", c ? o.scale + " 人（自报）" : o.scale)}${meta("handshake", "平台已完成 " + completed(o) + " 次合作")}</div><p>${o.bio}</p></div></div>
+<h2 class="section-title">${c ? "社群活动" : "正在招募的计划"}<span>${rows.filter((x) => c || !x.closed).length}</span></h2><div class="grid">${rows
+    .filter((x) => c || !x.closed)
+    .map(card)
+    .join("")}</div>`;
+}
+const lastScroll = {};
+history.scrollRestoration = "manual";
+function render() {
+  closeMenu();
+  const prev = mode;
+  if (sections.includes(prev)) lastScroll[prev] = window.scrollY;
+  [mode, key] = location.hash.slice(1).split("/");
+  if (!mode) mode = "events";
+  if (
+    section() !==
+    ({
+      deal: "work",
+      club: "clubs",
+      brand: "plans",
+      plan: "plans",
+      event: "events",
+    }[prev] || prev)
+  )
+    filter = {};
+  if ($("#modal").open) $("#modal").close();
+  let page;
+  const discover = ["events", "clubs", "plans"].includes(mode);
+  if (discover) page = explore();
+  else if (mode === "work") page = work();
+  else if (mode === "deal" && state.records.some((r) => r.id === key))
+    page = dealPage(state.records.find((r) => r.id === key));
+  else if (mode === "saved")
+    page =
+      back("events", "活动广场") +
+      '<h1>我的收藏</h1><div class="grid saved">' +
+      state.saved.map(item).filter(Boolean).map(card).join("") +
+      "</div>" +
+      (!state.saved.length ? empty("还没有收藏", "发现活动", "events") : "");
+  else if (["plan", "event"].includes(mode) && item(key))
+    page = detail(item(key));
+  else if (["club", "brand"].includes(mode) && orgs[key])
+    page = profile(orgs[key]);
+  else page = empty("这里没有内容", "返回活动广场", "events");
+  header();
+  $("#main").innerHTML =
+    '<div class="wrap">' +
+    page +
+    "<footer>RallyLink · 网球赞助平台 <span>原型演示，数据均为示例</span></footer></div>";
+  if (discover) listing();
+  document.title =
+    ($(".wrap h1")?.textContent || "网球赞助平台") + " · RallyLink";
+  window.scrollTo(
+    0,
+    discover && ["event", "club", "plan", "brand"].includes(prev)
+      ? lastScroll[mode] || 0
+      : 0,
+  );
+}
+const modal = $("#modal");
+function dialog(title, html) {
+  closeMenu();
+  modal.innerHTML = `<div class="dhead"><h2 id="modal-title">${title}</h2><button class="circle" data-do="close" aria-label="关闭">${icon("x", 20)}</button></div><div class="dbody">${html}</div>`;
+  if (!modal.open) modal.showModal();
+  modal.scrollTop = 0;
+}
+const option = (i, label, sub, cmd) =>
+  `<button class="option" data-do="${cmd}"><span class="tile">${icon(i, 22)}</span><span><strong>${label}</strong><small>${sub}</small></span>${icon("chevron-right")}</button>`;
+const identity = (o) =>
+  `<div class="identity">${orgline(o)}<small>${o.kind === "club" ? "社群主理人" : "品牌方"}</small></div>`;
+const field = (label, name, ph = "", type = "text", value = "", attr = "") =>
+  `<label class="field">${label}<input name="${name}" required type="${type}" placeholder="${ph}" value="${esc(value)}" ${attr}></label>`;
+const area = (label, name, ph) =>
+  `<label class="field">${label}<textarea required name="${name}" rows="3" maxlength="400" placeholder="${ph}"></textarea></label>`;
+const selectField = (label, text, select) =>
+  `<div class="field">${esc(label)}<button class="field-pick" type="button" role="combobox" aria-label="${esc(label)}" aria-haspopup="listbox" aria-expanded="false"><span>${esc(text)}</span>${icon("chevron-down", 16)}</button>${select}</div>`;
+const choice = (label, name, opts) =>
+  selectField(
+    label,
+    opts[0],
+    `<select hidden name="${name}">${opts.map((x, i) => `<option value="${i}">${esc(x)}</option>`).join("")}</select>`,
+  );
+const submit = (label) =>
+  `<p class="error" role="alert"></p><button class="primary wide">${label}${icon("arrow-right")}</button>`;
+function eligible(e, p, current) {
+  if (e.closed) return "活动已截止";
+  if (
+    p.city === "全国"
+      ? e.country !== "中国"
+      : !p.city.split("、").includes(e.city)
+  )
+    return "活动地区不符";
+  if (
+    e.date.length === 7
+      ? e.date < p.date.slice(0, 7) || e.date > p.until.slice(0, 7)
+      : e.date < p.date || e.date > p.until || e.finish > p.until
+  )
+    return "活动时间不符";
+  if (e.num < p.num) return "至少需要 " + p.num + " 人";
+  const existing = record(e.id, p.id);
+  if (existing && existing !== current)
+    return "该品牌与本场活动已有申请，可在我的合作中查看";
+  return "";
+}
+function apply(p) {
+  const mine = events.filter((x) => x.org === 0);
+  dialog(
+    "用活动申请",
+    `<form id="apply" data-id="${p.id}"><strong>${esc(p.title)}</strong>${identity(orgs[0])}<h4>选择活动</h4>${mine
+      .map((e) => {
+        let reason = eligible(e, p);
+        return `<label class="radio"><input type="radio" required name="eid" value="${e.id}" ${reason ? "disabled" : ""}>${pic(e.img)}<div><strong>${esc(e.title)}</strong><small>${when(e)} · ${esc(e.city)} · ${e.num} 人</small>${reason ? "<small>" + reason + "</small>" : ""}</div></label>`;
+      })
+      .join("")}
+${mine.some((e) => !eligible(e, p)) ? area("可提供的合作权益", "message", "例如，提供 5 张授权照片和 1 篇小红书回顾") + submit("提交申请") : '<p>暂无其他符合条件的活动。</p><button class="secondary wide" type="button" data-do="work">查看我的合作</button>'}</form>`,
+  );
+}
+function sponsor(e) {
+  dialog(
+    "我想赞助",
+    `<form id="sponsor" data-id="${e.id}"><strong>${esc(e.title)}</strong>${identity(orgs[6])}<h4>活动需求 <small>可部分提供</small></h4><div class="supplies">${tags(e.needs.map((v) => v[0] + " " + v[1]))}</div>${field("提供的资源和数量", "offer", "例如，户外防晒霜 30 支")}${area("希望获得的回报及其他条件", "message", "例如，品牌包邮，希望获得 5 张授权活动照片")}${submit("提交赞助意向")}</form>`,
+  );
+}
+function send(form) {
+  let x = item(form.dataset.id),
+    p = form.id === "apply",
+    d = Object.fromEntries(new FormData(form)),
+    eid = p ? d.eid : x.id;
+  if (!d.message.trim() || (!p && !d.offer.trim()))
+    return (form.querySelector(".error").textContent = "请填写具体的合作内容");
+  if (
+    status(x) !== "招募中" ||
+    (p ? eligible(item(eid), x) : record(eid, "p0"))
+  )
+    return notice("请检查申请条件及已有记录");
+  state.records.unshift({
+    id: Date.now() + "",
+    eid,
+    pid: p ? x.id : null,
+    org: p ? x.org : 6,
+    message: d.message,
+    offer: p ? x.needs.map((v) => v[0] + " " + v[1]).join("、") : d.offer,
+    status: "待回应",
+  });
+  persist();
+  render();
+  dialog(
+    p ? "申请已保存" : "赞助意向已保存",
+    `<div class="success">${icon("circle-check", 48)}<h3>等待${p ? "品牌" : "主理人"}回应</h3><p>原型仅在本机记录，未向对方发送消息。</p><button class="primary wide" data-do="work">查看我的合作</button></div>`,
+  );
+}
+
+const needFields = () =>
+  `<div class="need">${choice("赞助形式", "kind", forms)}<div class="two">${field("赞助内容", "what", "如运动饮料")}${field("数量或金额", "qty", "如 64 瓶")}</div></div>`;
+function create(plan) {
+  const o = orgs[plan ? 6 : 0];
+  dialog(
+    plan ? "发布赞助计划" : "发布活动",
+    `<form id="create" data-plan="${plan ? "1" : "0"}">${identity(o)}
+${field(plan ? "计划名称" : "活动名称", "title", plan ? "如夏日球场补给计划" : "如周末网球双打赛", "text", "", 'maxlength="36"')}
+<div class="thumbs">${(plan ? [7, 8, 9] : [1, 2, 3, 4, 5, 6]).map((n, i) => `<label><input aria-label="封面 ${i + 1}" type="radio" name="img" value="${n}" ${i ? "" : "checked"}>${pic(n)}</label>`).join("")}</div><small>选择一张示例封面</small>
+${plan ? field("赞助地区", "city", "全国或用顿号分隔多个城市", "text", "全国") : `<div class="two">${choice("活动类型", "type", types)}${choice("筹备状态", "prep", ["已确定", "筹备中"])}</div><div class="two">${field("国家", "country", "", "text", "中国")}${field("举办城市", "city", "如杭州")}</div><div class="venue">${field("已落实的场地", "venue", "如黄龙体育中心")}</div>`}
+<div id="dates">${dates(plan)}</div>
+<div class="two">${field(plan ? "招募场次" : "预计参与人数", plan ? "max" : "num", "", "number", "", 'min="1" max="99999"')}${field("申请截止日", "end", "", "date")}</div>
+${plan ? field("单场最低人数（选填）", "num", "不限", "number", "", 'min="1"').replace("required", "") : ""}
+${area(plan ? "计划介绍" : "活动介绍", "desc", "简要说明活动或合作安排")}
+<h4>${plan ? "每场可提供的资源" : "寻求的赞助"}</h4><div id="needs">${needFields()}</div><button class="link" type="button" data-do="add">${icon("plus", 16)}增加一项</button>
+${plan ? choice("实物运费", "freight", ["品牌承担", "社群承担", "双方协商"]) : ""}
+${area(plan ? "期望获得的权益" : "可提供的权益", "returns", "用顿号分隔，例如现场展示、5 张授权照片")}
+<small>使用已核验且有发布历史的演示身份。内容只在本机预览。</small>${submit("发布到本机原型")}</form>`,
+  );
+}
+const dates = (plan) =>
+  '<div class="two">' +
+  field(plan ? "活动最早日期" : "开始日期", "date", "", "date") +
+  field(plan ? "活动最晚日期" : "结束日期", "finish", "", "date") +
+  "</div>";
+function publish(form) {
+  const data = new FormData(form),
+    d = Object.fromEntries(data),
+    p = form.dataset.plan === "1";
+  const error = (s) => (form.querySelector(".error").textContent = s);
+
+  if (d.finish && d.finish < d.date) return error("结束日期不能早于开始日期");
+  if (d.end.slice(0, d.date.length) > (p ? d.finish : d.date))
+    return error("请将截止日设在活动举办前或计划期限内");
+  if ([...data.values()].some((v) => v && v.trim() === ""))
+    return error("请补充具体内容");
+  const needs = data
+    .getAll("what")
+    .map((v, i) => [v, data.getAll("qty")[i], +data.getAll("kind")[i]]);
+  const x = {
+    id: (p ? "p" : "e") + Date.now(),
+    org: p ? 6 : 0,
+    title: d.title.trim(),
+    img: +d.img,
+    city: d.city.trim(),
+    date: d.date,
+    end: d.end,
+    desc: d.desc,
+    returns: d.returns,
+    needs,
+    num: +d.num,
+  };
+  if (p)
+    Object.assign(x, {
+      max: +d.max,
+      used: 0,
+      until: d.finish,
+      freight: needs.some((v) => !v[2])
+        ? ["品牌承担", "社群承担", "双方协商"][d.freight]
+        : "",
+    });
+  else
+    Object.assign(x, {
+      type: types[d.type],
+      venue: d.venue || "场地待定",
+      finish: d.finish,
+      country: d.country,
+    });
+  state.created.push(x);
+  (p ? plans : events).unshift(x);
+  persist();
+  modal.close();
+  filter = {};
+  location.hash = (p ? "plan/" : "event/") + x.id;
+  notice("已发布到本机原型");
+}
+function go(k) {
+  modal.close();
+  if (k === "work") tab = "all";
+  if (mode === k) render();
+  else location.hash = k;
+}
+function action(a, id, b) {
+  const r = state.records.find((v) => v.id === id);
+  switch (a) {
+    case "close":
+      modal.close();
+      break;
+    case "publish":
+      dialog(
+        "发布",
+        option(
+          "calendar-plus",
+          "发布活动",
+          "以西湖网球社的身份寻找赞助",
+          "newEvent",
+        ) +
+          option(
+            "megaphone",
+            "发布赞助计划",
+            "以晴屿防晒的身份招募活动",
+            "newPlan",
+          ),
+      );
+      break;
+    case "account":
+      dialog(
+        "个人菜单",
+        option(
+          "bookmark",
+          "我的收藏",
+          state.saved.length + " 条收藏",
+          "saved",
+        ) +
+          option(
+            "handshake",
+            "我的合作",
+            "查看申请、合作单和交付材料",
+            "work",
+          ) +
+          "<h4>我的演示身份</h4>" +
+          orgBlock(orgs[0]) +
+          orgBlock(orgs[6]) +
+          "<small>原型无需登录，所有操作仅在本机演示。</small>",
+      );
+      break;
+    case "plans":
+    case "events":
+    case "saved":
+    case "work":
+      go(a);
+      break;
+    case "newPlan":
+    case "newEvent":
+      create(a === "newPlan");
+      break;
+    case "add":
+      $("#needs").insertAdjacentHTML(
+        "beforeend",
+        '<section><button type="button" data-do="remove" class="link">删除此项</button>' +
+          needFields() +
+          "</section>",
+      );
+      break;
+    case "remove":
+      b.closest("section").remove();
+      break;
+    case "layout":
+      state.single = id === "1";
+      persist();
+      listing();
+      break;
+    case "save": {
+      const removing = state.saved.includes(id);
+      if (removing) state.saved = state.saved.filter((v) => v !== id);
+      else state.saved.push(id);
+      persist();
+      if (mode === "saved") render();
+      else b.outerHTML = saveBtn(id);
+      notice(removing ? "已取消收藏" : "已保存到「我的收藏」");
+      break;
+    }
+    case "share":
+      navigator.clipboard
+        ?.writeText(location.href)
+        .then(() => notice("本机链接已复制"))
+        .catch(() => dialog("本机链接", "<p>" + esc(location.href) + "</p>")) ||
+        dialog("本机链接", "<p>" + esc(location.href) + "</p>");
+      break;
+    case "more": {
+      const groups = [...document.querySelectorAll("#results select")].map(
+        (el) => {
+          const field = el.dataset.filter;
+          if (field === "sort")
+            return `<fieldset><legend>排序方式</legend>${[...el.options].map((opt) => `<label><input type="radio" name="sort" value="${esc(opt.value)}" ${opt.selected ? "checked" : ""}><span>${esc(opt.textContent)}</span></label>`).join("")}</fieldset>`;
+          const name =
+            field === "city"
+              ? mode === "clubs"
+                ? "社群城市"
+                : mode === "plans"
+                  ? "赞助地区"
+                  : "活动城市"
+              : el.getAttribute("aria-label");
+          const select = el.cloneNode(true);
+          select.removeAttribute("data-filter");
+          select.name = field;
+          select.setAttribute("aria-label", name);
+          select.options[0].textContent = "不限";
+          return selectField(
+            name,
+            select.selectedOptions[0].textContent,
+            select.outerHTML,
+          );
+        },
+      );
+      dialog(
+        "筛选与排序",
+        `<form id="refine">${groups.join("")}<div class="refine-action"><button type="button" class="secondary" data-do="reset">清除筛选</button><button class="primary">查看结果 ${icon("arrow-right", 17)}</button></div></form>`,
+      );
+      break;
+    }
+    case "reset":
+      filter = {};
+      render();
+      break;
+    case "sponsor":
+      sponsor(item(id));
+      break;
+    case "apply":
+      apply(item(id));
+      break;
+    case "tab":
+      tab = id;
+      render();
+      break;
+    default:
+      dealAction(a, r);
+  }
+}
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest("[data-do]");
+  if (b) {
+    ev.preventDefault();
+    action(b.dataset.do, b.dataset.id, b);
+  }
+  if (ev.target === modal) {
+    const r = modal.getBoundingClientRect();
+    if (
+      ev.clientX < r.left ||
+      ev.clientX > r.right ||
+      ev.clientY < r.top ||
+      ev.clientY > r.bottom
+    )
+      modal.close();
+  }
+  if (ev.target.closest("dialog a")) modal.close();
+});
+// The hidden selects keep the existing filter and form values. Only the
+// combobox buttons and one shared listbox participate in user interaction.
+let menu = null;
+const combo = 'button[role="combobox"]';
+function closeMenu() {
+  if (!menu) return;
+  const { trigger, box } = menu;
+  trigger.setAttribute("aria-expanded", "false");
+  trigger.removeAttribute("aria-activedescendant");
+  trigger.removeAttribute("aria-controls");
+  box.remove();
+  menu = null;
+}
+function positionMenu() {
+  if (!menu) return;
+  const { box, trigger } = menu;
+  const rect = trigger.getBoundingClientRect();
+  const inDialog = !!trigger.closest("dialog");
+  const top = inDialog
+    ? modal.querySelector(".dhead").getBoundingClientRect().bottom
+    : 0;
+  const bottom = inDialog
+    ? modal.getBoundingClientRect().bottom
+    : innerHeight - $("#dock").offsetHeight;
+  if (!rect.width || rect.bottom <= top || rect.top >= bottom)
+    return closeMenu();
+  const margin = 10;
+  const width = Math.min(
+    innerWidth - 2 * margin,
+    Math.max(rect.width, trigger.classList.contains("sort") ? 166 : 196),
+  );
+  const left = trigger.classList.contains("sort")
+    ? rect.right - width
+    : rect.left;
+  box.style.left =
+    Math.max(margin, Math.min(left, innerWidth - width - margin)) + "px";
+  box.style.width = width + "px";
+  const below = bottom - rect.bottom - 2 * margin,
+    above = rect.top - top - 2 * margin;
+  const up = below < Math.min(box.scrollHeight + 2, 332) && above > below;
+  box.style.maxHeight = Math.max(48, Math.min(428, up ? above : below)) + "px";
+  box.style.top =
+    (up ? rect.top - box.offsetHeight - margin : rect.bottom + margin) + "px";
+  box.classList.toggle("above", up);
+}
+function highlightOption(index, keyboard) {
+  const { trigger, box } = menu;
+  menu.index = Math.max(0, Math.min(index, box.children.length - 1));
+  for (const entry of box.children) entry.classList.remove("pointed");
+  const current = box.children[menu.index];
+  if (keyboard) current.classList.add("pointed");
+  trigger.setAttribute("aria-activedescendant", current.id);
+  if (current.offsetTop < box.scrollTop) box.scrollTop = current.offsetTop - 6;
+  if (
+    current.offsetTop + current.offsetHeight >
+    box.scrollTop + box.clientHeight
+  )
+    box.scrollTop =
+      current.offsetTop + current.offsetHeight - box.clientHeight + 6;
+}
+function showMenu(trigger, keyboard = false) {
+  closeMenu();
+  const select = trigger.nextElementSibling;
+  const box = document.createElement("div");
+  box.className = "pick-list";
+  box.id = "pick-list";
+  box.setAttribute("role", "listbox");
+  box.setAttribute("aria-label", trigger.getAttribute("aria-label"));
+  const defaults = {
+    month: "不限时间",
+    type: "全部类型",
+    size: "不限规模",
+    form: "全部赞助形式",
+  };
+  box.innerHTML = Array.from(select.options, (opt, i) => {
+    const first =
+      i === 0 && select.dataset.filter && select.dataset.filter !== "sort";
+    const label = (first && defaults[select.dataset.filter]) || opt.textContent;
+    return `<div role="option" aria-selected="${opt.selected}" id="pick-${i}" data-index="${i}" class="${first ? "all-values" : ""}"><span>${esc(label)}</span>${opt.selected ? icon("check", 17) : ""}</div>`;
+  }).join("");
+  trigger.focus({ preventScroll: true });
+  (trigger.closest("dialog") || document.body).append(box);
+  menu = { trigger, select, box, index: select.selectedIndex };
+  trigger.setAttribute("aria-expanded", "true");
+  trigger.setAttribute("aria-controls", box.id);
+  positionMenu();
+  if (menu) highlightOption(select.selectedIndex, keyboard);
+}
+function commitOption(i) {
+  const { select, trigger } = menu;
+  closeMenu();
+  trigger.focus({ preventScroll: true });
+  if (i === select.selectedIndex) return;
+  select.selectedIndex = i;
+  select.dispatchEvent(new Event("change", { bubbles: true }));
+}
+document.addEventListener("pointerdown", (ev) => {
+  if (
+    menu &&
+    !menu.trigger.contains(ev.target) &&
+    !menu.box.contains(ev.target)
+  )
+    closeMenu();
+});
+document.addEventListener("mousedown", (ev) => {
+  if (menu?.box.contains(ev.target)) ev.preventDefault();
+});
+document.addEventListener("click", (ev) => {
+  const trigger = ev.target.closest(combo);
+  if (trigger) {
+    if (menu?.trigger === trigger) closeMenu();
+    else showMenu(trigger);
+    return;
+  }
+  const option = ev.target.closest('.pick-list [role="option"]');
+  if (option && menu?.box.contains(option))
+    commitOption(Number(option.dataset.index));
+});
+document.addEventListener("focusin", (ev) => {
+  if (menu && ev.target !== menu.trigger && !menu.box.contains(ev.target))
+    closeMenu();
+});
+document.addEventListener("keydown", (ev) => {
+  const trigger = ev.target.closest(combo);
+  if (!trigger) return;
+  if (ev.key === "Tab") {
+    closeMenu();
+    return;
+  }
+  if (ev.key === "Escape" && menu) {
+    ev.preventDefault();
+    closeMenu();
+    return;
+  }
+  if (!["ArrowDown", "ArrowUp", "Home", "End", "Enter", " "].includes(ev.key))
+    return;
+  ev.preventDefault();
+  if (!menu) {
+    showMenu(trigger, true);
+    if (!["Home", "End"].includes(ev.key)) return;
+  }
+  if (!menu) return;
+  if (ev.key === "Enter" || ev.key === " ") return commitOption(menu.index);
+  highlightOption(
+    ev.key === "Home"
+      ? 0
+      : ev.key === "End"
+        ? menu.box.children.length - 1
+        : menu.index + (ev.key === "ArrowDown" ? 1 : -1),
+    true,
+  );
+});
+modal.addEventListener("close", () => {
+  if (!modal.open && menu?.trigger.closest("dialog")) closeMenu();
+});
+window.addEventListener("resize", positionMenu);
+document.addEventListener(
+  "scroll",
+  (ev) => {
+    if (menu && ev.target !== menu.box) positionMenu();
+  },
+  true,
+);
+document.addEventListener("change", (ev) => {
+  const el = ev.target;
+  if (el.dataset.filter) {
+    const control = el.dataset.filter;
+    filter[control] = el.value;
+    listing();
+    $(
+      '#results select[data-filter="' + control + '"]',
+    ).previousElementSibling.focus({
+      preventScroll: true,
+    });
+  }
+  if (
+    el.name === "date" &&
+    el.form?.elements.finish &&
+    !el.form.elements.finish.value &&
+    el.form.dataset.plan === "0"
+  )
+    el.form.elements.finish.value = el.value;
+  if (el.matches("select[hidden]") && !el.dataset.filter) {
+    el.previousElementSibling.querySelector("span").textContent =
+      el.selectedOptions[0].textContent;
+  }
+  if (el.name === "prep") {
+    let prep = el.value === "1";
+    $("#dates").innerHTML = prep
+      ? field("预计举办月份", "date", "", "month")
+      : dates(false);
+    $(".venue").hidden = prep;
+    $(".venue input").disabled = prep;
+  }
+});
+document.addEventListener(
+  "search",
+  (ev) => {
+    if (ev.target.name === "q" && !ev.target.value) {
+      filter.q = "";
+      listing();
+    }
+  },
+  true,
+);
+document.addEventListener("submit", (ev) => {
+  ev.preventDefault();
+  const f = ev.target;
+  if (f.id === "search") {
+    filter.q = f.elements.q.value.trim();
+    listing();
+    f.elements.q.blur();
+  }
+  if (f.id === "refine") {
+    Object.assign(filter, Object.fromEntries(new FormData(f)));
+    modal.close();
+    listing();
+  }
+  if (["evidence", "agreement", "explain"].includes(f.id)) submitDealForm(f);
+  if (f.id === "create") publish(f);
+  if (["apply", "sponsor"].includes(f.id)) send(f);
+});
+window.addEventListener("hashchange", () => {
+  previewSide = undefined;
+  render();
+});
+if (!state.seeded) {
+  state.seeded = true;
+  state.records.push({
+    id: "sample",
+    incoming: true,
+    status: "待回应",
+    org: 7,
+    eid: "e6",
+    offer: "电解质饮料 32 瓶，品牌包邮",
+    message: "补给区展示、3 张活动照片",
+  });
+  persist();
+}
+initDeals();
+document.addEventListener("change", ({ target }) => {
+  if (
+    target.form?.id === "agreement" &&
+    target.name === "date" &&
+    target.value
+  ) {
+    const f = target.form.elements;
+    if (!f.arrival.value) f.arrival.value = shiftDay(target.value, -2);
+    if (!f.due.value) f.due.value = shiftDay(target.value, 3);
+  }
+  if (target.name === "photos") {
+    const f = target.form;
+    $("#preview").hidden = !!target.files.length;
+    $("#photo-note").textContent = target.files.length
+      ? "已选 " + target.files.length + " 张，提交后替换原照片"
+      : "最多 9 张，选择新照片会替换原照片";
+  }
+});
+render();
+</script>
 </body>
 </html>
