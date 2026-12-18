@@ -3303,6 +3303,75 @@ body {
     height: 100%;
   }
 }
+
+/* 小拍 shares the filter row, leaving the list at its original height. */
+.court-pup {
+  display: flex;
+  align-items: center;
+  flex: 0 0 72px;
+  pointer-events: none;
+}
+.court-pup svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.filters {
+  justify-content: flex-start;
+}
+.quick button {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.empty > svg {
+  width: 114px;
+}
+@media (max-width: 760px) {
+  .court-pup {
+    flex-basis: 54px;
+  }
+  .filters {
+    gap: 9px;
+    margin-top: 7px;
+  }
+  .events .quick {
+    gap: clamp(8px, calc(15vw - 50px), 24px);
+  }
+}
+@media (max-width: 409px) {
+  .events .filters {
+    gap: 7px;
+  }
+  .events .quick button {
+    padding-inline: 0;
+    font-size: 14.5px;
+  }
+  .events .quick {
+    gap: clamp(9px, calc(16vw - 51px), 14px);
+  }
+}
+@media (max-width: 374px) {
+  .events .more span {
+    display: none;
+  }
+  .events .more {
+    min-width: 28px;
+    justify-content: flex-end;
+  }
+  .events .court-pup {
+    flex-basis: 46px;
+  }
+  .events .quick button {
+    font-size: 14px;
+    padding-inline: 0;
+  }
+  .events .filters {
+    gap: 6px;
+  }
+  .events .quick {
+    gap: clamp(6px, calc(15vw - 42px), 12px);
+  }
+}
 </style>
 </head>
 <body>
@@ -3504,6 +3573,92 @@ const courtArt = (() => {
   `,
     "0 0 270 140",
   );
+  // 小拍 wears the same visor and tennis-ball pin in every pose.
+  const lime = "#EAFF58";
+  const head = (x, y, tilt, expression = "happy") => `
+    <g transform="translate(${x} ${y}) rotate(${tilt})">
+      <path fill="${ink}" d="M12 -17C26 -30 34 -21 26 -6L18 -2Z"/>
+      <path d="M-27 -4C-27 -21 -17 -27 -1 -27C15 -27 23 -19 24 -5Q37 -5 35 6C34 17 22 22 3 22C-16 22 -29 15 -27 -4Z"/>
+      <path fill="${ink}" d="M-23 -14C-30 -14 -34 -10 -40 -13C-47 -16 -49 -6 -43 1C-39 6 -30 10 -23 6Q-13 0 -17 -9Z"/>
+      <g stroke="none" fill="${ink}">
+        <ellipse cx="3" cy="0" rx="2.9" ry="4.2"/>
+        <path d="M28 -4C38 -6 39 2 33 5C28 7 22 -3 28 -4Z"/>
+      </g>
+      ${expression === "wink" ? '<path fill="none" d="M21 -3L16 0L21 2"/>' : '<ellipse cx="18" cy="0" rx="2.7" ry="4" fill="#020202" stroke="none"/>'}
+      ${expression === "look" ? '<ellipse cx="14" cy="12" rx="3.3" ry="4" fill="#020202" stroke="none"/>' : '<path d="M8 9Q13 16 21 9" stroke-width="3" fill="none"/>'}
+      <path d="M-10 6L-6 5" stroke="#FF967B" stroke-width="4"/>
+      <path d="M-28 -15Q-8 -22 21 -17C32 -16 42 -13 38 -9Q37 -7 26 -8Q-3 -13 -26 -5Z" fill="${sky}"/>
+      <g transform="translate(-19 -15) rotate(26)">
+        <circle r="8.5" fill="${lime}" stroke-width="2.7"/>
+        <path d="M-5.5 -4Q-2 0 -5.5 4M5.5 -4Q2 0 5.5 4" fill="none" stroke="white" stroke-width="2.2"/>
+      </g>
+    </g>`;
+  const sticker = (art) =>
+    svg(
+      `<g stroke="${ink}" stroke-width="3.6" fill="white">${art}</g>`,
+      "0 0 128 112",
+    );
+  const shirt = (logo) => `
+    <path d="M44 49Q36 59 37 78Q58 86 81 77L75 49Z" fill="${sky}"/>
+    ${logo ? '<path d="M55 73L57 62H62C69 62 67 68 62 68H56M61 68L65 73" stroke-width="3.2" fill="none"/>' : ""}`;
+  const stand = (logo = false) => `
+    <ellipse cx="64" cy="104" rx="39" ry="3" stroke="none" fill="${ink}"/>
+    <path d="M43 76L42 91Q28 100 40 103H55Q61 103 60 94L60 88H66L68 101Q72 105 89 102C97 99 91 91 81 91L78 76Z"/>
+    <path fill="${sky}" d="M41 91L59 92L60 100Q58 105 38 103Q27 99 41 91ZM67 92L82 91Q96 92 91 101Q88 104 69 103Z"/>
+    ${shirt(logo)}`;
+  const twinkle = (x, y, s = 1) =>
+    `<path transform="translate(${x} ${y}) scale(${s})" d="M0 -11Q1 -1 10 0Q1 1 0 11Q-1 1 -10 0Q-1 -1 0 -11Z" fill="${lime}" stroke-width="2.6"/>`;
+  const pups = {
+    events: sticker(`
+      <path d="M12 54H25M5 63H19M26 105H80" stroke-width="3"/>
+      <path d="M47 69L24 83L19 78L13 88Q26 103 34 97L57 84L81 96L95 83Q85 75 70 72Z"/>
+      <path d="M24 80C17 69 12 66 8 73Q4 80 15 94Q21 97 25 91L30 85Z" fill="${sky}"/>
+      <path d="M78 94L91 79L101 84C119 70 127 86 114 96L99 105Q92 108 89 102Z" fill="${sky}"/>
+      <path d="M93 102L115 89" stroke-width="2.5"/>
+      <path d="M66 55Q84 79 101 61C111 49 101 45 94 51L87 56L78 45Z"/>
+      <g transform="translate(-4 0) rotate(19 57 61)">${shirt(true)}</g>
+      <path d="M48 49C31 40 18 55 24 67Q30 75 38 66L46 63" fill="white"/>
+      ${head(68, 32, -9)}
+      <path d="M105 15L115 9M110 26L121 25" stroke-width="3.5"/>
+    `),
+    clubs: sticker(`
+      ${stand(true)}
+      <path d="M44 54C23 56 20 85 32 84Q39 84 41 68"/>
+      <path d="M76 58Q96 56 99 39C100 24 110 27 110 35C117 31 120 40 113 51Q103 71 79 72"/>
+      <path d="M98 44L111 52L106 59L92 50Z" fill="${sky}" stroke-width="2.6"/>
+      ${head(58, 36, -10, "wink")}
+      <path d="M104 19L108 10M113 24L122 19" stroke-width="3.4"/>
+      ${twinkle(15, 65, 0.82)}
+    `),
+    plans: sticker(`
+      <g transform="translate(-10 0)">${stand()}</g>
+      ${head(52, 34, 6)}
+      <g transform="translate(92 75) rotate(9)" stroke-width="3.2">
+        <path d="M0 -15C-33 -12 -18 -45 0 -15C16 -48 34 -14 0 -15Z" fill="${lime}"/>
+        <rect x="-21" y="-12" width="42" height="33" rx="3" fill="white"/>
+        <rect x="-24" y="-17" width="48" height="11" rx="2" fill="${sky}"/>
+        <path d="M-5 -17H5V21H-5Z" fill="${lime}"/>
+      </g>
+      <path d="M35 65Q36 88 67 84C82 83 79 68 69 69Q53 72 49 63"/>
+      ${twinkle(106, 30)}
+    `),
+    search: sticker(`
+      ${stand()}
+      ${head(58, 36, 5, "look")}
+      <path d="M95 54L73 85" stroke-width="8"/>
+      <circle cx="96" cy="51" r="20" fill="#dcf8ff" fill-opacity=".55" stroke-width="4.5"/>
+      <path d="M97 39Q104 40 106 45" stroke="white" stroke-width="4"/>
+      <path d="M41 65Q43 85 72 83C91 83 89 66 77 67Q59 72 55 61"/>
+      <path d="M98 19L102 10M112 26L120 21" stroke-width="3.4"/>
+    `),
+    saved: sticker(`
+      ${stand()}
+      ${head(57, 32, 1, "wink")}
+      <path d="M84 95C70 87 47 73 57 60Q67 48 82 63Q98 44 109 59C121 75 97 87 84 95Z" fill="${lime}"/>
+      <path d="M37 65Q42 82 64 81C78 81 72 66 65 67Q57 68 52 61M104 68Q114 65 113 74C111 88 91 84 98 74Z"/>
+      ${twinkle(107, 28, 0.8)}
+    `),
+  };
   const marks = {
     mark: svg(ball(20, 20, 20), "0 0 40 40"),
     search: svg(
@@ -3524,6 +3679,7 @@ const courtArt = (() => {
     ),
   };
   return {
+    pups,
     banners: { events: rally, clubs: doubles, plans: gift },
     mark: marks.mark,
     spot: (name) => marks[name],
@@ -4717,7 +4873,7 @@ function clubCard(o) {
   </article>`;
 }
 const empty = (s, cta = "清除筛选", act = "reset") =>
-  `<div class="empty">${courtArt.spot(mode === "saved" ? "saved" : "search")}<h3>${s}</h3><button class="secondary" data-do="${act}">${cta}</button></div>`;
+  `<div class="empty">${courtArt.pups[mode === "saved" ? "saved" : "search"]}<h3>${s}</h3><button class="secondary" data-do="${act}">${cta}</button></div>`;
 function quickFilters() {
   const isEvent = mode === "events";
   const control = isEvent ? "type" : "sort";
@@ -4807,7 +4963,7 @@ function filters() {
     filter.form ||
     filter.size ||
     (mode === "events" && filter.sort);
-  return `<div class="filters">${quickFilters()}<div class="choices" hidden>${config
+  return `<div class="filters"><span class="court-pup" aria-hidden="true">${courtArt.pups[mode]}</span>${quickFilters()}<div class="choices" hidden>${config
     .slice(1)
     .map((c) => select(c))
     .join("")}</div>
