@@ -17,11 +17,11 @@
   --ink: #020202;
   --text: #232323;
   --muted: #606064;
-  --line: #e7e7e5;
+  --line: #ededed;
   --pressed: #50d1fc;
   --round: 20px;
   --g: 24px;
-  --shadow: 0 2px 5px #20376604, 0 6px 24px #20376606;
+  --shadow: none;
   font:
     15px/1.55 "Inter",
     "PingFang SC",
@@ -202,8 +202,8 @@ p {
   align-items: center;
   position: relative;
   font-size: 16px;
-  font-weight: 550;
-  color: var(--text);
+  font-weight: 500;
+  color: var(--muted);
 }
 .top nav a[aria-current],
 .top nav a:hover,
@@ -262,104 +262,9 @@ p {
 #dock {
   display: none;
 }
-#search {
-  width: min(460px, 54%);
-  height: 52px;
-  border-radius: 14px;
-  padding: 6px 6px 6px 20px;
-  background: white;
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  color: #434343;
-}
-#search input {
-  flex: 1;
-  min-width: 20px;
-  border: none;
-  outline: 0;
-  padding: 0;
-  background: none;
-  color: var(--ink);
-}
 input::placeholder,
 textarea::placeholder {
-  color: #717171;
-}
-#search button {
-  height: 100%;
-  padding: 0 26px;
-  border-radius: 10px;
-  color: var(--ink);
-  background: var(--blue);
-  font-weight: 650;
-}
-.filters {
-  margin: 25px 0 22px;
-  gap: 14px;
-}
-.choices {
-  gap: 12px;
-}
-.picker {
-  display: flex;
-  align-items: center;
-  white-space: nowrap;
-  align-self: center;
-  position: relative;
-  cursor: pointer;
-  gap: 8px;
-  border-radius: 22px;
-  height: 42px;
-  background: white;
-  padding: 0 15px;
-  border: 1px solid #dededb;
-  color: var(--text);
-  font-weight: 500;
-  font-size: 14px;
-}
-.picker svg {
-  color: #555555;
-}
-.picker .i-chevron-down {
-  margin-left: 3px;
-}
-.picker:hover {
-  border-color: #bcc6d5;
-}
-.picker.chosen {
-  border-color: transparent;
-  background: var(--ice);
-  color: var(--ink);
-}
-.picker.chosen svg {
-  color: inherit;
-}
-.sort {
-  padding: 0;
-  border: 0;
-}
-.sort:hover {
-  background: white;
-}
-.views {
-  gap: 20px;
-}
-.view {
-  background: #ebebea;
-  padding: 3px;
-  border-radius: 11px;
-}
-.view button {
-  width: 37px;
-  height: 34px;
-  border-radius: 8px;
-  color: var(--muted);
-}
-.view button[aria-pressed="true"] {
-  background: white;
-  box-shadow: 0 1px 4px #1022461c;
-  color: var(--ink);
+  color: #797979;
 }
 .summary {
   color: var(--muted);
@@ -382,28 +287,22 @@ textarea::placeholder {
 .grid.saved {
   margin-top: 25px;
 }
-.card,
 .panel {
-  border: 1px solid #e8e8e6;
+  border: 1px solid var(--line);
   border-radius: var(--round);
   background: white;
   box-shadow: var(--shadow);
 }
 .card {
   position: relative;
-  overflow: hidden;
-  transition:
-    box-shadow 0.22s,
-    transform 0.22s;
-  display: flex;
-  flex-direction: column;
+  min-width: 0;
 }
 .cover {
-  aspect-ratio: 1.87;
   position: relative;
-  background: #e9eef7;
   overflow: hidden;
-  width: 100%;
+  background: #f1f4f4;
+  aspect-ratio: 1.77;
+  border-radius: 16px;
 }
 .cover img {
   position: absolute;
@@ -423,18 +322,6 @@ textarea::placeholder {
 .p6 {
   object-position: center 24%;
 }
-.type {
-  position: absolute;
-  left: 15px;
-  top: 15px;
-  padding: 5px 11px;
-  background: #ffffffef;
-  font-size: 12px;
-  font-weight: 550;
-  border-radius: 40px;
-  color: var(--ink);
-  backdrop-filter: blur(8px);
-}
 .circle {
   background: white;
   width: 38px;
@@ -442,15 +329,6 @@ textarea::placeholder {
   border-radius: 50%;
   flex: none;
   color: var(--text);
-}
-.cover .save {
-  position: absolute;
-  right: 14px;
-  top: 13px;
-  background: #fffffff5;
-  z-index: 2;
-  width: 36px;
-  height: 36px;
 }
 .circle:hover,
 .link:hover,
@@ -586,25 +464,9 @@ textarea::placeholder {
 .grid.list {
   grid-template-columns: 1fr;
 }
-.list .card {
-  display: grid;
-  grid-template-columns: 32% 1fr;
-}
-.list .body {
-  padding: 20px 26px;
-}
-.list .cover {
-  aspect-ratio: auto;
-  min-height: 184px;
-}
-
 @media (hover: hover) {
-  .card:hover {
-    box-shadow: 0 9px 25px #10316814;
-    transform: translateY(-3px);
-  }
   .card:hover .cover img {
-    transform: scale(1.035);
+    transform: scale(1.025);
   }
 }
 footer {
@@ -1079,22 +941,6 @@ input[type="radio"] {
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .choices {
-    gap: 8px;
-  }
-  .picker {
-    padding: 0 9px;
-    gap: 5px;
-  }
-  .views {
-    gap: 8px;
-  }
-  .sort {
-    padding: 0;
-  }
-  .view button {
-    width: 31px;
-  }
   .top nav {
     margin: 0 auto;
     gap: 22px;
@@ -1119,14 +965,8 @@ input[type="radio"] {
   }
 }
 @media (max-width: 850px) {
-  .view {
-    display: none;
-  }
   .profile svg {
     display: none;
-  }
-  .filters {
-    gap: 6px;
   }
   .top nav {
     gap: 17px;
@@ -1144,9 +984,7 @@ input[type="radio"] {
     height: 62px;
   }
   .top nav,
-  .profile svg,
-  .views,
-  .choices > .picker:nth-of-type(n + 4) {
+  .profile svg {
     display: none;
   }
   .logo {
@@ -1193,66 +1031,6 @@ input[type="radio"] {
   #main {
     padding-bottom: calc(62px + env(safe-area-inset-bottom));
   }
-  #search {
-    height: 43px;
-    padding: 4px 4px 4px 13px;
-    width: min(100%, 370px);
-    gap: 7px;
-  }
-  #search input {
-    font-size: 14px;
-  }
-  #search .icon {
-    width: 18px;
-  }
-  #search button {
-    font-size: 14px;
-    padding: 0 18px;
-  }
-  .filters {
-    margin: 17px 0 15px;
-    gap: 7px;
-  }
-  .more {
-    min-width: 40px;
-    display: inline-flex;
-    flex: none;
-    height: 40px;
-    border: 1px solid #dededb;
-    border-radius: 11px;
-    padding: 0 10px;
-    font-size: 13px;
-  }
-  .more.chosen {
-    color: var(--ink);
-    background: var(--ice);
-  }
-  .choices {
-    flex: 1;
-    gap: 6px;
-    min-width: 0;
-  }
-  .picker {
-    padding: 0 5px;
-    flex: 1;
-    min-width: 0;
-    justify-content: center;
-    height: 40px;
-    font-size: 13px;
-    border-radius: 11px;
-    gap: 3px;
-  }
-  .picker span {
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .picker svg:first-child {
-    display: none;
-  }
-  .picker .i-chevron-down {
-    width: 13px;
-    margin: 0;
-  }
   .grid {
     grid-template-columns: 1fr;
   }
@@ -1279,26 +1057,6 @@ input[type="radio"] {
   .org {
     font-size: 13px;
     gap: 6px;
-  }
-  .cover .save {
-    width: 38px;
-    height: 38px;
-    right: 12px;
-    top: 12px;
-  }
-  .type {
-    left: 13px;
-    top: 13px;
-  }
-  .list .card {
-    display: flex;
-  }
-  .list .body {
-    padding: 15px;
-  }
-  .list .cover {
-    aspect-ratio: 1.95;
-    min-height: unset;
   }
   .back,
   .trail {
@@ -1365,9 +1123,6 @@ input[type="radio"] {
   .bio h1 {
     margin: 0;
   }
-  .page-title {
-    margin: 22px 0 16px;
-  }
   .entry {
     gap: 10px;
     padding: 15px;
@@ -1427,16 +1182,6 @@ input[type="radio"] {
 }
 
 @media (max-width: 365px) {
-  #search input {
-    font-size: 13px;
-  }
-  #search button {
-    padding: 0 14px;
-  }
-  .picker {
-    font-size: 12px;
-    padding: 0 3px;
-  }
   .chip {
     padding: 3px 6px;
   }
@@ -1449,9 +1194,6 @@ input[type="radio"] {
   }
   .foot small {
     font-size: 11px;
-  }
-  .more {
-    padding: 0 8px;
   }
   .sticky-cta {
     padding-inline: 10px;
@@ -1486,40 +1228,6 @@ input[type="radio"] {
   margin-bottom: 15px;
 }
 
-/* Club identity is shared across the directory, profiles and applications. */
-.grid .card.club {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  grid-template-rows: auto 1fr auto;
-  gap: 16px;
-  align-items: center;
-  padding: 22px 22px 17px;
-}
-.club .club-logo {
-  width: 72px;
-  height: 72px;
-}
-.club .meta {
-  margin: 6px 0 0;
-}
-.club p,
-.club .foot {
-  grid-column: 1/-1;
-}
-.club p {
-  align-self: start;
-  font-size: 14px;
-  line-height: 1.7;
-  color: #484848;
-}
-.club .foot .meta {
-  margin: 0;
-  gap: 20px;
-}
-.club:hover .openings,
-.club:hover h3 {
-  color: var(--ink);
-}
 .club-bio > div {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -1534,36 +1242,7 @@ input[type="radio"] {
 .club-bio h1 {
   margin: 0;
 }
-@media (min-width: 761px) {
-  .grid.list .card.club {
-    grid-template-columns: auto 1fr auto;
-    grid-template-rows: auto auto;
-    gap: 8px 20px;
-    padding: 22px;
-  }
-  .list .club .club-logo {
-    grid-row: 1/3;
-  }
-  .list .club p {
-    grid-column: 2;
-  }
-  .list .club .foot {
-    grid-area: 1/3/3/4;
-    margin: auto 0;
-    gap: 24px;
-    padding: 0;
-    border: 0;
-  }
-}
 @media (max-width: 760px) {
-  .grid .card.club {
-    padding: 17px;
-    gap: 13px;
-  }
-  .club .club-logo {
-    width: 62px;
-    height: 62px;
-  }
   .club-bio > div {
     column-gap: 14px;
   }
@@ -1580,332 +1259,23 @@ input[type="radio"] {
     grid-column: 1/-1;
   }
 }
-@media (max-width: 365px) {
-  .club h3 {
-    font-size: 16px;
-  }
-  .club .club-logo {
-    width: 54px;
-    height: 54px;
-  }
-}
 
-/* Discovery layouts */
-body {
-  background: #f8f8f6;
-}
-.shelf {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  background: #f2f2f0;
-  border-radius: 50%;
-  color: var(--text);
-}
-.shelf:hover,
-.shelf[aria-current] {
-  background: var(--ice);
-  color: var(--ink);
-}
-.top .tools {
-  gap: 18px;
-}
-.hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  margin-top: 24px;
-  border-radius: 24px;
-  padding: 0 4.25%;
-  height: clamp(230px, 19.8vw, 280px);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-}
-.hero h1,
-.page-title h1 {
-  position: relative;
-  isolation: isolate;
-  font-size: clamp(37px, 3.1vw, 48px);
-  font-weight: 900;
-  letter-spacing: -0.035em;
-  transform: skew(-6deg);
-  line-height: 1.23;
-  -webkit-text-stroke: 0.018em;
-}
-.hero h1::before,
-.page-title h1::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  bottom: 0.015em;
-  right: -3%;
-  height: 0.39em;
-  width: 73%;
-  transform: rotate(-2.3deg);
-  border-radius: 34% 5% 25% 1%;
-  background: var(--blue);
-}
-.hero p {
-  color: var(--ink);
-  margin: 11px 0 22px;
-  line-height: 1.55;
-  letter-spacing: 0.02em;
-  font-size: 16px;
-  font-weight: 550;
-}
-#search button:hover {
-  background: var(--pressed);
-}
-#search:focus-within {
-  box-shadow: 0 0 0 4px #7edeff7a;
-}
-#search input::placeholder {
-  color: var(--muted);
-}
-.filters .sort,
-.filters .sort:hover {
-  background: transparent;
-}
-.stamp {
-  position: absolute;
-  display: grid;
-  place-items: center;
-  align-content: center;
-  gap: 2px;
-  left: 15px;
-  top: 15px;
-  background: #ffffffef;
-  backdrop-filter: blur(10px);
-  color: var(--ink);
-  width: 50px;
-  height: 56px;
-  border-radius: 13px;
-  box-shadow: 0 2px 8px #001b4314;
-  line-height: 1;
-  font-size: 13px;
-  font-weight: 650;
-}
-.stamp span {
-  color: var(--ink);
-  font-size: 12px;
-}
-.stamp b {
-  font:
-    750 25px/1 "Helvetica Neue",
-    Arial,
-    sans-serif;
-  letter-spacing: -0.035em;
-}
-.cover .save {
-  top: 15px;
-  right: 15px;
-  box-shadow: 0 2px 8px #001b4314;
+.org .club-logo {
+  width: 24px;
+  height: 24px;
 }
 .closed .cover img {
-  filter: saturate(0.3);
-}
-.body h3 {
-  font-size: 20px;
-}
-.card .foot {
-  padding-top: 14px;
-}
-.tags .chip {
-  background: var(--ice);
-  color: var(--ink);
-}
-.tags em {
-  font-weight: 500;
-}
-.progress-label strong {
-  color: var(--ink);
-  font-weight: 650;
-}
-.plan-card .offer {
-  color: var(--muted);
-}
-.plan-card .offer b {
-  font-size: 17px;
-}
-.plan-card .progress div {
-  border-radius: 10px;
-  background: var(--blue);
-}
-.grid .card.club {
-  background: linear-gradient(
-    141deg,
-    color-mix(in srgb, var(--club) 6%, white),
-    white 49%
-  );
-}
-.club-name {
-  min-width: 0;
-}
-.club .foot {
-  flex-wrap: wrap;
-  row-gap: 8px;
-}
-.club .openings {
-  font-size: 13px;
-  display: inline-flex;
-  gap: 4px;
-  align-items: center;
-  white-space: nowrap;
-  font-weight: 550;
-  color: var(--ink);
-}
-.club-logo {
-  border-radius: 0;
-}
-.org .club-logo {
-  width: 28px;
-  height: 28px;
-}
-@media (min-width: 761px) {
-  .grid.list .event-card .cover {
-    min-height: 210px;
-  }
-  .list .body {
-    justify-content: center;
-  }
-  .list .plan-card .offer {
-    margin: 14px 0 9px;
-  }
-  .list .club .foot {
-    flex-wrap: nowrap;
-  }
-}
-@media (max-width: 1140px) {
-  .body h3 {
-    font-size: 18px;
-  }
-  .club .foot .meta {
-    gap: 10px;
-    font-size: 13px;
-  }
-  .club .openings {
-    font-size: 12px;
-  }
-}
-@media (max-width: 950px) {
-  .hero {
-    height: 211px;
-  }
-  .top .tools {
-    gap: 12px;
-  }
-}
-@media (max-width: 850px) {
-  .shelf {
-    display: none;
-  }
-  .hero h1 {
-    font-size: 32px;
-  }
-  .hero p {
-    margin: 8px 0 17px;
-    font-size: 14px;
-  }
+  filter: grayscale(0.6);
 }
 @media (max-width: 760px) {
-  .hero {
-    border-radius: 18px;
-    margin-top: 14px;
-    padding: 0 18px;
+  .thumbs + small {
+    margin-top: 12px;
   }
-  #search {
-    height: 44px;
-    border-radius: 12px;
-  }
-  .shelf {
-    display: grid;
-    background: none;
-    width: 36px;
-  }
-  .body h3 {
-    font-size: 19px;
-  }
-  .more {
-    background: white;
-  }
-  .stamp {
-    left: 13px;
-    top: 13px;
-    width: 46px;
-    height: 52px;
-    border-radius: 12px;
-  }
-  .stamp b {
-    font-size: 23px;
-  }
-  #dock a {
-    font-size: 12px;
-  }
-  #dock [aria-current] svg {
-    stroke-width: 2.2;
-  }
-  .club .foot .meta {
-    gap: 16px;
-  }
-  .grid .club p {
-    font-size: 14px;
-  }
-}
-@media (max-width: 599px) {
-  #search {
-    width: 100%;
-  }
-}
-@media (max-width: 365px) {
-  .top .tools {
-    gap: 6px;
-  }
-  .shelf {
-    width: 30px;
-  }
-  .body h3 {
-    font-size: 17px;
-  }
-  .club .foot .meta {
-    gap: 9px;
-    font-size: 12px;
-  }
-  .club .openings {
-    font-size: 12px;
-  }
-}
-/* Detail action block, organization headers and cooperation workspace. */
-.detail aside {
-  grid-column: 2;
-  grid-row: 1/3;
-}
-.notes {
-  grid-column: 1;
-  line-height: 1.8;
-}
-.notes h2 {
-  margin: 20px 0 8px;
-}
-.notes h2:first-child {
-  margin-top: 0;
-}
-.notes p {
-  color: var(--text);
-}
-.notes .line:last-of-type {
-  margin-bottom: 10px;
 }
 .desc .orgblock {
-  background: white;
-  padding: 16px 18px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-}
-.desc .orgblock:hover {
-  border-color: #8dcedf;
+  padding: 14px 0;
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
 }
 .detail aside h2,
 .notes h2,
@@ -2255,11 +1625,6 @@ body {
   .club-bio p {
     font-size: 14px;
   }
-  .page-title .secondary {
-    height: 40px;
-    font-size: 14px;
-    padding: 0 12px;
-  }
   .entry {
     gap: 13px;
     padding: 16px;
@@ -2328,9 +1693,6 @@ body {
   .identity small {
     font-size: 12px;
   }
-  .hero.plans p {
-    letter-spacing: 0;
-  }
 }
 @media (max-width: 370px) {
   .radio img {
@@ -2344,28 +1706,6 @@ body {
   }
   .detail .resource {
     gap: 8px;
-  }
-}
-.page-title {
-  border-radius: var(--round);
-  overflow: hidden;
-  isolation: isolate;
-  position: relative;
-  margin: 24px 0 19px;
-  padding: 0 4%;
-  min-height: 162px;
-}
-.page-title h1 {
-  font-size: 35px;
-  font-weight: 900;
-}
-.page-title p {
-  margin-top: 5px;
-  color: var(--text);
-}
-@media (min-width: 600px) and (max-width: 760px) {
-  #search {
-    width: 53%;
   }
 }
 @media (min-width: 761px) and (max-width: 970px) {
@@ -2383,27 +1723,11 @@ body {
   }
 }
 @media (max-width: 760px) {
-  .page-title {
-    min-height: 121px;
-    margin: 16px 0 12px;
-    padding: 0 20px;
-  }
-  .page-title h1 {
-    font-size: 26px;
-  }
-  .page-title p {
-    font-size: 14px;
-  }
   #dock a {
     min-height: 64px;
   }
   html {
     scroll-padding-bottom: 90px;
-  }
-}
-@media (max-width: 390px) {
-  .hero p {
-    letter-spacing: 0;
   }
 }
 @media (max-width: 355px) {
@@ -2487,19 +1811,6 @@ body {
 @media (max-width: 365px) {
   #refine fieldset span {
     font-size: 13px;
-  }
-}
-@media (max-width: 760px) {
-  #search input {
-    font-size: 16px;
-  }
-  #search input::placeholder {
-    font-size: 14px;
-  }
-}
-@media (max-width: 365px) {
-  #search input::placeholder {
-    font-size: 12px;
   }
 }
 
@@ -3060,336 +2371,852 @@ body {
   }
 }
 
-/* RallyLink · illustrated court series */
-.hero,
-.page-title {
-  background: #ffefd8;
+/* Discovery: search stays in place while the results change. */
+:root {
+  --muted: #64676c;
+  --line: #efefef;
 }
-.hero.clubs {
-  background: #d3f3ff;
+body {
+  background: #fff;
 }
-.hero.plans {
-  background: #ffe7d9;
+.discovering {
+  background: linear-gradient(180deg, #ebfaff 0, white 172px) no-repeat;
 }
-.court-scene {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  overflow: hidden;
+#header {
+  border-bottom: 0;
 }
-.court-scene svg {
-  position: absolute;
-}
-.mobile-hills {
-  display: none;
-}
-.landscape {
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.player {
-  height: 95%;
-  width: 45%;
-  bottom: 2.5%;
-  right: 5%;
-  overflow: visible;
-}
-.flight {
-  height: 51%;
-  width: 21%;
-  top: 13%;
-  right: 43%;
-  transform: rotate(-7deg);
-}
-.courtnet {
-  width: 12%;
-  height: 50%;
-  bottom: 4%;
-  right: -2%;
-}
-.page-title .player {
-  height: 100%;
-  right: 3%;
-  bottom: 0;
-}
-.page-title .flight {
-  right: 41%;
-  top: 24%;
-}
-.page-title h1 {
-  width: max-content;
+.discovering #header {
+  background: transparent;
 }
 .logo {
-  gap: 6px;
+  gap: 7px;
+  font-size: 25px;
+  letter-spacing: -1.2px;
 }
-.logo .team-mark {
-  width: 46px;
-  height: 44px;
-  transform: rotate(-8deg);
+.logo svg {
+  width: 31px;
+  height: 31px;
 }
-.top nav a[aria-current],
-.top nav a:hover {
-  isolation: isolate;
+.logo b {
+  font-weight: 850;
+  -webkit-text-stroke: 0.35px;
+}
+.top .tools {
+  gap: 18px;
+}
+.top .primary {
+  padding: 0 19px 0 16px;
+  height: 38px;
+}
+.primary,
+.secondary {
+  border-radius: 28px;
+}
+.shelf {
+  display: grid;
+  place-items: center;
+  height: 38px;
+  width: 34px;
+}
+.shelf[aria-current] svg,
+.save[aria-pressed="true"] svg {
+  fill: var(--blue);
+  stroke: var(--ink);
+}
+.top nav [aria-current]:after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 9px;
+  background: var(--blue);
+  bottom: 13px;
+  width: 26px;
+  height: 4px;
+}
+.discovering .wrap,
+.wrap {
+  max-width: 1180px;
+}
+.finder {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin: 28px 0 14px;
+}
+.finder h1,
+.page-title h1 {
+  font-size: 30px;
+  letter-spacing: -0.6px;
   font-weight: 750;
 }
-.top nav a[aria-current]:after,
-.top nav a:hover:after {
+.finder h1 {
+  margin-right: auto;
+}
+#cityChoice .picker {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 600;
+  height: 42px;
+  padding: 0;
+  background: transparent;
+}
+#cityChoice .picker .i-map-pin {
+  display: none;
+}
+#cityChoice .picker span {
+  max-width: 8em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#search {
+  display: flex;
+  align-items: center;
+  width: min(40%, 390px);
+  gap: 1px;
+  background: #f3f5f6;
+  border-radius: 30px;
+  height: 44px;
+  padding: 0 16px 0 4px;
+}
+#search button {
+  width: 39px;
+  height: 100%;
+  color: #717479;
+  flex-shrink: 0;
+}
+#search input {
+  width: 100%;
+  min-width: 0;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  outline: none;
+  font-size: 15px;
+  padding: 0;
+}
+#search input::placeholder {
+  color: #76797d;
+}
+#search:focus-within {
+  box-shadow: 0 0 0 2px #7edeff77;
+}
+.filters {
+  border-bottom: 1px solid var(--line);
+  gap: 20px;
+  margin-bottom: 24px;
+}
+.filters [hidden] {
+  display: none;
+}
+.quick {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  flex: 1;
+}
+.quick::-webkit-scrollbar {
+  display: none;
+}
+.quick button {
+  position: relative;
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 16px;
+  padding: 0 1px;
+  min-height: 56px;
+  isolation: isolate;
+}
+.quick button[aria-pressed="true"] {
+  font-weight: 750;
+  color: var(--ink);
+}
+.quick button[aria-pressed="true"]:after {
   content: "";
   position: absolute;
   z-index: -1;
+  bottom: calc(50% - 10px);
+  left: 0;
+  right: 0;
+  height: 7px;
   background: var(--blue);
-  left: -7%;
-  height: 10px;
-  bottom: calc(50% - 12px);
-  width: 115%;
-  border-radius: 45% 14% 30% 10%;
-  transform: rotate(-3deg);
+  border-radius: 1.5px;
 }
-.top nav a:not([aria-current]):hover:after {
-  opacity: 0.45;
+.quick button:hover,
+.more:hover,
+.view button:hover {
+  color: var(--ink);
 }
-#search button {
-  border-radius: 100px;
-  font-weight: 700;
+.quick button:focus-visible {
+  outline-offset: -2px;
 }
-.top .primary {
-  padding: 0 22px 0 18px;
-}
-#search {
-  border-radius: 40px;
-  border: 2px solid var(--ink);
-  box-shadow: 0 3px 0 var(--ink);
-  padding-block: 5px;
-  gap: 9px;
-}
-#search button {
-  font-weight: 750;
-}
-#search:focus-within {
-  box-shadow:
-    0 3px var(--ink),
-    0 0 0 4px #7edeff99;
-}
-.picker,
 .more {
-  border-radius: 30px;
+  display: flex;
+  gap: 7px;
+  color: var(--text);
+  height: 40px;
+  font-size: 14px;
+  position: relative;
 }
-.view button[aria-pressed="true"],
-.picker.chosen,
-.more.chosen,
-.save[aria-pressed="true"],
-.shelf[aria-current],
-#refine :checked + span,
-.tabs .active span {
-  background: var(--blue);
+.more.chosen:after {
+  content: "";
+  background: #1698be;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  position: absolute;
+  top: 5px;
+  right: -5px;
+}
+.view {
+  border-left: 1px solid #ddd;
+  gap: 14px;
+  padding-left: 19px;
+}
+.view button {
+  color: #9b9da2;
+}
+.view button[aria-pressed="true"] {
   color: var(--ink);
 }
-.save[aria-pressed="true"] svg {
-  fill: var(--ink);
-  stroke: var(--ink);
+.summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  padding: 0 0 13px;
+  margin: 0;
+  gap: 10px;
 }
-.stamp,
-.cover .type {
-  background: var(--blue);
-  color: var(--ink);
-  backdrop-filter: none;
+.summary button {
+  font-size: 13px;
+  gap: 4px;
+  height: 30px;
 }
-.stamp {
-  border-radius: 12px;
-  gap: 3px;
-}
-.stamp span {
-  font-weight: 750;
-}
-.body h3,
-.club h3,
-.deal h1,
-.entry h3,
-.detail h1,
-.panel h2,
-.bio h1 {
-  font-weight: 750;
-}
-.verified svg {
-  color: var(--ink);
-  stroke-width: 2.8;
-}
-.tags .chip,
-.supplies .chip {
-  border-radius: 7px;
-  background: #def7ff;
-  font-weight: 550;
-}
-.link,
-.plan-ref,
-.terms a,
-.openings,
-.fill-demo {
-  text-decoration: underline;
-  text-decoration-color: var(--blue);
-  text-underline-offset: 3px;
-  text-decoration-thickness: 3px;
-}
-.empty-art {
-  width: 145px;
+.empty > svg,
+.success > svg {
+  width: 138px;
+  height: auto;
   display: block;
   margin: 0 auto 12px;
 }
-#dock [aria-current] {
-  position: relative;
-  isolation: isolate;
-  font-weight: 750;
+.empty h3 {
+  font-size: 17px;
+  color: var(--text);
+  font-weight: 600;
 }
-#dock [aria-current]::before {
-  content: "";
+.card .cover {
+  flex-shrink: 0;
+}
+.ended {
   position: absolute;
-  top: calc(50% - 24px);
-  width: 46px;
-  height: 29px;
-  z-index: -1;
-  transform: rotate(-5deg);
-  border-radius: 99px;
-  background: var(--blue);
+  left: 10px;
+  bottom: 10px;
+  padding: 2px 9px;
+  background: #000b;
+  color: white;
+  font-size: 12px;
+  border-radius: 4px;
 }
-#dock [aria-current] svg {
-  stroke-width: 2.4;
+.card .body {
+  padding: 14px 0 0;
+  min-width: 0;
 }
-@media (max-width: 1050px) {
-  .player {
-    right: 3%;
-    width: 46%;
-  }
-  .flight {
-    width: 17%;
-    right: 43%;
-    top: 13%;
-  }
-  .courtnet {
-    right: -4%;
-  }
+.card h3 {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.42;
 }
-@media (max-width: 960px) {
-  .flight {
-    display: none;
+.card .facts,
+.request-text {
+  font-size: 14px;
+  line-height: 1.5;
+  margin-top: 5px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.request-text {
+  color: #35383a;
+}
+.request-text span:first-child {
+  margin-right: 8px;
+  color: var(--muted);
+}
+.source {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 9px;
+  min-width: 0;
+  height: 28px;
+}
+.source .org {
+  min-width: 0;
+  color: #55585c;
+  font-weight: 450;
+}
+.source .org span:not(.verified) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.source .club-logo {
+  width: 21px;
+  height: 21px;
+  flex: none;
+}
+.source .verified {
+  display: none;
+}
+.source small {
+  margin-left: auto;
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 12px;
+}
+.source .save {
+  width: 38px;
+  height: 38px;
+  margin-right: -8px;
+  z-index: 2;
+  position: relative;
+  background: transparent;
+  color: #67696d;
+}
+.source .save svg {
+  width: 19px;
+  height: 19px;
+}
+.grid {
+  row-gap: 32px;
+}
+.grid.list {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+.list .listing-card {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  border-bottom: 1px solid var(--line);
+  padding: 20px 0;
+}
+.list .listing-card:first-child {
+  padding-top: 0;
+}
+.list .cover {
+  width: 220px;
+  aspect-ratio: 1.65;
+}
+.list .card .body {
+  padding: 0;
+}
+.directory-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  align-content: start;
+  align-items: start;
+}
+.directory-row > .club-logo {
+  width: 58px;
+  height: 58px;
+}
+.directory-row .body {
+  padding: 3px 0 0;
+}
+.directory-row p {
+  color: #565a5c;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-top: 9px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.directory-row .openings {
+  grid-column: 2;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: 550;
+}
+.directory-row .facts {
+  margin-top: 4px;
+}
+.list .directory-row {
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.list .directory-row .openings {
+  grid-column: 3;
+}
+.page-title {
+  margin: 28px 0 20px;
+  padding: 0;
+  min-height: auto;
+}
+.page-title p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 6px;
+}
+.work-tabs {
+  gap: 32px;
+}
+.tabs button {
+  color: var(--muted);
+}
+.tabs .active {
+  border-bottom-color: var(--blue);
+  color: var(--ink);
+}
+.work-tabs button span {
+  display: none;
+}
+.entry.panel {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 19px 0;
+  margin: 0;
+}
+.entry .flow {
+  font-size: 13px;
+}
+.entry .reply {
+  padding: 0;
+  background: none;
+  color: #444;
+  font-weight: 600;
+}
+.entry .reply:before {
+  display: none;
+}
+.entry .reply:after {
+  content: "";
+  height: 11px;
+  width: 1px;
+  background: #ddd;
+  margin: 0 2px;
+}
+.link,
+.plan-ref,
+.fill-demo {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.verified svg {
+  color: var(--ink);
+}
+@media (min-width: 761px) {
+  .grid:not(.list) .listing-card {
+    display: flex;
+    flex-direction: column;
   }
-  .courtnet {
-    display: none;
+  .grid:not(.list) .source {
+    margin-top: auto;
+    padding-top: 14px;
+    height: 37px;
   }
-  .player {
-    right: 1.5%;
+  .directory-row:not(.list .directory-row) {
+    border: 1px solid var(--line);
+    padding: 22px;
+    border-radius: 16px;
+  }
+  .card:hover h3 {
+    text-decoration: underline;
+    text-decoration-color: var(--blue);
+    text-underline-offset: 4px;
   }
 }
 @media (max-width: 760px) {
-  .logo .team-mark {
-    height: 38px;
-    width: 40px;
+  .discovering {
+    background: linear-gradient(#daf6ff 0, #f0fbff 98px, #fff 162px) no-repeat;
   }
-  #search {
-    box-shadow: 0 2px var(--ink);
-    padding: 4px 4px 4px 14px;
+  .top {
+    height: 58px;
   }
-  .hero p {
-    font-size: 14px;
-    margin: 9px 0 18px;
+  .top .tools {
+    gap: 13px;
   }
-  .hero {
-    height: 189px;
+  .logo {
+    gap: 6px;
+    font-size: 22px;
   }
-  .page-title .player {
-    width: 46%;
-    right: 2%;
-  }
-  .hero h1 {
-    font-size: clamp(25px, 6.5vw, 30px);
-  }
-  .hero .player {
-    right: 1%;
-    width: 45%;
+  .logo svg {
+    width: 26px;
+    height: 26px;
   }
   .top .primary {
-    padding: 0 15px 0 13px;
+    height: 32px;
+    font-size: 14px;
+    gap: 2px;
+    padding: 0 13px 0 9px;
+    font-weight: 600;
   }
-}
-@media (max-width: 599px) {
-  .hero {
-    justify-content: flex-end;
-    padding: 0 16px 17px;
-    height: clamp(190px, 48vw, 218px);
+  .top .primary svg {
+    width: 17px;
   }
-  .hero h1 {
-    margin-top: 0;
-    font-size: clamp(24px, 6.55vw, 30px);
+  .shelf {
+    width: 30px;
   }
-  .hero .player {
-    width: 48%;
-    right: 0.7%;
-    bottom: 32%;
-    height: 66%;
+  .shelf svg {
+    width: 20px;
+    height: 20px;
   }
-  .hero .landscape {
+  .profile img {
+    width: 32px;
+    height: 32px;
+  }
+  .finder {
+    gap: 12px;
+    margin: 5px 0 2px;
+  }
+  .finder h1 {
+    position: absolute;
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  #search {
+    width: auto;
+    flex: 1;
+    min-width: 0;
+    height: 38px;
+    background: white;
+    padding-left: 2px;
+  }
+  #search input {
+    font-size: 16px;
+  }
+  #search input::placeholder {
+    font-size: 14px;
+  }
+  #search button {
+    width: 36px;
+  }
+  #cityChoice .picker {
+    height: 40px;
+    font-size: 15px;
+    gap: 3px;
+  }
+  #cityChoice .picker span {
+    max-width: 5em;
+  }
+  .filters {
+    margin: 4px 0 0;
+    gap: 12px;
+  }
+  .quick {
+    gap: clamp(10px, calc(15vw - 41px), 29px);
+  }
+  .quick button {
+    font-size: 15px;
+    min-height: 48px;
+    padding: 0 1px;
+  }
+  .quick button[aria-pressed="true"]:after {
+    height: 6px;
+    bottom: calc(50% - 9px);
+  }
+  .view {
     display: none;
   }
-  .mobile-hills {
+  .more {
+    gap: 5px;
+    font-size: 14px;
+  }
+  .more svg {
+    height: 16px;
+    width: 16px;
+  }
+  .summary {
+    padding: 10px 0 0;
+  }
+  .grid:not(.list),
+  .grid.list {
     display: block;
-    inset: 0;
-    width: 100%;
-    height: 100%;
   }
-  .page-title .landscape {
-    height: 68%;
-    top: auto;
-    bottom: 0;
+  .listing-card,
+  .list .listing-card,
+  .list .listing-card:first-child {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
   }
-  .hero p {
-    margin: 9px 0 clamp(30px, 7vw, 38px);
+  .listing-card .cover,
+  .list .listing-card .cover {
+    width: clamp(100px, 29vw, 142px);
+    aspect-ratio: 1;
+    border-radius: 13px;
+  }
+  .cover .pshanghai {
+    object-position: 82% center;
+  }
+  .cover .p6 {
+    object-position: 68% 50%;
+  }
+  .listing-card .body,
+  .list .listing-card .body {
+    padding: 0;
+    min-height: clamp(100px, 29vw, 142px);
+    justify-content: center;
+  }
+  .card h3 {
+    font-size: 16px;
+    letter-spacing: -0.23px;
+    line-height: 1.4;
+    font-weight: 700;
+  }
+  .card .facts,
+  .request-text {
     font-size: 13px;
-    letter-spacing: 0.01em;
+    line-height: 1.45;
+    margin-top: 5px;
   }
-  .hero.plans p {
+  .request-text span:first-child {
+    margin-right: 6px;
+  }
+  .request-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .extra-needs {
+    display: none;
+  }
+  .request-text:has(.extra-needs)::after {
+    content: "等";
+  }
+  .source {
+    margin-top: auto;
+    padding-top: 7px;
+    height: 30px;
+    gap: 4px;
+  }
+  .source .org {
+    gap: 5px;
     font-size: 12px;
-    letter-spacing: -0.02em;
+    color: var(--muted);
+  }
+  .source .club-logo {
+    width: 18px;
+    height: 18px;
+  }
+  .source .save {
+    margin-left: auto;
+    margin-right: -9px;
+  }
+  .source .save svg {
+    width: 18px;
+  }
+  .source small {
+    display: none;
+  }
+  .plan-card .source small {
+    display: block;
+    font-size: 12px;
+  }
+  .plan-card .source .save {
+    margin-left: 0;
+  }
+  .directory-row,
+  .list .directory-row {
+    padding: 19px 0;
+    border-bottom: 1px solid var(--line);
+    grid-template-columns: auto 1fr;
+    column-gap: 13px;
+    row-gap: 4px;
+    align-items: start;
+  }
+  .directory-row > .club-logo {
+    width: 54px;
+    height: 54px;
+  }
+  .directory-row .body,
+  .list .directory-row .body {
+    padding: 0;
+  }
+  .directory-row h3 {
+    padding-right: 77px;
+  }
+  .directory-row .openings,
+  .list .directory-row .openings {
+    position: absolute;
+    top: 21px;
+    right: 0;
+    font-size: 12px;
+    font-weight: 500;
+    color: #525659;
+    grid-column: auto;
+  }
+  .directory-row p {
+    font-size: 13px;
+    line-height: 1.55;
+    margin-top: 6px;
+    color: var(--muted);
+  }
+  .grid .card:last-child {
+    border: 0;
+  }
+  .ended {
+    left: 5px;
+    bottom: 5px;
+  }
+  #dock a {
+    font-size: 11px;
+    min-height: 60px;
+    gap: 4px;
+  }
+  #dock [aria-current] svg {
+    stroke-width: 2.2;
+    fill: var(--blue);
+  }
+  #dock [aria-current] {
+    font-weight: 650;
   }
   .page-title {
-    padding-left: 17px;
-  }
-  .page-title .player {
-    width: 51%;
-    right: 0;
-  }
-  .page-title p {
-    font-size: 13px;
+    margin: 15px 0 6px;
   }
   .page-title h1 {
-    font-size: 25px;
+    font-size: 24px;
+  }
+  .page-title p {
+    display: none;
+  }
+  .work-tabs {
+    justify-content: initial;
+    gap: 26px;
+    margin-bottom: 0;
+  }
+  .work-tabs button {
+    font-size: 15px;
+  }
+  .entry.panel {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr) auto;
+    grid-template-areas: "photo main main" "info info action";
+    gap: 10px 13px;
+    position: relative;
+    padding: 17px 0;
+    align-items: center;
+  }
+  .entry.panel .entry-content {
+    grid-area: main;
+    min-width: 0;
+  }
+  .entry.panel > img {
+    grid-area: photo;
+    width: 76px;
+    height: 76px;
+  }
+  .entry.panel .terms {
+    grid-area: info;
+    margin: 0;
+    background: none;
+    padding: 0;
+    width: auto;
+    flex: 1;
+  }
+  .entry.panel .terms small,
+  .entry.panel .terms a {
+    display: none;
+  }
+  .entry.panel .terms b {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 400;
+  }
+  .entry.panel button {
+    grid-area: action;
+    height: 34px;
+    width: auto;
+    min-width: 0;
+    padding: 0 14px;
+    font-size: 13px;
+    margin: 0 0 0 auto;
+  }
+  .entry.panel button svg {
+    display: none;
+  }
+  .entry.panel h3 {
+    margin: 4px 0;
+  }
+  .summary-bar {
+    margin-top: 16px;
+    margin-bottom: 0;
   }
 }
 @media (max-width: 365px) {
-  .hero {
-    height: 170px;
-    padding: 0 12px 15px;
+  .top .tools {
+    gap: 8px;
   }
-  .hero h1 {
-    font-size: 22px;
+  .logo {
+    font-size: 20px;
   }
-  .hero p {
+  .finder {
+    gap: 8px;
+  }
+  #search input::placeholder {
+    font-size: 13px;
+  }
+  .quick {
+    gap: clamp(9px, 3.1vw, 13px);
+  }
+  .more span {
+    display: none;
+  }
+  .more {
+    min-width: 28px;
+    justify-content: flex-end;
+  }
+  .listing-card,
+  .list .listing-card {
+    gap: 10px;
+  }
+  .listing-card .cover,
+  .list .listing-card .cover {
+    width: 89px;
+    aspect-ratio: 0.84;
+  }
+  .card h3 {
+    font-size: 15px;
+  }
+  .card .facts,
+  .request-text {
     font-size: 12px;
-    margin: 7px 0 24px;
   }
-  .hero.plans p {
-    font-size: 11px;
+  .directory-row > .club-logo {
+    width: 43px;
+    height: 43px;
   }
-  .hero .player {
-    width: 47%;
-    bottom: 34%;
-    height: 65%;
+  .directory-row h3 {
+    padding-right: 72px;
   }
-  .page-title p {
+  .work-tabs {
+    gap: 18px;
+  }
+  .entry.panel .terms {
+    margin-left: 0;
+  }
+  .entry.panel .terms b {
     font-size: 12px;
-  }
-  .page-title {
-    padding-left: 13px;
   }
 }
 </style>
@@ -3475,311 +3302,48 @@ const paths={
 
 paths.bottle = '<path d="M9 2h6v4H9zM9 6l-2 4v10a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V10l-2-4M7 12h10M7 18h10"/>';
 
-// Original RallyLink court illustrations. All geometry lives in the page, so a
-// dropped image request doesn't remove the mascot or the navigation identity.
+// Small two-colour spot illustrations for quiet moments in the flow.
 const courtArt = (() => {
   const ink = "#020202",
-    blue = "#7EDEFF",
-    lemon = "#E5F864",
-    white = "#FFFDF6",
-    peach = "#FF9272";
-  const g = (t, s) => `<g transform="${t}">${s}</g>`;
-  const p = (d, fill = "none", w = 4, stroke = ink) =>
-    `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`;
-  const flat = (d, fill = ink) => p(d, fill, 0);
-  const oval = (x, y, rx, ry, c = ink, w = 0) =>
-    `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}" stroke="${ink}" stroke-width="${w}"/>`;
-  const svg = (c, box, s) =>
-    `<svg aria-hidden="true" class="${c}" viewBox="${box}" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round">${s}</svg>`;
-  const star = (x, y, size, c = ink) =>
-    g(
-      `translate(${x} ${y}) scale(${size})`,
-      flat("M0-17Q1-1 13 0Q2 1 0 17Q-2 2-13 0Q-2-1 0-17", c),
-    );
-  const shadow = (x, y, width = 85) => oval(x, y, width, 7);
-  const ball = (x, y, z = 1) =>
-    g(
-      `translate(${x} ${y}) rotate(-35) scale(${z})`,
-      oval(0, 0, 19, 19, lemon, 3.6) +
-        p("M-15-10C-4-8-4 8-15 10M15-10C4-8 4 8 15 10", "none", 3.4, white),
-    );
-  // The double slash on the sweatband is repeated on the sneakers and in the wordmark.
-  function face(mood = "grin", color = blue, flip = false) {
-    const eyes =
-      mood === "joy"
-        ? p("M-33 5Q-27-8-21 5M-7 5Q-1-8 5 5", "none", 5)
-        : oval(-28, 1, 4.5, 9) +
-          (mood === "wink"
-            ? p("M-6 3L5 0M-6 3L4 6", "none", 4.5)
-            : oval(-3, 1, 4.5, 9));
-    const mouth =
-      mood === "oh"
-        ? oval(-14, 22, 7, 9)
-        : mood === "wink"
-          ? p("M-24 17Q-13 34 3 15", "none", 5)
-          : flat("M-28 14Q-16 19 2 13Q0 35-15 33Q-26 31-28 14") +
-            flat("M-21 28Q-16 21-6 26Q-13 35-21 28", peach);
-    return g(
-      flip ? "scale(-1 1)" : "translate(0)",
-      p("M44-28Q61-56 85-46Q75-24 50-24Q78-25 86-9Q65-4 45-19Z", white, 4.6) +
-        oval(0, 0, 62, 61, color, 5.2) +
-        p(
-          "M35-48C-4-9 44 5 30 50M-54-26Q-35-10-50 13Q-57 26-39 44",
-          "none",
-          4,
-        ) +
-        p(
-          "M-60-26Q-35-48 47-42Q59-39 61-23L61-14Q-6-29-62-6Q-66-19-60-26Z",
-          white,
-          4.5,
-        ) +
-        flat("M12-26L20-38H27L19-26ZM23-26L31-38H38L30-26Z") +
-        g(
-          "rotate(-5)",
-          eyes +
-            mouth +
-            p(
-              "M-41 13L-44 19M-34 13L-37 19M14 10L11 16M21 10L18 16",
-              "none",
-              2.8,
-            ),
-        ),
-    );
-  }
-  const limb = (d) => p(d, "none", 12);
-  const shoe = (x, y, rotation, flip = false) =>
-    g(
-      `translate(${x} ${y}) rotate(${rotation}) scale(${flip ? -1 : 1} 1)`,
-      p("M-11-12Q0-16 12-10L12 6H-12Z", white) +
-        p("M-12-6L12-4", "none", 4, blue) +
-        p(
-          "M-13-2Q-20-11-29-6L-37 2Q-57-2-58 16Q-59 25-49 26H9Q21 26 18 11L14-2Q1 5-13-2Z",
-          white,
-          4.5,
-        ) +
-        p("M-56 15Q-23 21 17 15M-32-3L-28 4M-24-4L-20 2", "none", 3) +
-        flat("M-16 12L-9 4H-3L-10 12ZM-6 12L1 4H7L0 12Z"),
-    );
-  const fist = (x, y, r = 0) =>
-    g(
-      `translate(${x} ${y}) rotate(${r})`,
-      p(
-        "M-10 12C-24 3-19-13-11-14Q-6-21 2-16Q12-18 13-9Q23-3 15 6L11 14Q4 20-10 12Z",
-        white,
-        4,
-      ) + p("M-11-14L-10-7M2-16L2-9M13-9L12-3M-15 3Q-3-5 5 3L-1 7", "none", 3),
-    );
-  const racket = g(
-    "translate(119 136) rotate(-38)",
-    p("M-19-57Q0-28-5 3L5 3Q1-28 19-57Z", blue, 4) +
-      p("M-9-50L0-31L9-50Z", white, 3) +
-      p("M-7-18H7V26H-7Z", peach, 4) +
-      p("M-6-8L6-13M-6 2L6-3M-6 12L6 7M-6 22L6 17", "none", 2.5) +
-      oval(0, -89, 39, 49, blue, 4) +
-      oval(0, -89, 31, 41, white, 3) +
-      p(
-        "M-22-117V-61M-11-126V-52M0-129V-49M11-126V-52M22-117V-61M-19-121H19M-26-111H26M-29-100H29M-30-89H30M-29-78H29M-26-67H26M-19-57H19",
-        "none",
-        1.7,
-      ),
-  );
-  const rally = () =>
-    shadow(215, 234, 121) +
-    p(
-      "M329 134L383 131M324 146L358 145M51 132L26 140M60 145L49 161",
-      "none",
-      4,
-    ) +
-    star(355, 65, 0.88) +
-    star(171, 39, 0.65) +
-    limb(
-      "M207 142Q159 141 148 203M241 146Q282 220 328 177M264 124Q296 95 333 118M177 110Q154 155 118 136",
-    ) +
-    shoe(145, 201, 18) +
-    shoe(326, 174, -64, true) +
-    racket +
-    fist(119, 136, -35) +
-    fist(330, 117, 91) +
-    g("translate(221 100) rotate(-12) scale(1.13)", face()) +
-    ball(127, 57, 0.97) +
-    p("M118 24L113 12M137 26L144 15M151 40L157 37", "none", 4);
-  const palm = (x, y, flip) =>
-    g(
-      `translate(${x} ${y}) scale(${flip ? -1 : 1} 1)`,
-      p(
-        "M-12 13Q-25 0-19-6Q-16-9-11-4L-15-17Q-17-25-10-23L-6-16Q-7-30 0-26Q6-25 5-8Q10-20 13-10Q15 7 5 13Z",
-        white,
-        4,
-      ) + p("M-12-4Q-5-2-6 4", "none", 3),
-    );
-  const team = () =>
-    shadow(199, 232, 151) +
-    p("M201 45L201 24M182 50L170 34M221 50L234 34", "none", 5) +
-    star(36, 37, 0.76) +
-    star(366, 164, 0.67) +
-    limb(
-      "M89 147Q88 198 61 175M127 143Q159 164 147 211M157 126Q189 132 184 86M72 116Q27 97 29 143M241 115Q210 108 218 85M320 115Q370 108 365 74M277 142L263 206M301 141Q317 181 344 162",
-    ) +
-    shoe(65, 178, -55) +
-    shoe(144, 207, -5, true) +
-    shoe(261, 208, 2) +
-    shoe(344, 166, -61, true) +
-    fist(30, 144, -62) +
-    fist(364, 77, 8) +
-    palm(184, 82, false) +
-    palm(218, 82, true) +
-    g("translate(110 106) rotate(8) scale(.96)", face("joy", blue, true)) +
-    g("translate(294 92) rotate(-13) scale(.96)", face("grin", lemon));
-  function present() {
-    return g(
-      "translate(115 131) rotate(-13)",
-      p("M-4-32C-77-36-45-95 0-40C17-98 78-63 6-33Z", peach, 5) +
-        p("M-28-55L0-35L29-56", "none", 3) +
-        p("M-58-28H58V66H-58Z", lemon, 5) +
-        p("M-65-36H65V-9H-65Z", lemon, 5) +
-        p("M-12-36H12V66H-12Z", peach, 4.5) +
-        p("M-62-9H62", "none", 4) +
-        star(-36, 13, 0.65),
-    );
-  }
-  const gifts = () =>
-    shadow(202, 235, 133) +
-    star(42, 71, 0.86) +
-    star(341, 48, 0.88) +
-    star(369, 79, 0.44) +
-    p("M26 100L9 96M53 40L44 23M314 135L351 130M322 147L369 142", "none", 4) +
-    limb(
-      "M249 140Q272 204 307 180M225 147Q189 168 204 211M208 110Q102 103 59 167",
-    ) +
-    shoe(313, 183, -58, true) +
-    shoe(204, 206, 12) +
-    g("translate(241 100) rotate(-11) scale(1.10)", face("wink")) +
-    present() +
-    limb("M283 142Q264 184 171 164") +
-    fist(168, 162, -80) +
-    fist(60, 175, -28);
-  const check = () =>
-    shadow(200, 236, 133) +
-    star(41, 64, 0.9) +
-    star(358, 147, 0.69) +
-    limb(
-      "M143 144Q133 181 109 212M170 144Q210 172 196 208M94 106Q38 106 41 154M208 97L307 151",
-    ) +
-    shoe(110, 209, 1) +
-    shoe(196, 210, 0, true) +
-    fist(42, 151, -55) +
-    g("translate(153 103) rotate(6) scale(1.08)", face("joy", blue, true)) +
-    g(
-      "translate(273 128) rotate(12)",
-      p("M-59-69H58V74H-59Z", peach, 5) +
-        p("M-48-58H48V63H-48Z", white) +
-        p("M-25-49V-75H-12C-13-93 11-93 12-75H25V-49Z", lemon) +
-        p("M-28-5L-9 11L26-24", "none", 13) +
-        p("M-27 33H28M-27 46H9", "none", 4),
-    ) +
-    fist(222, 154, -64) +
-    fist(332, 113, 76) +
-    p("M330 34L342 13M342 56L370 44", "none", 5);
-  const curious = () =>
-    shadow(191, 230, 109) +
-    limb(
-      "M149 138L138 204M183 140L193 203M108 92Q62 130 86 168M220 115L250 156",
-    ) +
-    shoe(137, 204, 0) +
-    shoe(193, 204, 0, true) +
-    fist(87, 166, -37) +
-    g("translate(159 93) rotate(12) scale(1.15)", face("oh", blue, true)) +
-    p("M307 145L344 186", "none", 20) +
-    oval(275, 109, 52, 52, white, 6) +
-    oval(275, 109, 42, 42, "#C3F3FF", 4) +
-    ball(277, 108, 1.3) +
-    fist(324, 162, 45) +
-    star(348, 49, 0.85);
-  const cloud = (x, y, z) =>
-    g(
-      `translate(${x} ${y}) scale(${z})`,
-      flat(
-        "M0 38Q4 20 27 23C29-5 69-11 80 15Q109 3 117 29Q141 22 148 38Q66 42 0 38",
-        white,
-      ),
-    );
-  const grove = (x, y, z) =>
-    g(
-      `translate(${x} ${y}) scale(${z})`,
-      flat(
-        "M0 0Q5-53 20-53Q31-53 32 0Q31-87 50-84Q63-83 64 0Q70-43 81-42Q94-41 96 0Z",
-        "#5C9959",
-      ) + p("M16-33L18 2M45-65L47 2M78-25L80 3", "none", 2.1, "#316243"),
-    );
-  // Sky, a meandering baseline, rough grass, and the foreground court.
-  const landscape = (screen) => {
-    const clay = screen === "plans",
-      lawn = screen === "clubs";
-    const ground = clay ? "#f7a175" : lawn ? "#A0D479" : "#9ddab4";
-    const court = clay ? "#ed895e" : lawn ? "#83BF6A" : "#82CEAD";
-    return `<svg class="landscape" viewBox="0 0 1200 266" preserveAspectRatio="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round">
-    <defs><filter id="grass-noise" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".43 .74" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComposite in2="SourceAlpha" operator="in"/></filter></defs>
-    ${oval(1072, 73, 44, 44, clay ? "#ffba57" : "#ffcf58")}
-    ${cloud(972, 67, 0.96)}${cloud(430, 46, 0.8)}${cloud(586, 82, 0.41)}
-    ${flat("M0 224Q133 197 222 204T457 184Q581 128 703 157T964 145Q1097 85 1200 99V266H0Z", clay ? "#f8c47f" : "#BFDB74")}
-    ${grove(1122, 148, 1.12)}${grove(572, 189, 0.76)}
-    ${flat("M0 194Q93 152 319 211Q448 235 610 161Q685 125 854 175Q951 208 1062 168Q1143 132 1200 141V266H0Z", clay ? "#ffb778" : "#95C76A")}
-    ${flat("M0 243Q244 221 484 238L703 196L1200 155V266H0Z", ground)}
-    ${flat("M395 266L721 208L1200 167V266Z", court)}
-    ${p("M442 270L747 208L1210 170M1116 267L989 188M1210 201L858 234L715 267", "none", 5, white)}
-    <g opacity=".34" style="mix-blend-mode:multiply"><path filter="url(#grass-noise)" d="M0 194Q93 152 319 211Q448 235 610 161Q685 125 854 175Q951 208 1062 168Q1143 132 1200 141V266H0Z"/></g>
-    ${p("M584 210l-9-8m11 7l-1-12m5 11l5-9M26 230l-4-10m10 8l5-12M1134 155l6-6m-14 6l-3-8", "none", 3, "#508E4E")}
-    </svg>`;
+    sky = "#7EDEFF";
+  const svg = (content, box = "0 0 160 112") =>
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">${content}</svg>`;
+  const ball = (
+    x,
+    y,
+    r,
+    angle = -34,
+    seam = ink,
+  ) => `<g transform="translate(${x} ${y}) rotate(${angle}) scale(${r / 20})">
+ <circle r="20" fill="${sky}"/>
+ <path d="M-13.8-14.6C-4-9-4 9-13.8 14.6M13.8-14.6C4-9 4 9 13.8 14.6" stroke="${seam}" stroke-width="3.3" stroke-linecap="butt"/></g>`;
+  const court =
+    '<path d="M13 91H147M34 91L56 68H134M102 68L138 91" stroke="#DDE2E4" stroke-width="2"/>';
+  const rack = `<g transform="translate(74 44) rotate(39)" stroke="${ink}" stroke-width="2.8">
+ <path d="M-16 19Q0 34-4 53H4Q0 34 16 19" fill="#fff"/>
+ <ellipse rx="23" ry="29" fill="#fff"/><ellipse rx="19" ry="25" fill="#DCF6FF" stroke-width="1.4"/>
+ <path d="M-12-19V19M-6-23V23M0-25V25M6-23V23M12-19V19M-11-20H11M-16-13H16M-18-6H18M-19 0H19M-18 6H18M-16 13H16M-11 20H11" stroke-width="1" stroke-opacity=".52"/>
+ <rect x="-4.5" y="43" width="9" height="29" rx="2" fill="${ink}"/><path d="M-4 48H4" stroke="${sky}"/></g>`;
+  const marks = {
+    mark: svg(ball(20, 20, 20), "0 0 40 40"),
+    search: svg(
+      court +
+        rack +
+        ball(113, 76, 15, 38) +
+        `<path d="M120 47L126 35M129 54L142 49" stroke="${ink}" stroke-width="2.8"/>`,
+    ),
+    saved: svg(
+      court +
+        `<g transform="rotate(-12 77 55)" stroke="${ink}" stroke-width="3"><path d="M53 21Q53 15 59 15H96Q102 15 102 21V88L77 71L53 88Z" fill="#FFF"/><path d="M62 27H90" stroke="${sky}" stroke-width="6"/></g>` +
+        ball(105, 69, 22, 28),
+    ),
+    sent: svg(
+      `<path d="M14 80Q62 91 66 67T38 62Q43 86 118 43" stroke="${ink}" stroke-width="2.6" stroke-dasharray="3 6"/>` +
+        ball(114, 42, 24, -55) +
+        `<path d="M57 31L68 42L92 13" stroke="${ink}" stroke-width="5"/>`,
+    ),
   };
-  const net = () =>
-    svg(
-      "courtnet",
-      "0 0 170 145",
-      `
-    <defs><pattern id="stringed" width="11" height="12" patternUnits="userSpaceOnUse"><path d="M0 0H11V12H0Z" fill="none" stroke="#163929" stroke-width="1.5"/></pattern></defs>
-    ${g("rotate(-8 20 86)", p("M12 27H195V120H12Z", "url(#stringed)", 3) + p("M12 24H194V37H12Z", white, 3) + p("M8 20H20V126H8Z", "#345747", 3))}`,
-    );
-  const compactLandscape = (mode) => {
-    const clay = mode === "plans",
-      lawn = mode === "clubs";
-    return `<svg class="mobile-hills" viewBox="0 0 360 190" preserveAspectRatio="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round">
- ${cloud(143, 19, 0.35)}
- ${cloud(32, 14, 0.19)}
- ${flat("M0 131Q47 107 90 119Q156 134 189 104T286 91Q323 100 360 66V190H0Z", clay ? "#FBC590" : "#CBDD84")}
- ${flat("M0 119Q28 107 80 125T212 115Q248 90 306 103Q344 113 360 98V190H0Z", clay ? "#ffac6d" : "#9ACC74")}
- ${flat("M0 170L229 112L360 97V190H0Z", clay ? "#ec8b60" : lawn ? "#80BD6D" : "#7DCEAE")}
- ${p("M42 177L236 119L369 105M288 115L356 170M170 195L361 158", "none", 2.6, white)}
- <path opacity=".35" style="mix-blend-mode:multiply" filter="url(#grass-noise)" d="M0 119Q28 107 80 125T212 115Q248 90 306 103Q344 113 360 98V190H0Z"/>
- ${p("M16 126l-3-5m7 5l1-7m2 6l3-3M168 115l-3-5m7 4l1-6m3 6l4-5", "none", 1.5, clay ? "#B4582B" : "#548F53")}
- </svg>`;
-  };
-  const scene = (mode) => {
-    const draw = { events: rally, clubs: team, plans: gifts, work: check }[
-      mode
-    ];
-    return `<div class="court-scene" aria-hidden="true">${landscape(mode)}${mode === "work" ? "" : compactLandscape(mode)}${mode === "events" ? net() : ""}
-    ${svg("flight", "0 0 310 145", '<path d="M4 106Q69 17 125 74C193 143 213 39 165 62S176 153 282 49" fill="none" stroke="#171717" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="7 9"/>' + (mode === "events" ? star(287, 44, 0.65) : ball(283, 47, 0.87)) + star(62, 33, 0.65))}
-    ${svg("player", "0 0 400 260", draw())}</div>`;
-  };
-  const mark = svg("team-mark", "-72 -72 162 142", g("rotate(-4)", face()));
-  const sticker = (mode) =>
-    svg(
-      "rally-sticker",
-      "0 0 400 260",
-      {
-        events: rally,
-        clubs: team,
-        plans: gifts,
-        work: check,
-        empty: curious,
-      }[mode](),
-    );
-  return {
-    scene,
-    mark,
-    sticker,
-    empty: () => sticker("empty").replace("rally-sticker", "empty-art"),
-  };
+  return { mark: marks.mark, spot: (name) => marks[name] };
 })();
 
 // One local record represents both participants in the offline demo.
@@ -3927,8 +3491,8 @@ function work() {
   const tabs = Object.entries({
     all: "全部",
     todo: "待我处理",
-    club: "我是主理人",
-    brand: "我是品牌方",
+    club: "主理人",
+    brand: "品牌方",
   })
     .map(
       ([id, name]) =>
@@ -3939,7 +3503,7 @@ function work() {
   const waiting = groups.brand.filter(
     (r) => r.status === "已确认" && !nextStep(r).todo,
   );
-  return `<div class="page-title">${courtArt.scene("work")}<div><h1>我的合作</h1>
+  return `<div class="page-title"><div><h1>我的合作</h1>
  <p>${scope.filter((r) => nextStep(r).todo).length} 项待处理 · ${scope.filter((r) => r.status === "已完成").length} 场已完成</p></div></div>
  <div class="tabs work-tabs">${tabs}</div>
  ${tab === "brand" ? `<div class="summary-bar">${byline(orgs[6])}<span>待交付 ${waiting.length}　待验收 ${groups.brand.filter((r) => r.status === "已确认" && nextStep(r).todo).length}　已完成 ${accepted.length}</span><button class="secondary" data-do="export-brand">${icon("clipboard-list", 16)}导出合作汇总</button></div>` : ""}
@@ -4921,43 +4485,88 @@ function saveBtn(id) {
 function progress(x) {
   return `<div class="spread progress-label"><span>已确认 ${used(x)} / ${x.max} 场</span><strong>剩余 ${x.max - used(x)} 场</strong></div><div class="progress"><div style="width:${(100 * used(x)) / x.max}%"></div></div>`;
 }
-function dateStamp(x) {
-  const [, m, d] = x.date.split("-");
-  if (x.closed || !d || (x.finish && x.finish !== x.date))
-    return `<span class="type">${x.closed ? "已截止" : when(x)}</span>`;
-  return `<time class="stamp" datetime="${x.date}"><span>${+m}月</span><b>${d}</b></time>`;
-}
 function card(x) {
   const o = orgs[x.org],
     plan = !!x.until,
     href = "#" + (plan ? "plan" : "event") + "/" + x.id;
-  const place = meta("map-pin", x.city),
-    size = meta(
-      "users-round",
-      plan ? (x.num ? x.num + " 人起" : "不限人数") : x.num + " 人",
-    );
-  const terms = plan
-    ? `<div class="offer">每场提供 <b>${esc(x.needs.map((v) => v[1] + " " + v[0]).join("、"))}</b></div>${progress(x)}`
-    : `<div class="tags"><em>寻求</em>${tags(x.needs.map((v) => v[0]))}</div>`;
-  return `<article class="card ${plan ? "plan-card" : "event-card"}${x.closed ? " closed" : ""}">
-  <div class="cover">${pic(x.img)}${plan ? `<span class="type">${status(x) === "招募中" ? forms[x.needs[0][2] || 0] : status(x)}</span>` : dateStamp(x)}${saveBtn(x.id)}</div>
-  <div class="body"><h3><a href="${href}" class="stretch">${esc(x.title)}</a></h3>
-  <div class="meta">${place}${size}${plan ? "" : meta(x.type === "网球比赛" ? "trophy" : x.type === "网球旅行" ? "globe" : "tag", x.type)}${x.closed ? meta("calendar-days", when(x)) : ""}</div>
-  ${terms}
-  <div class="foot">${byline(o)}<small>${x.closed ? "招募已结束" : fmt(x.end) + "截止"}</small></div></div></article>`;
+  const size = x.num ? x.num + (plan ? " 人起" : " 人") : "不限人数";
+  const facts = [
+    plan ? x.city : when(x),
+    plan ? size : x.city,
+    plan ? "" : size,
+  ].filter(Boolean);
+  const offer = x.needs.map(([name, amount]) =>
+    plan ? name + " " + amount : name,
+  );
+  const needs =
+    !plan && offer.length > 2
+      ? esc(offer.slice(0, 2).join("、")) +
+        '<span class="extra-needs">、' +
+        esc(offer.slice(2).join("、")) +
+        "</span>"
+      : esc(offer.join("、"));
+  const open = status(x) === "招募中";
+  const label = plan
+    ? open
+      ? "剩 " + (x.max - used(x)) + " 场"
+      : status(x)
+    : open
+      ? fmt(x.end) + " 截止"
+      : "已截止";
+  return `<article class="card listing-card ${plan ? "plan-card" : "event-card"}${open ? "" : " closed"}">
+  <div class="cover">${pic(x.img)}${open ? "" : '<span class="ended">' + status(x) + "</span>"}</div>
+  <div class="body">
+   <h3><a href="${href}" class="stretch">${esc(x.title)}</a></h3>
+   <div class="facts">${facts.map(esc).join(" · ")}</div>
+   <div class="request-text"><span>${plan ? "每场" : "寻求"}</span>${needs}</div>
+   <div class="source">${byline(o)}<small>${label}</small>${saveBtn(x.id)}</div>
+  </div></article>`;
 }
 function clubCard(o) {
-  const n = events.filter((e) => e.org === o.id && !e.closed).length;
-  return `<article class="card club" style="--club:${o.color}">
-    ${badge(o)}
-    <div class="club-name"><h3><a href="#club/${o.id}" class="stretch">${o.name} ${verified}</a></h3>
-    <div class="meta">${meta("map-pin", o.city)}</div></div>
-    <p>${o.bio}</p>
-    <div class="foot"><div class="meta">${meta("users-round", o.scale + " 人")}${meta("handshake", completed(o) + " 次合作")}</div><span class="openings">${n ? n + " 场招募中" : "查看社群"}${icon("arrow-up-right", 15)}</span></div>
+  const n = events.filter((x) => x.org === o.id && !x.closed).length;
+  return `<article class="card directory-row">
+  ${badge(o)}
+  <div class="body"><h3><a href="#club/${o.id}" class="stretch">${esc(o.name)} ${verified}</a></h3>
+   <div class="facts">${esc(o.city)} · ${o.scale} 人 · ${completed(o)} 次合作</div>
+   <p>${esc(o.bio)}</p></div>
+   <div class="openings">${n ? n + " 场招募中" : "查看社群"} ${icon("chevron-right", 15)}</div>
   </article>`;
 }
 const empty = (s, cta = "清除筛选", act = "reset") =>
-  `<div class="empty">${courtArt.empty()}<h3>${s}</h3><button class="secondary" data-do="${act}">${cta}</button></div>`;
+  `<div class="empty">${courtArt.spot(mode === "saved" ? "saved" : "search")}<h3>${s}</h3><button class="secondary" data-do="${act}">${cta}</button></div>`;
+function quickFilters() {
+  const isEvent = mode === "events";
+  const control = isEvent ? "type" : "sort";
+  const labels = [
+    "球局",
+    "比赛",
+    "社交",
+    "体验",
+    "旅行",
+    "观赛",
+    "联名",
+    "其他",
+  ];
+  const options = isEvent
+    ? [
+        ["", "全部"],
+        ...[1, 0, 2, 3, 4, 5, 6, 7]
+          .filter((i) => events.some((e) => e.type === types[i]))
+          .map((i) => [types[i], labels[i]]),
+      ]
+    : mode === "clubs"
+      ? [
+          ["", "全部"],
+          ["人数最多", "人数最多"],
+          ["合作最多", "合作最多"],
+        ]
+      : [
+          ["", "全部"],
+          ["即将截止", "即将截止"],
+          ["名额最多", "名额最多"],
+        ];
+  return `<div class="quick" role="group" aria-label="${isEvent ? "活动类型" : "排序方式"}">${options.map(([id, label]) => `<button type="button" data-do="quick" data-id="${id}" data-key="${control}" aria-pressed="${(filter[control] || "") === id}">${label}</button>`).join("")}</div>`;
+}
 function filters() {
   const unique = (a) => [...new Set(a)];
   const isClub = mode === "clubs",
@@ -5008,7 +4617,19 @@ function filters() {
     return `<button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="${esc(name)}" class="picker ${sort ? "sort" : ""} ${filter[id] ? "chosen" : ""}">${icon(i, 17)}<span>${esc(value)}</span>${icon("chevron-down", 15)}</button>
     <select hidden aria-label="${name}" data-filter="${id}">${[label, ...opts].map((x, j) => `<option value="${j ? esc(x) : ""}" ${x === filter[id] ? "selected" : ""}>${esc(x)}</option>`).join("")}</select>`;
   };
-  return `<div class="filters"><div class="choices">${config.map((c) => select(c)).join("")}</div><button class="more ${filter.sort || filter.form ? "chosen" : ""}" data-do="more" aria-label="更多筛选和排序">${icon("sliders-horizontal", 17)}</button><div class="views">${select(["sort", "arrow-down-up", sorts[0], sorts.slice(1)], true)}<div class="view">${["layout-grid", "list"].map((i, j) => `<button aria-pressed="${!!j === state.single}" data-do="layout" data-id="${j}" aria-label="${j ? "列表" : "网格"}视图">${icon(i, 18)}</button>`).join("")}</div></div></div>`;
+  $("#cityChoice").innerHTML = select(config[0]);
+  const selected =
+    filter.month ||
+    filter.form ||
+    filter.size ||
+    (mode === "events" && filter.sort);
+  return `<div class="filters">${quickFilters()}<div class="choices" hidden>${config
+    .slice(1)
+    .map((c) => select(c))
+    .join("")}</div>
+  <div class="views" hidden>${select(["sort", "arrow-down-up", sorts[0], sorts.slice(1)], true)}</div>
+  <button class="more ${selected ? "chosen" : ""}" data-do="more" aria-label="更多筛选和排序">${icon("sliders-horizontal", 17)}<span>筛选</span></button>
+  <div class="view">${["layout-grid", "list"].map((i, j) => `<button aria-pressed="${!!j === state.single}" data-do="layout" data-id="${j}" aria-label="${j ? "列表" : "网格"}视图">${icon(i, 18)}</button>`).join("")}</div></div>`;
 }
 function months(x) {
   let d = new Date(x.date + "T12:00:00"),
@@ -5063,52 +4684,48 @@ function listing() {
       (f.sort === "人数最多"
         ? (b.scale || b.num) - (a.scale || a.num)
         : f.sort === "合作最多"
-          ? b.count - a.count
+          ? completed(b) - completed(a)
           : f.sort === "即将截止"
             ? a.end.localeCompare(b.end)
             : f.sort === "名额最多"
               ? b.max - used(b) - a.max + used(a)
               : 0),
   );
-  const active = Object.entries(f).some(([k, v]) => v && k !== "sort");
+  const details = [f.month, f.form, f.size, mode === "events" && f.sort].filter(
+    Boolean,
+  );
+  const active = details.length > 0 || !!f.q || !!f.city;
   $("#results").innerHTML =
     filters() +
     (active && rows.length
-      ? `<div class="summary" role="status">找到 ${rows.length} ${c ? "个社群" : p ? "份计划" : "场活动"} <button data-do="reset">清除筛选 ${icon("x", 15)}</button></div>`
+      ? `<div class="summary" role="status">${details.length ? esc(details.join(" · ")) + "　" : ""}找到 ${rows.length} ${c ? "个社群" : p ? "份计划" : "场活动"} <button data-do="reset">清除筛选 ${icon("x", 15)}</button></div>`
       : "") +
     (rows.length
       ? `<div class="grid ${state.single ? "list" : ""}">${rows.map(c ? clubCard : card).join("")}</div>`
       : empty("没有符合条件的结果"));
+  const chosen = $(".quick [aria-pressed=true]");
+  if (chosen)
+    chosen.parentElement.scrollLeft = Math.max(
+      0,
+      chosen.offsetLeft -
+        chosen.parentElement.clientWidth +
+        chosen.offsetWidth +
+        16,
+    );
 }
 function explore() {
-  const active = events.filter((e) => !e.closed);
-  const recruiting = plans.filter((x) => status(x) === "招募中");
-  const clubs = orgs.filter((o) => o.kind === "club");
-  const [title, sub, place] = {
-    events: [
-      "发现网球活动",
-      `${active.length} 场活动正在寻找赞助`,
-      "搜索活动、社群或城市",
-    ],
-    clubs: [
-      "探索网球社群",
-      `${clubs.length} 个社群 · ${new Set(clubs.map((c) => c.city)).size} 座城市`,
-      "搜索社群或城市",
-    ],
-    plans: [
-      "发现赞助机会",
-      `${recruiting.length} 个计划 · 可赞助 ${recruiting.reduce((s, x) => s + x.max - used(x), 0)} 场`,
-      "搜索品牌、产品或城市",
-    ],
+  const placeholder = {
+    events: "搜索活动、社群或城市",
+    clubs: "搜索社群或城市",
+    plans: "搜索品牌、产品或城市",
   }[mode];
-  return `<section class="hero ${mode}">
-    ${courtArt.scene(mode)}
-    <h1>${title}</h1>
-    <p>${sub}</p>
-    <form id="search" role="search">${icon("search", 20)}<input name="q" type="search" placeholder="${place}" aria-label="${place}" value="${esc(filter.q)}"><button>搜索</button></form>
-  </section><section id="results" aria-label="筛选和结果"></section>`;
+  return `<section class="discovery ${mode}">
+  <div class="finder"><h1>${titles[mode]}</h1>
+   <div id="cityChoice"></div>
+   <form id="search" role="search"><button aria-label="搜索">${icon("search", 19)}</button><input name="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="${placeholder}" aria-label="${placeholder}" value="${esc(filter.q)}"></form>
+  </div>
+  <section id="results" aria-label="筛选和结果"></section></section>`;
 }
-
 const back = (to, title) =>
   `<a class="back" href="#${to}">${icon("arrow-left")}${title}</a>`;
 const line = (name, val) =>
@@ -5189,6 +4806,7 @@ function render() {
   if ($("#modal").open) $("#modal").close();
   let page;
   const discover = ["events", "clubs", "plans"].includes(mode);
+  document.body.classList.toggle("discovering", discover);
   if (discover) page = explore();
   else if (mode === "work") page = work();
   else if (mode === "deal" && state.records.some((r) => r.id === key))
@@ -5309,7 +4927,7 @@ function send(form) {
   render();
   dialog(
     p ? "申请已保存" : "赞助意向已保存",
-    `<div class="success">${icon("circle-check", 48)}<h3>等待${p ? "品牌" : "主理人"}回应</h3><p>原型仅在本机记录，未向对方发送消息。</p><button class="primary wide" data-do="work">查看我的合作</button></div>`,
+    `<div class="success">${courtArt.spot("sent")}<h3>等待${p ? "品牌" : "主理人"}回应</h3><p>原型仅在本机记录，未向对方发送消息。</p><button class="primary wide" data-do="work">查看我的合作</button></div>`,
   );
 }
 
@@ -5460,6 +5078,12 @@ function action(a, id, b) {
     case "remove":
       b.closest("section").remove();
       break;
+    case "quick": {
+      filter[b.dataset.key] = id;
+      listing();
+      $(".quick [aria-pressed=true]")?.focus({ preventScroll: true });
+      break;
+    }
     case "layout":
       state.single = id === "1";
       persist();
@@ -5483,31 +5107,31 @@ function action(a, id, b) {
         dialog("本机链接", "<p>" + esc(location.href) + "</p>");
       break;
     case "more": {
-      const groups = [...document.querySelectorAll("#results select")].map(
-        (el) => {
-          const field = el.dataset.filter;
-          if (field === "sort")
-            return `<fieldset><legend>排序方式</legend>${[...el.options].map((opt) => `<label><input type="radio" name="sort" value="${esc(opt.value)}" ${opt.selected ? "checked" : ""}><span>${esc(opt.textContent)}</span></label>`).join("")}</fieldset>`;
-          const name =
-            field === "city"
-              ? mode === "clubs"
-                ? "社群城市"
-                : mode === "plans"
-                  ? "赞助地区"
-                  : "活动城市"
-              : el.getAttribute("aria-label");
-          const select = el.cloneNode(true);
-          select.removeAttribute("data-filter");
-          select.name = field;
-          select.setAttribute("aria-label", name);
-          select.options[0].textContent = "不限";
-          return selectField(
-            name,
-            select.selectedOptions[0].textContent,
-            select.outerHTML,
-          );
-        },
-      );
+      const groups = [
+        ...document.querySelectorAll("#main select[data-filter]"),
+      ].map((el) => {
+        const field = el.dataset.filter;
+        if (field === "sort")
+          return `<fieldset><legend>排序方式</legend>${[...el.options].map((opt) => `<label><input type="radio" name="sort" value="${esc(opt.value)}" ${opt.selected ? "checked" : ""}><span>${esc(opt.textContent)}</span></label>`).join("")}</fieldset>`;
+        const name =
+          field === "city"
+            ? mode === "clubs"
+              ? "社群城市"
+              : mode === "plans"
+                ? "赞助地区"
+                : "活动城市"
+            : el.getAttribute("aria-label");
+        const select = el.cloneNode(true);
+        select.removeAttribute("data-filter");
+        select.name = field;
+        select.setAttribute("aria-label", name);
+        select.options[0].textContent = "不限";
+        return selectField(
+          name,
+          select.selectedOptions[0].textContent,
+          select.outerHTML,
+        );
+      });
       dialog(
         "筛选与排序",
         `<form id="refine">${groups.join("")}<div class="refine-action"><button type="button" class="secondary" data-do="reset">清除筛选</button><button class="primary">查看结果 ${icon("arrow-right", 17)}</button></div></form>`,
@@ -5720,7 +5344,7 @@ document.addEventListener("change", (ev) => {
     filter[control] = el.value;
     listing();
     $(
-      '#results select[data-filter="' + control + '"]',
+      '#main select[data-filter="' + control + '"]',
     ).previousElementSibling.focus({
       preventScroll: true,
     });
@@ -5743,6 +5367,18 @@ document.addEventListener("change", (ev) => {
       : dates(false);
     $(".venue").hidden = prep;
     $(".venue input").disabled = prep;
+  }
+});
+document.addEventListener("input", (e) => {
+  if (e.target.name === "q" && !e.isComposing) {
+    filter.q = e.target.value.trim();
+    listing();
+  }
+});
+document.addEventListener("compositionend", (e) => {
+  if (e.target.name === "q") {
+    filter.q = e.target.value.trim();
+    listing();
   }
 });
 document.addEventListener(
